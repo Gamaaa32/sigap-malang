@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Notifikasi web push polisi di layar utama</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Public+Sans:wght@400..800&amp;display=swap">
+<style>
+body{margin:0;background:#1B2029}
+button,a{font-family:inherit;transition:transform .15s,background-color .15s}
+button:focus-visible,a:focus-visible{outline:3px solid #FFC72C;outline-offset:2px}
+button:active,a:active{transform:scale(.97)}
+@keyframes sg-drop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; font-family: 'Public Sans', system-ui, sans-serif; color: #fff; background: #1B2029">
+
+<div style="position: relative; padding: 150px 24px 0; display: flex; flex-direction: column; align-items: center; gap: 2px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 80%; font-weight: 600; font-size: 72px; line-height: 1">10.31</span>
+<span style="font-size: 15px; color: #C9CED6">Jumat, 20 November</span>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 120px; padding: 0 22px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 10px">
+<sc-for list="{{apps}}" as="a" hint-placeholder-count="7">
+<span style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: #E5E7EB">
+<span aria-hidden="true" style="width: 58px; height: 58px; border-radius: 16px; display: flex; align-items: center; justify-content: center; {{a.bg}}">
+<svg width="26" height="26" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="{{a.icon}}"></path></svg>
+</span>
+{{a.label}}
+</span>
+</sc-for>
+<a href="M-Polisi-Beranda.dc.html" aria-label="SIGAP, website yang dipasang di layar utama" style="display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: #fff; font-weight: 700; text-decoration: none">
+<span style="width: 58px; height: 58px; border-radius: 16px; background: #14181F; border: 1px solid #3A404A; display: flex; align-items: center; justify-content: center">
+<svg width="40" height="40" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="7" width="30" height="30" rx="4" transform="rotate(45 22 22)" fill="#FFC72C"></rect><path d="M11 23h6l3-6 4 11 3-5h6" fill="none" stroke="#14181F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</span>
+SIGAP
+</a>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 14px; right: 14px; bottom: 22px; padding: 14px 8px; border-radius: 26px; background: rgba(255,255,255,0.08); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center">
+<span style="width: 54px; height: 54px; border-radius: 16px; background: #067647"></span>
+<span style="width: 54px; height: 54px; border-radius: 16px; background: #1E4FD8"></span>
+<span style="width: 54px; height: 54px; border-radius: 16px; background: #3A404A"></span>
+<span style="width: 54px; height: 54px; border-radius: 16px; background: #3A404A"></span>
+</div>
+
+<sc-if value="{{showBanner}}" hint-placeholder-val="{{true}}">
+<section role="alert" aria-label="Notifikasi tugas dari SIGAP" style="position: absolute; left: 10px; right: 10px; top: 14px; z-index: 5; border-radius: 24px; background: #F3F4F6; color: #14181F; padding: 14px 16px 12px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); display: flex; flex-direction: column; gap: 8px; animation: sg-drop .35s cubic-bezier(.2,.7,.2,1)">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #4B5260">
+<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 6px; background: #14181F; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 44 44"><rect x="7" y="7" width="30" height="30" rx="4" transform="rotate(45 22 22)" fill="#FFC72C"></rect></svg></span>
+<span style="font-weight: 700; color: #14181F">SIGAP</span>
+<span>· sigap-malang.vercel.app · sekarang</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<strong style="font-size: 16px; line-height: 1.3">TUGAS DARURAT · BERAT · INS-0005</strong>
+<span style="font-size: 14px; line-height: 1.4; color: #3A404A">{{bodyText}}</span>
+</div>
+<span aria-hidden="true" style="flex: none; width: 48px; height: 48px; border-radius: 10px; background: #FEE4E2; color: #B42318; display: flex; align-items: center; justify-content: center; font-family: 'Archivo', sans-serif; font-weight: 900; font-size: 24px">!</span>
+</div>
+<div style="display: flex; gap: 4px; margin: 0 -6px">
+<a href="M-Polisi.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 10px; color: #1E40AF; text-decoration: none; font-size: 15px; font-weight: 700">Buka tugas</a>
+<a href="https://maps.google.com" style="display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 10px; color: #1E40AF; text-decoration: none; font-size: 15px; font-weight: 700">Lihat rute</a>
+<button type="button" onClick="{{toggle}}" aria-expanded="{{expandedAttr}}" style="margin-left: auto; min-height: 44px; padding: 0 10px; border-radius: 10px; border: 0; background: transparent; color: #4B5260; font-size: 14px; font-weight: 700; cursor: pointer">{{toggleLabel}}</button>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{showReplay}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{replay}}" style="position: absolute; left: 50%; top: 24px; transform: translateX(-50%); min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer">Tampilkan lagi notifikasi</button>
+</sc-if>
+
+<div style="position: absolute; left: 14px; right: 14px; top: 300px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.08); font-size: 13px; line-height: 1.45; color: #E5E7EB">
+<strong style="color: #FFC72C">Catatan desain:</strong> notifikasi dikirim lewat Web Push saat website SIGAP sedang tidak dibuka. Isinya ditentukan server, tampilannya ditentukan sistem HP.
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { open: true, expanded: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const A = [
+      ['Kalender', 'M4 5h16v16H4zM4 9h16M8 3v4M16 3v4', 'background: #F5F4EF; color: #14181F;'],
+      ['Galeri', 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4', 'background: #E7E5DD; color: #14181F;'],
+      ['Peta', 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14', 'background: #067647; color: #fff;'],
+      ['Jam', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2', 'background: #3A404A; color: #fff;'],
+      ['Catatan', 'M6 3h9l4 4v14H6zM9 12h7M9 16h5', 'background: #FFF4D1; color: #14181F;'],
+      ['Cuaca', 'M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 11a4 4 0 0 1-1 7z', 'background: #DBEAFE; color: #1E40AF;'],
+      ['Pengaturan', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3', 'background: #5B6370; color: #fff;']
+    ];
+    const short = 'Tabrakan antarkendaraan, 1 korban. Jl. MT Haryono, Dinoyo · 3,7 km dari POL-02.';
+    const long = short + ' "Motor dan mobil bertabrakan di depan kampus, satu orang belum sadar." AMB-PSC-02 juga ditugaskan.';
+    return {
+      apps: A.map((a) => ({ label: a[0], icon: a[1], bg: a[2] })),
+      showBanner: s.open, showReplay: !s.open,
+      bodyText: s.expanded ? long : short,
+      expandedAttr: s.expanded ? 'true' : 'false',
+      toggleLabel: s.expanded ? 'Tutup' : 'Detail',
+      toggle: () => { if (s.expanded) this.setState({ open: false, expanded: false }); else this.setState({ expanded: true }); },
+      replay: () => this.setState({ open: true, expanded: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

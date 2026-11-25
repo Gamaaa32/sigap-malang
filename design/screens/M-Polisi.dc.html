@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tugas aktif polisi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Public+Sans:wght@400..800&amp;display=swap">
+<style>
+body{margin:0;background:#F5F4EF}
+button,input,select,textarea{font-family:inherit}
+a{color:#1E4FD8}a:hover{color:#14181F}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #1E4FD8;outline-offset:2px}
+button,a{transition:background-color .15s,color .15s,transform .15s}
+button:active,a:active{transform:scale(.97)}
+@keyframes sg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; max-width: 480px; margin: 0 auto; min-height: 1500px; box-sizing: border-box; font-family: 'Public Sans', system-ui, sans-serif; color: #14181F; background: #F5F4EF; font-size: 16px; line-height: 1.5; padding-bottom: 110px">
+
+<header style="background: #1E40AF; color: #fff; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="display: inline-flex; align-items: center; gap: 8px">
+<svg width="28" height="28" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="7" width="30" height="30" rx="4" transform="rotate(45 22 22)" fill="#FFC72C"></rect><path d="M11 23h6l3-6 4 11 3-5h6" fill="none" stroke="#14181F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 900; font-size: 20px">SIGAP</span>
+<span style="padding: 2px 8px; border-radius: 6px; background: #fff; color: #1E40AF; font-size: 11px; font-weight: 800">POLISI</span>
+</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 13px; font-weight: 800"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; {{unitDot}}"></span>{{unitStatus}}</span>
+</div>
+<div style="display: flex; flex-direction: column; line-height: 1.25">
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 22px">POL-02</strong>
+<span style="font-size: 14px; color: #DBEAFE">Briptu Sari · Polresta Malang Kota</span>
+</div>
+</header>
+
+<sc-if value="{{hasTask}}" hint-placeholder-val="{{true}}">
+<main style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+<article style="border-radius: 18px; background: #fff; overflow: hidden; box-shadow: 0 1px 2px rgba(20,24,31,0.06)">
+<div style="position: relative; height: 170px; background: #ECEAE3">
+<img src="/_blob/0e9ea4136e55adf287f903d6a16c085b" alt="Peta rute dari posisi unit ke lokasi insiden" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; transform: scale(1.6); transform-origin: 40% 30%">
+<svg viewBox="0 0 390 170" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M320 70 C270 80 220 95 140 105" fill="none" stroke="#1E40AF" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round"></path><circle cx="320" cy="70" r="9" fill="#1E40AF" stroke="#fff" stroke-width="3"></circle><rect x="128" y="93" width="24" height="24" rx="4" transform="rotate(45 140 105)" fill="#B42318" stroke="#fff" stroke-width="3"></rect></svg>
+<span style="position: absolute; left: 12px; top: 12px; padding: 4px 10px; border-radius: 8px; background: #14181F; color: #FFC72C; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700">3,7 km · garis lurus</span>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; color: #5B6370">INS-0005</span>
+<span style="padding: 2px 10px; border-radius: 999px; background: #FEE4E2; color: #B42318; font-size: 12px; font-weight: 800">BERAT</span>
+<span style="padding: 2px 10px; border-radius: 999px; background: #F0EEE7; font-size: 12px; font-weight: 700">1 korban</span>
+</div>
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 80%; font-weight: 900; font-size: 28px; line-height: 1.05; text-transform: uppercase">Tabrakan antarkendaraan</h1>
+<span style="font-weight: 700">Jl. MT Haryono, Dinoyo, Lowokwaru</span>
+<p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #F5F4EF; font-size: 14px">"Motor dan mobil bertabrakan di depan kampus, satu orang belum sadar."</p>
+<a href="https://maps.google.com" style="display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 12px; border: 1.5px solid #1E40AF; color: #1E40AF; text-decoration: none; font-weight: 800"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="m3 11 18-8-8 18-2-8z"></path></svg>Buka navigasi</a>
+</div>
+</article>
+
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: #fff">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #CFFAFE; color: #0E7490; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14px">A</span>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><span style="font-size: 13px; color: #5B6370">Bersama unit ambulans</span><strong style="font-size: 15px">AMB-PSC-02 · Laila Fitri</strong></span>
+<span style="padding: 3px 10px; border-radius: 999px; background: #DCFAE6; color: #067647; font-size: 12px; font-weight: 800">Di lokasi</span>
+</div>
+
+<section aria-labelledby="status-h" style="padding: 16px; border-radius: 18px; background: #fff; display: flex; flex-direction: column; gap: 14px">
+<h2 id="status-h" style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #5B6370">STATUS PENUGASAN</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<li style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; line-height: 1.2">
+<span aria-hidden="true" style="height: 8px; border-radius: 999px; {{st.bar}}"></span>
+<span style="{{st.text}}">{{st.label}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B6370">{{st.time}}</span>
+</li>
+</sc-for>
+</ol>
+<button type="button" onClick="{{advance}}" style="min-height: 60px; border-radius: 14px; border: 0; background: #14181F; color: #FFC72C; font-family: 'Archivo', sans-serif; font-stretch: 85%; font-weight: 800; font-size: 19px; text-transform: uppercase; letter-spacing: 0.02em; cursor: pointer">{{actionLabel}}</button>
+<span style="font-size: 13px; color: #5B6370; text-align: center">{{actionNote}}</span>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{noTask}}" hint-placeholder-val="{{false}}">
+<main style="padding: 16px; display: flex; flex-direction: column; gap: 14px; animation: sg-in .3s ease-out">
+<div role="status" style="padding: 20px; border-radius: 18px; background: #DCFAE6; color: #054F31; display: flex; flex-direction: column; gap: 6px">
+<strong style="font-family: 'Archivo', sans-serif; font-stretch: 80%; font-size: 28px; line-height: 1.05; text-transform: uppercase">Tidak ada tugas aktif</strong>
+<span>INS-0005 selesai dan lokasi sudah aman. Unit kembali tersedia untuk ditugaskan.</span>
+</div>
+<button type="button" onClick="{{reset}}" style="min-height: 52px; border-radius: 14px; border: 1.5px solid #C9C6BC; background: #fff; font-size: 16px; font-weight: 700; color: #14181F; cursor: pointer">Ulangi demo tugas</button>
+<h2 style="margin: 8px 0 0; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #5B6370">RIWAYAT HARI INI</h2>
+<div style="padding: 14px; border-radius: 14px; background: #fff; display: flex; justify-content: space-between; gap: 10px"><span style="display: flex; flex-direction: column; line-height: 1.3"><strong>INS-0005 · Dinoyo</strong><span style="font-size: 13px; color: #5B6370">Tiba 9 mnt setelah ditugaskan</span></span><span style="padding: 3px 10px; align-self: flex-start; border-radius: 999px; background: #DCFAE6; color: #067647; font-size: 12px; font-weight: 800">Selesai</span></div>
+</main>
+</sc-if>
+
+<nav aria-label="Menu petugas" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 8px 8px 14px; background: #fff; border-top: 1px solid #E2DFD6">
+<a href="M-Polisi-Beranda.dc.html" style="min-height: 56px; border-radius: 12px; color: #5B6370; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Beranda</a>
+<a href="M-Polisi.dc.html" aria-current="page" style="min-height: 56px; border-radius: 12px; background: #DBEAFE; color: #1E40AF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 800; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>Tugas</a>
+<a href="M-Polisi-Beranda.dc.html" style="min-height: 56px; border-radius: 12px; color: #5B6370; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Riwayat</a>
+<a href="Main.dc.html" style="min-height: 56px; border-radius: 12px; color: #5B6370; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Akun</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1 };
+  }
+  renderVals() {
+    const s = this.state;
+    const L = ['Ditugaskan', 'Berangkat', 'Di lokasi', 'Selesai'];
+    const T = ['10.31', '10.33', '10.40', '11.20'];
+    const act = [
+      ['Berangkat sekarang', 'Mengubah status menjadi berangkat dan mencatat waktunya.'],
+      ['Tiba di lokasi', 'Tekan saat unit sudah sampai di titik kejadian.'],
+      ['Selesai, lokasi aman', 'Unit otomatis kembali tersedia setelah selesai.']
+    ];
+    const done = s.step >= 3;
+    return {
+      hasTask: !done, noTask: done,
+      unitStatus: done ? 'Tersedia' : 'Bertugas',
+      unitDot: done ? 'background: #4ADE80;' : 'background: #FFC72C;',
+      steps: L.map((l, i) => ({
+        label: l, time: i <= s.step ? T[i] : '—',
+        bar: i < s.step ? 'background: #14181F;' : i === s.step ? 'background: #1E40AF;' : 'background: #E7E5DD;',
+        text: i <= s.step ? 'color: #14181F;' : 'color: #5B6370;'
+      })),
+      actionLabel: done ? '' : act[s.step][0],
+      actionNote: done ? '' : act[s.step][1],
+      advance: () => this.setState({ step: Math.min(3, s.step + 1) }),
+      reset: () => this.setState({ step: 0 })
+    };
+  }
+}
+</script>
+</body>
+</html>

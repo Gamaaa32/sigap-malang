@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Admin: verifikasi dan dispatch</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Public+Sans:wght@400..800&amp;display=swap">
+<style>
+body{margin:0;background:#F5F4EF}
+button,input,select,textarea{font-family:inherit}
+a{color:#1E4FD8}a:hover{color:#14181F}
+input:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #1E4FD8;outline-offset:2px}
+button,a{transition:background-color .15s,color .15s,transform .15s,box-shadow .15s}
+button:not(:disabled):active,a:active{transform:scale(.98)}
+@media (hover:hover){nav[aria-label="Menu admin"] a:not([aria-current]):hover{background:rgba(255,255,255,.08);color:#fff}}
+@keyframes sg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sg-ring{0%{box-shadow:0 0 0 0 rgba(255,199,44,.8)}100%{box-shadow:0 0 0 14px rgba(255,199,44,0)}}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: 'Public Sans', system-ui, sans-serif; color: #14181F; background: #F5F4EF; font-size: 15px; line-height: 1.45">
+
+<aside style="flex: 1 1 210px; box-sizing: border-box; background: #14181F; color: #fff; padding: 20px 14px; display: flex; flex-direction: column; gap: 24px">
+<a href="Admin-Dispatch.dc.html" aria-label="SIGAP admin" style="display: inline-flex; align-items: center; gap: 10px; padding: 0 6px; color: #fff; text-decoration: none">
+<svg width="32" height="32" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="7" width="30" height="30" rx="4" transform="rotate(45 22 22)" fill="#FFC72C"></rect><path d="M11 23h6l3-6 4 11 3-5h6" fill="none" stroke="#14181F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 900; font-size: 22px">SIGAP</span>
+<span style="padding: 2px 8px; border-radius: 6px; background: #FFC72C; color: #14181F; font-size: 11px; font-weight: 800">ADMIN</span>
+</a>
+<nav aria-label="Menu admin" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="Admin-Dispatch.dc.html" aria-current="page" style="flex: 1 1 170px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; background: #fff; color: #14181F; text-decoration: none; font-weight: 700"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>Dispatch</a>
+<a href="Admin-Petugas.dc.html" style="flex: 1 1 170px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #C9CED6; text-decoration: none; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg>Unit dan petugas</a>
+<a href="Admin-Laporan.dc.html" style="flex: 1 1 170px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #C9CED6; text-decoration: none; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Laporan</a>
+<a href="Publik-Peta.dc.html" style="flex: 1 1 170px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; border-radius: 10px; color: #C9CED6; text-decoration: none; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Peta publik</a>
+</nav>
+<div style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 6px 0; border-top: 1px solid rgba(255,255,255,0.15)">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #FFC72C; color: #14181F; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px">RN</span>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25; font-size: 14px"><strong>Rina</strong><span style="color: #C9CED6; font-size: 12px; font-family: 'JetBrains Mono', monospace">rina@admin.sigap.id</span></span>
+<a href="Main.dc.html" style="color: #C9CED6; text-decoration: none; padding: 10px 4px; font-size: 14px">Keluar</a>
+</div>
+</aside>
+
+<main style="flex: 999 1 860px; min-width: 0; box-sizing: border-box; padding: 20px 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap">
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 900; font-size: 40px; line-height: 1; text-transform: uppercase">Dispatch</h1>
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #5B6370">Jumat 20 Nov · 10.31 WIB</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; background: #FFF4D1; font-weight: 700; font-size: 14px"><span aria-hidden="true" style="width: 10px; height: 10px; transform: rotate(45deg); background: #14181F"></span>{{kpiBaru}} laporan baru</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; background: #fff; font-weight: 700; font-size: 14px">{{kpiAktif}} insiden aktif</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; background: #CFFAFE; color: #0E7490; font-weight: 700; font-size: 14px">Ambulans tersedia {{kpiAmb}}</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 10px; background: #DBEAFE; color: #1E40AF; font-weight: 700; font-size: 14px">Polisi tersedia {{kpiPol}}</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+
+<section aria-labelledby="antrean" style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 id="antrean" style="margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #5B6370">ANTREAN LAPORAN</h2>
+<sc-for list="{{queue}}" as="q" hint-placeholder-count="3">
+<button type="button" onClick="{{q.pick}}" aria-pressed="{{q.pressed}}" style="display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 14px; text-align: left; font-size: 14px; color: #14181F; cursor: pointer; {{q.cardStyle}}">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%">
+<span style="display: inline-flex; align-items: center; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px">{{q.kode}}</span><span style="padding: 1px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; {{q.srcStyle}}">{{q.sumber}}</span></span>
+<span style="font-size: 12px; font-weight: 700; color: #5B6370">{{q.umur}}</span>
+</span>
+<span style="font-weight: 600; line-height: 1.35">{{q.deskripsi}}</span>
+<span style="display: flex; justify-content: space-between; gap: 8px; width: 100%; font-size: 13px; color: #5B6370"><span>{{q.lokasi}}</span><span style="padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; {{q.stStyle}}">{{q.status}}</span></span>
+<sc-if value="{{q.dupHint}}" hint-placeholder-val="{{false}}"><span style="display: flex; gap: 6px; padding: 6px 8px; border-radius: 8px; background: #FEF0C7; color: #93370D; font-size: 12px; font-weight: 700">Kemungkinan sama dengan INS-0004 (sekitar 60 m)</span></sc-if>
+</button>
+</sc-for>
+</section>
+
+<section aria-label="Peta operasi" style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 16px; overflow: hidden; border: 1px solid #D7D4CB; background: #ECEAE3">
+<img src="/_blob/0e9ea4136e55adf287f903d6a16c085b" alt="Peta ilustrasi Kota Malang dengan posisi laporan, insiden, dan unit" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<sc-for list="{{rsPins}}" as="h" hint-placeholder-count="4">
+<span title="{{h.nama}}" aria-hidden="true" style="position: absolute; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 6px; background: #fff; border: 2px solid #B42318; color: #B42318; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; line-height: 1; {{h.pos}}">+</span>
+</sc-for>
+<sc-for list="{{unitPins}}" as="u" hint-placeholder-count="7">
+<span aria-hidden="true" style="position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 4px; padding: 3px 7px 3px 4px; border-radius: 999px; border: 2px solid #fff; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; box-shadow: 0 2px 6px rgba(20,24,31,0.3); {{u.style}}"><span style="width: 14px; height: 14px; border-radius: 50%; background: rgba(255,255,255,0.9); color: #14181F; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900">{{u.glyph}}</span>{{u.kode}}</span>
+</sc-for>
+<sc-for list="{{insPins}}" as="i" hint-placeholder-count="2">
+<span aria-hidden="true" style="position: absolute; transform: translate(-50%, -50%); padding: 4px 8px; border-radius: 8px; background: #B42318; color: #fff; border: 2px solid #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; {{i.pos}}">{{i.kode}}</span>
+</sc-for>
+<sc-for list="{{lapPins}}" as="l" hint-placeholder-count="3">
+<span aria-hidden="true" style="position: absolute; width: 20px; height: 20px; transform: translate(-50%, -50%) rotate(45deg); border-radius: 4px; background: #FFC72C; border: 2px solid #14181F; {{l.style}}"></span>
+</sc-for>
+<sc-if value="{{hasRoute}}" hint-placeholder-val="{{false}}">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none"><line x1="{{route.ax}}" y1="{{route.ay}}" x2="{{route.lx}}" y2="{{route.ly}}" stroke="#0E7490" stroke-width="0.6" stroke-dasharray="1.6 1.2"></line><line x1="{{route.px}}" y1="{{route.py}}" x2="{{route.lx}}" y2="{{route.ly}}" stroke="#1E40AF" stroke-width="0.6" stroke-dasharray="1.6 1.2"></line></svg>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; font-weight: 600; color: #3A404A">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; transform: rotate(45deg); background: #FFC72C; border: 2px solid #14181F"></span>Laporan baru</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 12px; border-radius: 3px; background: #B42318"></span>Insiden</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #0E7490"></span>Ambulans (A)</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #1E4FD8"></span>Polisi (P)</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: #5B6370"></span>Unit bertugas</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 12px; height: 12px; border-radius: 3px; border: 2px solid #B42318; background: #fff"></span>Rumah sakit</span>
+</div>
+</section>
+
+<section aria-labelledby="panel-title" style="flex: 1 1 340px; min-width: 0; box-sizing: border-box; padding: 18px; border-radius: 16px; background: #fff; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: #5B6370">{{stepLabel}}</span>
+<h2 id="panel-title" style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 82%; font-weight: 800; font-size: 24px; line-height: 1.1">{{panelTitle}}</h2>
+</div>
+
+<sc-if value="{{isVerif}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 12px; animation: sg-in .25s ease-out">
+<p style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #F5F4EF; font-size: 14px">"{{cur.deskripsi}}"<br><span style="color: #5B6370; font-size: 13px">{{cur.pelapor}} · {{cur.lokasi}}</span></p>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 13px">Jenis kejadian
+<select style="min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid #C9C6BC; background: #fff; font-size: 15px; color: #14181F"><option>Tabrakan antarkendaraan</option><option>Menabrak pejalan kaki</option><option>Kecelakaan kendaraan tunggal</option><option>Tabrak lari</option><option>Kecelakaan ringan tanpa korban luka</option></select>
+</label>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="kep" style="font-weight: 700; font-size: 13px">Tingkat keparahan</span>
+<div role="radiogroup" aria-labelledby="kep" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{keparahan}}" as="k" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{k.checked}}" onClick="{{k.pick}}" style="min-height: 44px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer; {{k.style}}">{{k.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 13px">Jumlah korban
+<input type="number" min="0" value="{{cur.korban}}" style="min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid #C9C6BC; font-size: 15px; color: #14181F">
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 13px">Wilayah (otomatis)
+<input type="text" value="{{cur.wilayah}}" readonly style="min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid #E2DFD6; background: #F5F4EF; font-size: 15px; color: #14181F">
+</label>
+</div>
+<button type="button" onClick="{{verify}}" style="min-height: 50px; border-radius: 12px; border: 0; background: #14181F; color: #FFC72C; font-family: 'Archivo', sans-serif; font-stretch: 85%; font-weight: 800; font-size: 16px; text-transform: uppercase; cursor: pointer">Jadikan insiden baru</button>
+<sc-if value="{{cur.dup}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{merge}}" style="min-height: 46px; border-radius: 12px; border: 1.5px solid #14181F; background: #fff; color: #14181F; font-size: 15px; font-weight: 800; cursor: pointer">Gabungkan ke INS-0004</button>
+</sc-if>
+<button type="button" onClick="{{reject}}" style="min-height: 44px; border-radius: 12px; border: 0; background: transparent; color: #B42318; font-size: 15px; font-weight: 800; cursor: pointer">Tolak laporan</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isDispatch}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px; animation: sg-in .25s ease-out">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 800; font-size: 13px; color: #0E7490">AMBULANS TERDEKAT · TERSEDIA</span>
+<sc-for list="{{ambOpts}}" as="o" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 12px; border-radius: 10px; font-size: 14px; text-align: left; color: #14181F; cursor: pointer; {{o.style}}">
+<span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; flex: none; {{o.radio}}"></span>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px">{{o.kode}}</strong><span style="font-size: 12px; color: #5B6370">{{o.instansi}}</span></span>
+<strong>{{o.km}} km</strong>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-weight: 800; font-size: 13px; color: #1E40AF">POLISI TERDEKAT · TERSEDIA</span>
+<sc-for list="{{polOpts}}" as="o" hint-placeholder-count="2">
+<button type="button" role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 12px; border-radius: 10px; font-size: 14px; text-align: left; color: #14181F; cursor: pointer; {{o.style}}">
+<span aria-hidden="true" style="width: 18px; height: 18px; border-radius: 50%; flex: none; {{o.radio}}"></span>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px">{{o.kode}}</strong><span style="font-size: 12px; color: #5B6370">{{o.instansi}}</span></span>
+<strong>{{o.km}} km</strong>
+</button>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 13px">Rumah sakit tujuan (ambulans)
+<select style="min-height: 44px; padding: 0 10px; border-radius: 10px; border: 1.5px solid #C9C6BC; background: #fff; font-size: 15px; color: #14181F"><sc-for list="{{rsOpts}}" as="r" hint-placeholder-count="3"><option>{{r.label}}</option></sc-for></select>
+</label>
+<p style="margin: 0; font-size: 12px; color: #5B6370">Jarak garis lurus dari fungsi cari_unit_terdekat(). Keputusan akhir tetap di operator.</p>
+<button type="button" onClick="{{assign}}" style="min-height: 50px; border-radius: 12px; border: 0; background: #14181F; color: #FFC72C; font-family: 'Archivo', sans-serif; font-stretch: 85%; font-weight: 800; font-size: 16px; text-transform: uppercase; cursor: pointer">Tugaskan 2 unit</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display: flex; flex-direction: column; gap: 10px; animation: sg-in .25s ease-out">
+<div style="padding: 14px; border-radius: 12px; font-size: 14px; {{doneStyle}}"><strong style="display: block; font-size: 16px">{{doneTitle}}</strong>{{doneText}}</div>
+<button type="button" onClick="{{next}}" style="min-height: 46px; border-radius: 12px; border: 1.5px solid #C9C6BC; background: #fff; color: #14181F; font-size: 15px; font-weight: 800; cursor: pointer">Laporan berikutnya</button>
+</div>
+</sc-if>
+</section>
+</div>
+
+<section aria-labelledby="aktif" style="padding: 18px; border-radius: 16px; background: #fff; display: flex; flex-direction: column; gap: 10px">
+<h2 id="aktif" style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 85%; font-weight: 800; font-size: 20px; text-transform: uppercase">Penugasan aktif</h2>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #5B6370; font-size: 12px; letter-spacing: 0.04em"><th style="padding: 8px 10px; font-weight: 800">UNIT</th><th style="padding: 8px 10px; font-weight: 800">INSIDEN</th><th style="padding: 8px 10px; font-weight: 800">STATUS</th><th style="padding: 8px 10px; font-weight: 800">SEJAK DITUGASKAN</th><th style="padding: 8px 10px; font-weight: 800">RUMAH SAKIT</th></tr></thead>
+<tbody>
+<sc-for list="{{aktif}}" as="p" hint-placeholder-count="1">
+<tr style="border-top: 1px solid #ECE9E1; animation: sg-in .3s ease-out">
+<td style="padding: 10px; font-family: 'JetBrains Mono', monospace; font-weight: 700">{{p.unit}}</td>
+<td style="padding: 10px">{{p.insiden}}</td>
+<td style="padding: 10px"><span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; {{p.chip}}">{{p.status}}</span></td>
+<td style="padding: 10px; font-family: 'JetBrains Mono', monospace">{{p.sejak}}</td>
+<td style="padding: 10px">{{p.rs}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<p style="margin: 0; font-size: 13px; color: #5B6370">Data contoh. Peta ilustrasi; implementasi memakai Leaflet + OpenStreetMap.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sel: 'L7', st: {}, kep: 'berat', amb: null, pol: null, assigned: {} };
+  }
+  renderVals() {
+    const s = this.state;
+    const L = [
+      { id: 'L7', kode: 'LPR-0007', sumber: 'WEB', umur: '1 mnt', deskripsi: 'Motor dan mobil bertabrakan di depan kampus, satu orang belum sadar.', lokasi: 'Jl. MT Haryono, Dinoyo', wilayah: 'Dinoyo, Lowokwaru', pelapor: 'Andi Wijaya (warga)', korban: 1, x: 26, y: 31, dup: false },
+      { id: 'L8', kode: 'LPR-0008', sumber: '112', umur: '3 mnt', deskripsi: 'Pejalan kaki tertabrak motor, kaki terluka.', lokasi: 'Jl. S. Supriadi, Sukun', wilayah: 'Sukun, Sukun', pelapor: 'Diinput dari 112 oleh Rina', korban: 1, x: 25, y: 69, dup: false },
+      { id: 'L9', kode: 'LPR-0009', sumber: 'WEB', umur: '4 mnt', deskripsi: 'Ada tabrakan di perempatan Borobudur, jalan macet.', lokasi: 'Jl. Borobudur, Blimbing', wilayah: 'Blimbing, Blimbing', pelapor: 'Putri Lestari (warga)', korban: 0, x: 69, y: 23, dup: true }
+    ];
+    const U = [
+      { kode: 'AMB-PSC-01', jenis: 'ambulans', inst: 'PSC 119 Kota Malang', x: 47, y: 50 },
+      { kode: 'AMB-PSC-02', jenis: 'ambulans', inst: 'PSC 119 Kota Malang', x: 31, y: 26 },
+      { kode: 'AMB-RLA-01', jenis: 'ambulans', inst: 'Ambulans relawan A', x: 31, y: 74 },
+      { kode: 'AMB-RLB-01', jenis: 'ambulans', inst: 'Ambulans relawan B', x: 80, y: 56 },
+      { kode: 'POL-01', jenis: 'polisi', inst: 'Polresta Malang Kota', x: 71, y: 19, busy: true },
+      { kode: 'POL-02', jenis: 'polisi', inst: 'Polresta Malang Kota', x: 57, y: 31 },
+      { kode: 'POL-03', jenis: 'polisi', inst: 'Polresta Malang Kota', x: 20, y: 79 }
+    ];
+    const RS = [
+      { nama: 'RSUD Dr. Saiful Anwar', x: 48, y: 47 },
+      { nama: 'RS Lavalette', x: 58, y: 45 },
+      { nama: 'RS Panti Nirmala', x: 46, y: 73 },
+      { nama: 'RSI Unisma', x: 17, y: 25 }
+    ];
+    const km = (a, b) => (Math.hypot(a.x - b.x, (a.y - b.y) * 2 / 3) * 0.12).toFixed(1);
+    const busySet = {};
+    Object.keys(s.assigned).forEach((k) => { busySet[s.assigned[k].amb] = 1; busySet[s.assigned[k].pol] = 1; });
+    const isBusy = (u) => u.busy || !!busySet[u.kode];
+    const cur = L.find((l) => l.id === s.sel) || L[0];
+    const stOf = (l) => s.st[l.id] || 'baru';
+    const curSt = stOf(cur);
+    const nearest = (jenis) => U.filter((u) => u.jenis === jenis && !isBusy(u)).map((u) => ({ u: u, d: parseFloat(km(u, cur)) })).sort((a, b) => a.d - b.d);
+    const ambList = nearest('ambulans').slice(0, 3), polList = nearest('polisi').slice(0, 2);
+    const ambSel = s.amb || (ambList[0] && ambList[0].u.kode);
+    const polSel = s.pol || (polList[0] && polList[0].u.kode);
+    const optOn = 'border: 2px solid #14181F; background: #FFF4D1;';
+    const optOff = 'border: 1.5px solid #E2DFD6; background: #fff;';
+    const radioOn = 'border: 6px solid #14181F; background: #fff;';
+    const radioOff = 'border: 2px solid #8E8A80; background: #fff;';
+    const opt = (list, selKode, key) => list.map((o) => ({
+      kode: o.u.kode, instansi: o.u.inst, km: o.d.toFixed(1),
+      checked: o.u.kode === selKode ? 'true' : 'false',
+      style: o.u.kode === selKode ? optOn : optOff, radio: o.u.kode === selKode ? radioOn : radioOff,
+      pick: () => { const p = {}; p[key] = o.u.kode; this.setState(p); }
+    }));
+    const stChip = {
+      baru: ['Baru', 'background: #FFF4D1; color: #6B4E00;'],
+      verif: ['Terverifikasi', 'background: #DBEAFE; color: #1E40AF;'],
+      dispatch: ['Ditangani', 'background: #FEF0C7; color: #93370D;'],
+      duplikat: ['Duplikat', 'background: #E7E5DD; color: #3A404A;'],
+      ditolak: ['Ditolak', 'background: #FEE4E2; color: #B42318;']
+    };
+    const setSt = (v, extra) => { const n = Object.assign({}, this.state.st); n[cur.id] = v; this.setState(Object.assign({ st: n }, extra || {})); };
+    const K = [['ringan', 'Ringan', '#3F6212', '#ECFCCB'], ['sedang', 'Sedang', '#93370D', '#FEF0C7'], ['berat', 'Berat', '#B42318', '#FEE4E2']];
+    const insiden = [{ kode: 'INS-0004', x: 70, y: 23 }];
+    L.forEach((l, i) => { if (stOf(l) === 'verif' || stOf(l) === 'dispatch') insiden.push({ kode: 'INS-' + String(5 + i).padStart(4, '0'), x: l.x, y: l.y + 4 }); });
+    const aktif = [{ unit: 'POL-01', insiden: 'INS-0004 · Blimbing', status: 'Di lokasi', chip: 'background: #DCFAE6; color: #067647;', sejak: '9 mnt', rs: '—' }];
+    Object.keys(s.assigned).forEach((k) => {
+      const a = s.assigned[k], l = L.find((x) => x.id === k);
+      aktif.unshift({ unit: a.pol, insiden: a.ins + ' · ' + l.wilayah.split(',')[0], status: 'Ditugaskan', chip: 'background: #FEF0C7; color: #93370D;', sejak: '0 mnt', rs: '—' });
+      aktif.unshift({ unit: a.amb, insiden: a.ins + ' · ' + l.wilayah.split(',')[0], status: 'Ditugaskan', chip: 'background: #FEF0C7; color: #93370D;', sejak: '0 mnt', rs: a.rs });
+    });
+    const rsSorted = RS.map((r) => ({ r: r, d: parseFloat(km(r, cur)) })).sort((a, b) => a.d - b.d);
+    const ambU = U.find((u) => u.kode === ambSel), polU = U.find((u) => u.kode === polSel);
+    const insKode = 'INS-' + String(5 + L.indexOf(cur)).padStart(4, '0');
+    let doneTitle = '', doneText = '', doneStyle = '';
+    if (curSt === 'dispatch') { const a = s.assigned[cur.id]; doneTitle = 'Unit ditugaskan ke ' + a.ins; doneText = a.amb + ' dan ' + a.pol + ' menerima tugas di ponsel petugas. Status unit berubah menjadi bertugas lewat trigger.'; doneStyle = 'background: #DCFAE6; color: #054F31;'; }
+    if (curSt === 'duplikat') { doneTitle = 'Digabung ke INS-0004'; doneText = 'Laporan ditandai duplikat. Pelapor melihat status "Digabung" di halaman Laporanku.'; doneStyle = 'background: #F5F4EF; color: #14181F;'; }
+    if (curSt === 'ditolak') { doneTitle = 'Laporan ditolak'; doneText = 'Laporan tidak masuk peta titik rawan. Tercatat siapa yang menolak.'; doneStyle = 'background: #FEE4E2; color: #7A271A;'; }
+    const baruCount = L.filter((l) => stOf(l) === 'baru').length;
+    return {
+      kpiBaru: baruCount,
+      kpiAktif: insiden.length,
+      kpiAmb: U.filter((u) => u.jenis === 'ambulans' && !isBusy(u)).length + '/4',
+      kpiPol: U.filter((u) => u.jenis === 'polisi' && !isBusy(u)).length + '/3',
+      queue: L.map((l) => {
+        const st = stOf(l), selected = l.id === cur.id;
+        return {
+          kode: l.kode, sumber: l.sumber, umur: l.umur, deskripsi: l.deskripsi, lokasi: l.lokasi,
+          srcStyle: l.sumber === '112' ? 'background: #14181F; color: #FFC72C;' : 'background: #E7E5DD; color: #14181F;',
+          status: stChip[st][0], stStyle: stChip[st][1],
+          dupHint: l.dup && st === 'baru',
+          pressed: selected ? 'true' : 'false',
+          cardStyle: (selected ? 'border: 2px solid #14181F; background: #fff; box-shadow: 0 4px 14px rgba(20,24,31,0.12);' : 'border: 1.5px solid #E2DFD6; background: #fff;') + (st === 'baru' ? '' : ' opacity: 0.72;'),
+          pick: () => this.setState({ sel: l.id, amb: null, pol: null })
+        };
+      }),
+      lapPins: L.filter((l) => stOf(l) === 'baru').map((l) => ({ style: 'left: ' + l.x + '%; top: ' + l.y + '%;' + (l.id === cur.id ? ' animation: sg-ring 1.4s ease-out infinite; z-index: 3;' : '') })),
+      insPins: insiden.map((i) => ({ kode: i.kode, pos: 'left: ' + i.x + '%; top: ' + (i.y + 5) + '%;' })),
+      unitPins: U.map((u) => ({ kode: u.kode, glyph: u.jenis === 'ambulans' ? 'A' : 'P', style: 'left: ' + u.x + '%; top: ' + u.y + '%; background: ' + (isBusy(u) ? '#5B6370' : (u.jenis === 'ambulans' ? '#0E7490' : '#1E4FD8')) + ';' })),
+      rsPins: RS.map((r) => ({ nama: r.nama, pos: 'left: ' + r.x + '%; top: ' + r.y + '%;' })),
+      hasRoute: curSt === 'verif' && !!ambU && !!polU,
+      route: { lx: cur.x, ly: cur.y, ax: ambU ? ambU.x : 0, ay: ambU ? ambU.y : 0, px: polU ? polU.x : 0, py: polU ? polU.y : 0 },
+      stepLabel: curSt === 'baru' ? 'LANGKAH 1 DARI 2 · VERIFIKASI' : curSt === 'verif' ? 'LANGKAH 2 DARI 2 · PENUGASAN · ' + insKode : 'SELESAI DIPROSES',
+      panelTitle: cur.kode + ' · ' + cur.lokasi.split(',')[1].trim(),
+      isVerif: curSt === 'baru', isDispatch: curSt === 'verif', isDone: curSt === 'dispatch' || curSt === 'duplikat' || curSt === 'ditolak',
+      cur: { deskripsi: cur.deskripsi, pelapor: cur.pelapor, lokasi: cur.lokasi, korban: cur.korban, wilayah: cur.wilayah, dup: cur.dup },
+      keparahan: K.map((k) => ({ label: k[1], checked: s.kep === k[0] ? 'true' : 'false', style: s.kep === k[0] ? 'border: 2px solid ' + k[2] + '; background: ' + k[3] + '; color: ' + k[2] + ';' : 'border: 1.5px solid #C9C6BC; background: #fff; color: #3A404A;', pick: () => this.setState({ kep: k[0] }) })),
+      verify: () => setSt('verif'),
+      merge: () => setSt('duplikat'),
+      reject: () => setSt('ditolak'),
+      ambOpts: opt(ambList, ambSel, 'amb'),
+      polOpts: opt(polList, polSel, 'pol'),
+      rsOpts: rsSorted.slice(0, 3).map((r) => ({ label: r.r.nama + ' · ' + r.d.toFixed(1) + ' km' })),
+      assign: () => { const a = Object.assign({}, this.state.assigned); a[cur.id] = { amb: ambSel, pol: polSel, ins: insKode, rs: rsSorted[0].r.nama }; const n = Object.assign({}, this.state.st); n[cur.id] = 'dispatch'; this.setState({ assigned: a, st: n, amb: null, pol: null }); },
+      doneTitle: doneTitle, doneText: doneText, doneStyle: doneStyle,
+      next: () => { const nx = L.find((l) => stOf(l) === 'baru' && l.id !== cur.id); if (nx) this.setState({ sel: nx.id, amb: null, pol: null }); },
+      aktif: aktif
+    };
+  }
+}
+</script>
+</body>
+</html>

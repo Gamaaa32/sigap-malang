@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Peta titik rawan kecelakaan Kota Malang</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Public+Sans:wght@400..800&amp;display=swap">
+<style>
+body{margin:0;background:#F5F4EF}
+button,input,select,textarea{font-family:inherit}
+a{color:#1E4FD8}a:hover{color:#14181F}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #1E4FD8;outline-offset:2px}
+button,a{transition:background-color .15s,color .15s,transform .15s,box-shadow .15s}
+button:active,a:active{transform:scale(.98)}
+@media (hover:hover){ol button:hover{background:#F0EEE7 !important}}
+@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+</style>
+</helmet>
+<div style="font-family: 'Public Sans', system-ui, sans-serif; color: #14181F; background: #F5F4EF; font-size: 16px; line-height: 1.5">
+
+<header style="background: #14181F; color: #fff; padding: 14px 24px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+<a href="Publik-Peta.dc.html" aria-label="SIGAP Malang, beranda" style="display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none">
+<svg width="34" height="34" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="7" width="30" height="30" rx="4" transform="rotate(45 22 22)" fill="#FFC72C"></rect><path d="M11 23h6l3-6 4 11 3-5h6" fill="none" stroke="#14181F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 900; font-size: 24px; letter-spacing: 0.02em">SIGAP</span>
+</a>
+<nav aria-label="Menu publik" style="display: flex; flex-wrap: wrap; gap: 4px; flex: 1 1 auto">
+<a href="Publik-Peta.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; background: rgba(255,255,255,0.12); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px">Peta titik rawan</a>
+<a href="#cara" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 10px; color: #C9CED6; text-decoration: none; font-weight: 600; font-size: 15px">Cara melapor</a>
+</nav>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.35); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px">Masuk</a>
+<a href="M-User-Lapor.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; background: #FFC72C; color: #14181F; text-decoration: none; font-weight: 800; font-size: 15px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg>Kirim laporan</a>
+</div>
+</div>
+</header>
+
+<div role="note" style="background: #FFC72C; color: #14181F; padding: 10px 24px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 15px">
+<strong>Ada korban dan butuh pertolongan sekarang? Telepon 112.</strong>
+<span>Laporan di SIGAP diverifikasi operator dan tidak menggantikan panggilan darurat.</span>
+</div>
+</div>
+
+<main style="padding: 32px 24px 64px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 720px">
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 900; font-size: 52px; line-height: 0.95; text-transform: uppercase">Titik rawan kecelakaan Kota Malang</h1>
+<p style="margin: 0; color: #5B6370">Dihitung dari insiden yang sudah diverifikasi operator. Data pelapor tidak ditampilkan.</p>
+</div>
+<div role="group" aria-label="Periode" style="display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: #E7E5DD">
+<button type="button" onClick="{{setBulan}}" aria-pressed="{{bulanPressed}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 9px; font-size: 15px; font-weight: 700; cursor: pointer; {{bulanStyle}}">30 hari</button>
+<button type="button" onClick="{{setTahun}}" aria-pressed="{{tahunPressed}}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 9px; font-size: 15px; font-weight: 700; cursor: pointer; {{tahunStyle}}">12 bulan</button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<div style="padding: 16px 18px; border-radius: 14px; background: #fff; display: flex; flex-direction: column"><span style="font-size: 14px; color: #5B6370">Insiden terverifikasi</span><strong style="font-family: 'Archivo', sans-serif; font-stretch: 85%; font-size: 34px; line-height: 1.1">{{total}}</strong></div>
+<div style="padding: 16px 18px; border-radius: 14px; background: #fff; display: flex; flex-direction: column"><span style="font-size: 14px; color: #5B6370">Kelurahan paling rawan</span><strong style="font-family: 'Archivo', sans-serif; font-stretch: 85%; font-size: 34px; line-height: 1.1">{{topName}}</strong></div>
+<div style="padding: 16px 18px; border-radius: 14px; background: #fff; display: flex; flex-direction: column"><span style="font-size: 14px; color: #5B6370">Jam paling rawan</span><strong style="font-family: 'Archivo', sans-serif; font-stretch: 85%; font-size: 34px; line-height: 1.1">17.00–19.00</strong></div>
+<div style="padding: 16px 18px; border-radius: 14px; background: #fff; display: flex; flex-direction: column"><span style="font-size: 14px; color: #5B6370">Status data</span><strong style="font-family: 'Archivo', sans-serif; font-stretch: 85%; font-size: 34px; line-height: 1.1; color: #B54708">Contoh</strong></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section aria-label="Peta" style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 18px; overflow: hidden; background: #ECEAE3; border: 1px solid #D7D4CB">
+<img src="/_blob/0e9ea4136e55adf287f903d6a16c085b" alt="Peta ilustrasi Kota Malang dengan lima kecamatan" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="12">
+<button type="button" onClick="{{a.pick}}" aria-label="{{a.aria}}" style="position: absolute; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid #fff; color: #fff; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; {{a.pinStyle}}">{{a.count}}</button>
+</sc-for>
+<div style="position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,0.94); font-size: 13px; font-weight: 600">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: #B42318"></span>Tinggi (10+)</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: #B54708"></span>Sedang (5–9)</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: #5B6370"></span>Rendah (1–4)</span>
+<span style="color: #5B6370">Angka = jumlah insiden. Ukuran lingkaran ikut jumlah.</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5B6370">Peta ilustrasi untuk desain. Implementasi memakai peta OpenStreetMap (Leaflet) dengan titik dari view v_titik_rawan.</p>
+</section>
+
+<aside aria-labelledby="peringkat" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="padding: 20px; border-radius: 18px; background: #14181F; color: #fff; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: #FFC72C">KELURAHAN DIPILIH</span>
+<strong style="font-family: 'Archivo', sans-serif; font-stretch: 80%; font-size: 30px; line-height: 1">{{sel.kelurahan}}</strong>
+<span style="color: #C9CED6; font-size: 14px">Kecamatan {{sel.kecamatan}}</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<span style="display: flex; flex-direction: column; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.08); font-size: 13px; color: #C9CED6"><strong style="font-size: 22px; color: #fff">{{sel.count}}</strong>insiden</span>
+<span style="display: flex; flex-direction: column; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.08); font-size: 13px; color: #C9CED6"><strong style="font-size: 22px; color: #fff">{{sel.berat}}</strong>keparahan berat</span>
+</div>
+<span style="font-size: 14px; color: #E5E7EB">Jenis terbanyak: <strong>{{sel.jenis}}</strong></span>
+<span style="font-size: 14px; color: #E5E7EB">Ruas yang sering muncul: <strong>{{sel.ruas}}</strong></span>
+</div>
+
+<div style="padding: 20px; border-radius: 18px; background: #fff; display: flex; flex-direction: column; gap: 10px">
+<h2 id="peringkat" style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 85%; font-weight: 800; font-size: 20px; text-transform: uppercase">Peringkat kelurahan</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px">
+<sc-for list="{{ranked}}" as="r" hint-placeholder-count="8">
+<li><button type="button" onClick="{{r.pick}}" aria-pressed="{{r.pressed}}" style="width: 100%; display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 10px; border-radius: 10px; border: 0; text-align: left; font-size: 15px; color: #14181F; cursor: pointer; {{r.rowStyle}}">
+<span style="width: 22px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; color: #5B6370">{{r.rank}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.25"><strong>{{r.kelurahan}}</strong><span style="font-size: 13px; color: #5B6370">{{r.kecamatan}} · {{r.tier}}</span></span>
+<span style="flex: 0 0 80px; height: 8px; border-radius: 999px; background: #EEECE5; overflow: hidden"><span style="display: block; height: 100%; border-radius: 999px; {{r.barStyle}}"></span></span>
+<strong style="width: 28px; text-align: right">{{r.count}}</strong>
+</button></li>
+</sc-for>
+</ol>
+</div>
+</aside>
+</div>
+
+<section id="cara" aria-labelledby="cara-title" style="display: flex; flex-direction: column; gap: 16px; padding-top: 16px">
+<h2 id="cara-title" style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 80%; font-weight: 900; font-size: 36px; text-transform: uppercase">Cara melapor lewat SIGAP</h2>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<li style="padding: 20px; border-radius: 16px; background: #fff; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #5B6370">01</span><strong style="font-size: 18px">Masuk sebagai warga</strong><span style="color: #5B6370; font-size: 15px">Daftar dengan email pribadi. Laporan tercatat atas namamu.</span></li>
+<li style="padding: 20px; border-radius: 16px; background: #fff; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #5B6370">02</span><strong style="font-size: 18px">Kirim lokasi dan kondisi</strong><span style="color: #5B6370; font-size: 15px">Lokasi diambil dari perangkat setelah kamu mengizinkannya di browser. Tambahkan jumlah korban dan foto jika aman.</span></li>
+<li style="padding: 20px; border-radius: 16px; background: #fff; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #5B6370">03</span><strong style="font-size: 18px">Operator memverifikasi</strong><span style="color: #5B6370; font-size: 15px">Laporan yang sama digabung, laporan palsu ditolak, lalu unit terdekat ditugaskan.</span></li>
+<li style="padding: 20px; border-radius: 16px; background: #fff; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #5B6370">04</span><strong style="font-size: 18px">Pantau statusnya</strong><span style="color: #5B6370; font-size: 15px">Kamu melihat kapan laporan diterima, diverifikasi, dan unit dikirim.</span></li>
+</ol>
+</section>
+</div>
+</main>
+
+<footer style="background: #14181F; color: #C9CED6; padding: 24px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 14px">
+<span>SIGAP Malang · Proyek akhir mata kuliah basis data</span>
+<span>Data pada halaman ini adalah data contoh, bukan statistik resmi.</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { periode: 'tahun', sel: 'dinoyo' };
+  }
+  renderVals() {
+    const s = this.state;
+    const A = [
+      { id: 'dinoyo', kelurahan: 'Dinoyo', kecamatan: 'Lowokwaru', x: 26, y: 31, t: 14, b: 1, berat: 4, jenis: 'Tabrakan antarkendaraan', ruas: 'Jl. MT Haryono' },
+      { id: 'blimbing', kelurahan: 'Blimbing', kecamatan: 'Blimbing', x: 69, y: 22, t: 12, b: 2, berat: 3, jenis: 'Tabrakan antarkendaraan', ruas: 'Jl. Borobudur' },
+      { id: 'sumbersari', kelurahan: 'Sumbersari', kecamatan: 'Lowokwaru', x: 33, y: 43, t: 11, b: 1, berat: 2, jenis: 'Kendaraan tunggal', ruas: 'Jl. Gajayana' },
+      { id: 'sukun', kelurahan: 'Sukun', kecamatan: 'Sukun', x: 24, y: 70, t: 10, b: 1, berat: 3, jenis: 'Kendaraan tunggal', ruas: 'Jl. S. Supriadi' },
+      { id: 'kauman', kelurahan: 'Kauman', kecamatan: 'Klojen', x: 49, y: 53, t: 9, b: 1, berat: 1, jenis: 'Menabrak pejalan kaki', ruas: 'Jl. Kauman' },
+      { id: 'sawojajar', kelurahan: 'Sawojajar', kecamatan: 'Kedungkandang', x: 84, y: 50, t: 8, b: 1, berat: 2, jenis: 'Tabrakan antarkendaraan', ruas: 'Jl. Danau Toba' },
+      { id: 'gadang', kelurahan: 'Gadang', kecamatan: 'Sukun', x: 45, y: 79, t: 7, b: 1, berat: 2, jenis: 'Tabrak lari', ruas: 'Jl. Kolonel Sugiono' },
+      { id: 'oro', kelurahan: 'Oro-oro Dowo', kecamatan: 'Klojen', x: 43, y: 41, t: 7, b: 1, berat: 1, jenis: 'Tabrakan antarkendaraan', ruas: 'Jl. Ijen' },
+      { id: 'arjosari', kelurahan: 'Arjosari', kecamatan: 'Blimbing', x: 79, y: 12, t: 6, b: 0, berat: 1, jenis: 'Tabrakan antarkendaraan', ruas: 'Jl. Raden Intan' },
+      { id: 'purwantoro', kelurahan: 'Purwantoro', kecamatan: 'Blimbing', x: 75, y: 33, t: 6, b: 0, berat: 0, jenis: 'Kendaraan tunggal', ruas: 'Jl. Sulfat' },
+      { id: 'tlogomas', kelurahan: 'Tlogomas', kecamatan: 'Lowokwaru', x: 14, y: 22, t: 5, b: 1, berat: 1, jenis: 'Kendaraan tunggal', ruas: 'Jl. Tlogomas' },
+      { id: 'mergosono', kelurahan: 'Mergosono', kecamatan: 'Kedungkandang', x: 63, y: 68, t: 4, b: 0, berat: 0, jenis: 'Menabrak pejalan kaki', ruas: 'Jl. Kolonel Sugiono' }
+    ];
+    const tahun = s.periode === 'tahun';
+    const cnt = (a) => tahun ? a.t : a.b;
+    const tier = (n) => n >= 10 ? ['Tinggi', '#B42318'] : n >= 5 ? ['Sedang', '#B54708'] : n >= 1 ? ['Rendah', '#5B6370'] : ['Tidak ada', '#C9C6BC'];
+    const max = Math.max.apply(null, A.map(cnt).concat([1]));
+    const sorted = A.slice().sort((p, q) => cnt(q) - cnt(p));
+    const pick = (id) => () => this.setState({ sel: id });
+    const cur = A.find((a) => a.id === s.sel) || A[0];
+    const on = 'background: #fff; color: #14181F; box-shadow: 0 1px 2px rgba(20,24,31,0.12);';
+    const off = 'background: transparent; color: #5B6370;';
+    return {
+      setBulan: () => this.setState({ periode: 'bulan' }),
+      setTahun: () => this.setState({ periode: 'tahun' }),
+      bulanPressed: tahun ? 'false' : 'true', tahunPressed: tahun ? 'true' : 'false',
+      bulanStyle: tahun ? off : on, tahunStyle: tahun ? on : off,
+      total: A.reduce((acc, a) => acc + cnt(a), 0),
+      topName: sorted[0].kelurahan,
+      areas: A.filter((a) => cnt(a) > 0).map((a) => {
+        const n = cnt(a), d = Math.round(26 + (n / max) * 30), t = tier(n);
+        const selected = a.id === cur.id;
+        return {
+          count: n, pick: pick(a.id),
+          aria: a.kelurahan + ', ' + n + ' insiden, tingkat ' + t[0].toLowerCase(),
+          pinStyle: 'left: ' + a.x + '%; top: ' + a.y + '%; width: ' + d + 'px; height: ' + d + 'px; background: ' + t[1] + ';' +
+            (selected ? ' box-shadow: 0 0 0 4px #14181F, 0 6px 16px rgba(20,24,31,0.35); z-index: 2;' : ' box-shadow: 0 2px 6px rgba(20,24,31,0.25);')
+        };
+      }),
+      ranked: sorted.slice(0, 8).map((a, i) => {
+        const n = cnt(a), t = tier(n), selected = a.id === cur.id;
+        return {
+          rank: i + 1, kelurahan: a.kelurahan, kecamatan: a.kecamatan, tier: t[0], count: n, pick: pick(a.id),
+          pressed: selected ? 'true' : 'false',
+          rowStyle: selected ? 'background: #FFF4D1;' : 'background: transparent;',
+          barStyle: 'width: ' + Math.round((n / max) * 100) + '%; background: ' + t[1] + ';'
+        };
+      }),
+      sel: { kelurahan: cur.kelurahan, kecamatan: cur.kecamatan, count: cnt(cur), berat: tahun ? cur.berat : Math.min(cur.berat, cnt(cur)), jenis: cur.jenis, ruas: cur.ruas }
+    };
+  }
+}
+</script>
+</body>
+</html>

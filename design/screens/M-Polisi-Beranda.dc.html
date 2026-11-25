@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Beranda petugas polisi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Public+Sans:wght@400..800&amp;display=swap">
+<style>
+body{margin:0;background:#F5F4EF}
+button,input,select,textarea{font-family:inherit}
+a{color:#1E4FD8}a:hover{color:#14181F}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #1E4FD8;outline-offset:2px}
+button,a{transition:background-color .15s,color .15s,transform .15s}
+button:not(:disabled):active,a:active{transform:scale(.97)}
+@keyframes sg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; max-width: 480px; margin: 0 auto; min-height: 1500px; box-sizing: border-box; font-family: 'Public Sans', system-ui, sans-serif; color: #14181F; background: #F5F4EF; font-size: 16px; line-height: 1.5; padding-bottom: 110px">
+
+<header style="background: #1E40AF; color: #fff; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="display: inline-flex; align-items: center; gap: 8px">
+<svg width="28" height="28" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="7" width="30" height="30" rx="4" transform="rotate(45 22 22)" fill="#FFC72C"></rect><path d="M11 23h6l3-6 4 11 3-5h6" fill="none" stroke="#14181F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 900; font-size: 20px">SIGAP</span>
+<span style="padding: 2px 8px; border-radius: 6px; background: #fff; color: #1E40AF; font-size: 11px; font-weight: 800">POLISI</span>
+</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,0.16); font-size: 13px; font-weight: 800"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #FFC72C"></span>Bertugas</span>
+</div>
+<div style="display: flex; flex-direction: column; line-height: 1.25">
+<span style="font-size: 14px; color: #DBEAFE">Halo, Briptu Sari</span>
+<strong style="font-family: 'JetBrains Mono', monospace; font-size: 22px">POL-02</strong>
+<span style="font-size: 14px; color: #DBEAFE">Polresta Malang Kota</span>
+</div>
+</header>
+
+<sc-if value="{{isBeranda}}" hint-placeholder-val="{{true}}">
+<main style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+
+<a href="M-Polisi.dc.html" style="display: flex; flex-direction: column; gap: 6px; padding: 16px; border-radius: 18px; background: #14181F; color: #fff; text-decoration: none">
+<span style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: #FFC72C">TUGAS AKTIF</span>
+<span style="padding: 2px 10px; border-radius: 999px; background: #FEE4E2; color: #B42318; font-size: 12px; font-weight: 800">BERAT</span>
+</span>
+<strong style="font-family: 'Archivo', sans-serif; font-stretch: 80%; font-weight: 900; font-size: 24px; line-height: 1.05; text-transform: uppercase">Tabrakan antarkendaraan</strong>
+<span style="font-size: 14px; color: #C9CED6">INS-0005 · Jl. MT Haryono, Dinoyo · status: berangkat</span>
+<span style="align-self: flex-start; margin-top: 4px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 12px; background: #FFC72C; color: #14181F; font-weight: 800">Buka tugas</span>
+</a>
+
+<section aria-labelledby="siap" style="padding: 16px; border-radius: 18px; background: #fff; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><strong id="siap" style="font-size: 16px">Siap menerima tugas</strong><span style="font-size: 13px; color: #5B6370">Matikan saat istirahat atau kendaraan servis</span></span>
+<button type="button" role="switch" aria-checked="true" aria-labelledby="siap" disabled="{{yes}}" style="width: 56px; height: 32px; border-radius: 999px; border: 0; padding: 3px; background: #067647; opacity: 0.55; cursor: not-allowed; display: flex; justify-content: flex-end"><span style="width: 26px; height: 26px; border-radius: 50%; background: #fff"></span></button>
+</div>
+<span style="padding: 8px 10px; border-radius: 10px; background: #FEF0C7; color: #93370D; font-size: 13px; font-weight: 600">Tidak bisa dimatikan selama ada tugas aktif.</span>
+</section>
+
+<section aria-labelledby="notif" style="padding: 16px; border-radius: 18px; background: #fff; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; {{notifIconStyle}}"><svg width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><strong id="notif" style="font-size: 16px">Notifikasi tugas darurat</strong><span style="font-size: 13px; {{notifStatusStyle}}">{{notifStatus}}</span></span>
+</div>
+<sc-if value="{{notifOff}}" hint-placeholder-val="{{true}}">
+<p style="margin: 0; font-size: 14px; color: #3A404A">Tanpa izin notifikasi, tugas baru hanya terlihat saat halaman ini sedang dibuka.</p>
+<button type="button" onClick="{{allowNotif}}" style="min-height: 50px; border-radius: 12px; border: 0; background: #14181F; color: #FFC72C; font-size: 16px; font-weight: 800; cursor: pointer">Izinkan notifikasi</button>
+</sc-if>
+<sc-if value="{{notifOn}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{testNotif}}" style="min-height: 46px; border-radius: 12px; border: 1.5px solid #C9C6BC; background: #fff; color: #14181F; font-size: 15px; font-weight: 800; cursor: pointer">Kirim notifikasi uji</button>
+<sc-if value="{{tested}}" hint-placeholder-val="{{false}}">
+<a href="M-Polisi-Notif.dc.html" role="status" style="padding: 10px 12px; border-radius: 10px; background: #DCFAE6; color: #054F31; font-size: 14px; font-weight: 600; text-decoration: none; animation: sg-in .25s ease-out">Notifikasi uji terkirim. Lihat contohnya di layar utama HP.</a>
+</sc-if>
+</sc-if>
+<details style="font-size: 13px; color: #3A404A">
+<summary style="min-height: 32px; display: flex; align-items: center; font-weight: 700; cursor: pointer">Pakai iPhone?</summary>
+<span>Notifikasi website di iPhone hanya bisa setelah SIGAP dipasang ke layar utama: buka menu Bagikan, pilih Tambah ke Layar Utama, lalu buka SIGAP dari ikonnya dan izinkan notifikasi.</span>
+</details>
+</section>
+
+<section aria-labelledby="pasang" style="padding: 16px; border-radius: 18px; background: #fff; display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="flex: none; width: 44px; height: 44px; border-radius: 12px; background: #14181F; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 44 44"><rect x="7" y="7" width="30" height="30" rx="4" transform="rotate(45 22 22)" fill="#FFC72C"></rect></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><strong id="pasang" style="font-size: 15px">{{installTitle}}</strong><span style="font-size: 13px; color: #5B6370">{{installText}}</span></span>
+<sc-if value="{{notInstalled}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{install}}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #14181F; background: #fff; color: #14181F; font-size: 14px; font-weight: 800; cursor: pointer">Pasang</button>
+</sc-if>
+</section>
+
+<section aria-labelledby="lokasi" style="padding: 16px; border-radius: 18px; background: #fff; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 12px; background: #DCFAE6; color: #067647; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M12 21s7-7.6 7-12a7 7 0 0 0-14 0c0 4.4 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><strong id="lokasi" style="font-size: 16px">Lokasi unit terkirim</strong><span style="font-size: 13px; color: #067647; font-weight: 700">Terakhir 10.31 · akurasi sekitar 20 m</span></span>
+</div>
+<p style="margin: 0; font-size: 13px; color: #3A404A">Lokasi hanya terkirim selama halaman SIGAP terbuka. Biarkan halaman ini terbuka selama bertugas agar saran unit terdekat tetap akurat.</p>
+</section>
+
+<section aria-labelledby="bulan" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<h2 id="bulan" style="grid-column: 1 / -1; margin: 4px 0 0; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; color: #5B6370">BULAN INI</h2>
+<div style="padding: 14px; border-radius: 14px; background: #fff; display: flex; flex-direction: column"><span style="font-size: 13px; color: #5B6370">Tugas selesai</span><strong style="font-family: 'Archivo', sans-serif; font-stretch: 85%; font-size: 30px; line-height: 1.1">1</strong></div>
+<div style="padding: 14px; border-radius: 14px; background: #fff; display: flex; flex-direction: column"><span style="font-size: 13px; color: #5B6370">Median sampai lokasi</span><strong style="font-family: 'Archivo', sans-serif; font-stretch: 85%; font-size: 30px; line-height: 1.1">11 mnt</strong></div>
+</section>
+</main>
+</sc-if>
+
+<sc-if value="{{isRiwayat}}" hint-placeholder-val="{{false}}">
+<main style="padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0 0 4px; font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 900; font-size: 32px; line-height: 1; text-transform: uppercase">Riwayat tugas</h1>
+<article style="padding: 14px; border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; color: #5B6370">INS-0001 · 2 Nov</span>
+<span style="padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: #DCFAE6; color: #067647">Selesai</span>
+</div>
+<strong style="font-size: 15px">Tabrakan antarkendaraan · Dinoyo</strong>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; font-size: 12px; color: #5B6370">
+<span style="display: flex; flex-direction: column">Ditugaskan<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #14181F">07.16</strong></span>
+<span style="display: flex; flex-direction: column">Tiba<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #14181F">07.27</strong></span>
+<span style="display: flex; flex-direction: column">Selesai<strong style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #14181F">08.30</strong></span>
+</div>
+<span style="font-size: 13px; color: #3A404A">Bersama AMB-PSC-02. Lokasi diamankan sampai kendaraan dievakuasi.</span>
+</article>
+</main>
+</sc-if>
+
+<sc-if value="{{isAkun}}" hint-placeholder-val="{{false}}">
+<main style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0 0 4px; font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 900; font-size: 32px; line-height: 1; text-transform: uppercase">Akun</h1>
+<dl style="margin: 0; padding: 16px; border-radius: 16px; background: #fff; display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; font-size: 15px">
+<dt style="color: #5B6370">Nama</dt><dd style="margin: 0; font-weight: 700">Briptu Sari</dd>
+<dt style="color: #5B6370">Email</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700">sari@polisi.sigap.id</dd>
+<dt style="color: #5B6370">Role</dt><dd style="margin: 0; font-weight: 700">Polisi</dd>
+<dt style="color: #5B6370">Unit</dt><dd style="margin: 0; font-weight: 700">POL-02 · Polresta Malang Kota</dd>
+</dl>
+<p style="margin: 0; font-size: 13px; color: #5B6370">Akun petugas dibuat admin. Untuk pindah unit atau mengubah data, hubungi admin SIGAP.</p>
+<button type="button" style="min-height: 50px; border-radius: 12px; border: 1.5px solid #C9C6BC; background: #fff; color: #14181F; font-size: 16px; font-weight: 700; cursor: pointer">Ganti kata sandi</button>
+<a href="Main.dc.html" style="display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 12px; color: #B42318; text-decoration: none; font-size: 16px; font-weight: 800">Keluar</a>
+</main>
+</sc-if>
+
+<nav aria-label="Menu petugas" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 8px 8px 14px; background: #fff; border-top: 1px solid #E2DFD6">
+<button type="button" onClick="{{toBeranda}}" aria-current="{{berandaCur}}" style="min-height: 56px; border: 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; cursor: pointer; {{berandaStyle}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Beranda</button>
+<a href="M-Polisi.dc.html" style="min-height: 56px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; color: #5B6370; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M3 12h4l3-8 4 16 3-8h4"></path></svg>Tugas</a>
+<button type="button" onClick="{{toRiwayat}}" aria-current="{{riwayatCur}}" style="min-height: 56px; border: 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; cursor: pointer; {{riwayatStyle}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Riwayat</button>
+<button type="button" onClick="{{toAkun}}" aria-current="{{akunCur}}" style="min-height: 56px; border: 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; cursor: pointer; {{akunStyle}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Akun</button>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'beranda', notif: false, tested: false, installed: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const on = 'background: #DBEAFE; color: #1E40AF;';
+    const off = 'background: transparent; color: #5B6370;';
+    const tab = (t) => ({ cur: s.tab === t ? 'page' : 'false', style: s.tab === t ? on : off });
+    return {
+      yes: true,
+      isBeranda: s.tab === 'beranda', isRiwayat: s.tab === 'riwayat', isAkun: s.tab === 'akun',
+      toBeranda: () => this.setState({ tab: 'beranda' }), toRiwayat: () => this.setState({ tab: 'riwayat' }), toAkun: () => this.setState({ tab: 'akun' }),
+      berandaCur: tab('beranda').cur, berandaStyle: tab('beranda').style,
+      riwayatCur: tab('riwayat').cur, riwayatStyle: tab('riwayat').style,
+      akunCur: tab('akun').cur, akunStyle: tab('akun').style,
+      notifOff: !s.notif, notifOn: s.notif,
+      notifStatus: s.notif ? 'Aktif di perangkat ini' : 'Belum diizinkan di browser ini',
+      notifStatusStyle: s.notif ? 'color: #067647; font-weight: 700;' : 'color: #B42318; font-weight: 700;',
+      notifIconStyle: s.notif ? 'background: #DCFAE6; color: #067647;' : 'background: #FEE4E2; color: #B42318;',
+      allowNotif: () => this.setState({ notif: true }),
+      testNotif: () => this.setState({ tested: true }),
+      tested: s.tested,
+      notInstalled: !s.installed,
+      installTitle: s.installed ? 'SIGAP terpasang di layar utama' : 'Pasang SIGAP ke layar utama',
+      installText: s.installed ? 'Buka dari ikon agar notifikasi dan tampilan layar penuh berjalan.' : 'Dibuka seperti aplikasi, tanpa toko aplikasi.',
+      install: () => this.setState({ installed: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

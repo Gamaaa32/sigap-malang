@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+ * Design token SIGAP Malang (sumber: docs/DESIGN.md).
+ * Nama dasar mengikuti tabel token; varian -latar, -titik, -lembut
+ * adalah warna pendamping dari tabel yang sama.
+ */
+@theme {
+  --color-ink: #14181f;
+  --color-kuning: #ffc72c;
+  --color-latar: #f5f4ef;
+  --color-permukaan: #ffffff;
+  --color-redup: #5b6370;
+  --color-garis: #c9c6bc;
+  --color-garis-lembut: #e2dfd6;
+  --color-fokus: #1e4fd8;
+
+  --color-ambulans: #0e7490;
+  --color-ambulans-latar: #cffafe;
+  --color-polisi: #1e40af;
+  --color-polisi-latar: #dbeafe;
+
+  --color-berat: #b42318;
+  --color-berat-latar: #fee4e2;
+  --color-sedang: #93370d;
+  --color-sedang-titik: #b54708;
+  --color-sedang-latar: #fef0c7;
+  --color-ringan: #3f6212;
+  --color-ringan-latar: #ecfccb;
+  --color-tersedia: #067647;
+  --color-tersedia-latar: #dcfae6;
+
+  --color-bertugas-peta: #5b6370;
+  --color-nonaktif: #8e8a80;
+}
+
+/* Font dari next/font (variabel CSS diset di app/layout.tsx). */
+@theme inline {
+  --font-judul: var(--font-archivo), "Arial Narrow", sans-serif;
+  --font-isi: var(--font-public-sans), system-ui, sans-serif;
+  --font-sans: var(--font-public-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-latar);
+    color: var(--color-ink);
+    font-family: var(--font-isi);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  /* Gaya fokus global: outline 3px warna fokus, offset 2px. */
+  :focus-visible {
+    outline: 3px solid var(--color-fokus);
+    outline-offset: 2px;
+  }
+
+  /* Biru fokus hanya 2,68:1 di atas ink; kuning lolos di ink, ambulans, dan polisi. */
+  .area-gelap :focus-visible {
+    outline-color: var(--color-kuning);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

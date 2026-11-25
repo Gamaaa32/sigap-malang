@@ -1,0 +1,109 @@
+--- 1. Unit ambulans terdekat dari lokasi insiden 4 ---
+ unit_id | kode_unit  |              instansi               | jarak_km |     lokasi_diperbarui_at      
+---------+------------+-------------------------------------+----------+-------------------------------
+       1 | AMB-PSC-01 | PSC 119 Kota Malang                 |     1.87 | 2026-11-20 10:47:25.812177+07
+       2 | AMB-PSC-02 | PSC 119 Kota Malang                 |     2.77 | 2026-11-20 10:47:25.812177+07
+       4 | AMB-RLB-01 | Ambulans Relawan [NAMA KOMUNITAS B] |     3.12 | 2026-11-20 10:47:25.812177+07
+(3 rows)
+
+--- 2. Unit polisi terdekat (POL-01 tidak muncul karena sedang bertugas) ---
+ unit_id | kode_unit |       instansi       | jarak_km |     lokasi_diperbarui_at      
+---------+-----------+----------------------+----------+-------------------------------
+       6 | POL-02    | Polresta Malang Kota |     1.87 | 2026-11-20 10:47:25.812177+07
+       7 | POL-03    | Polresta Malang Kota |     5.46 | 2026-11-20 10:47:25.812177+07
+(2 rows)
+
+--- 3. Rumah sakit ber-IGD terdekat ---
+ rumah_sakit_id |         nama          | jarak_km 
+----------------+-----------------------+----------
+              2 | RS Lavalette          |     1.42
+              1 | RSUD Dr. Saiful Anwar |     1.85
+(2 rows)
+
+--- 4. Uji constraint dan trigger (semua harus DITOLAK) ---
+psql:04_uji.sql:85: NOTICE:  OK, ditolak (4a): Unit POL-01 tidak tersedia (status: bertugas)
+psql:04_uji.sql:85: NOTICE:  OK, ditolak (4b): duplicate key value violates unique constraint "satu_tugas_aktif_per_unit"
+psql:04_uji.sql:85: NOTICE:  OK, ditolak (4c): Perubahan status ditugaskan -> selesai tidak diizinkan
+psql:04_uji.sql:85: NOTICE:  OK, ditolak (4d): new row for relation "users" violates check constraint "role_sesuai_email"
+psql:04_uji.sql:85: NOTICE:  OK, ditolak (4e): new row for relation "users" violates check constraint "role_sesuai_email"
+psql:04_uji.sql:85: NOTICE:  OK, ditolak (4f): Pengguna ber-role polisi tidak boleh ditempatkan di unit ambulans
+psql:04_uji.sql:85: NOTICE:  OK, ditolak (4g): Rumah sakit tujuan hanya untuk unit ambulans
+psql:04_uji.sql:85: NOTICE:  OK, ditolak (4h): new row for relation "wilayah" violates check constraint "wilayah_kecamatan_check"
+psql:04_uji.sql:85: NOTICE:  OK, ditolak (4i): new row for relation "laporan_masuk" violates check constraint "laporan_terverifikasi_punya_insiden"
+DO
+--- 5. Alur normal: POL-01 berangkat lalu tiba (trigger mengisi waktu & riwayat) ---
+BEGIN
+SET
+UPDATE 1
+UPDATE 1
+COMMIT
+ penugasan_id | status_lama | status_baru | diubah_oleh |             waktu             
+--------------+-------------+-------------+-------------+-------------------------------
+            6 |             | ditugaskan  |           2 | 2026-11-20 10:38:25.834311+07
+            6 | ditugaskan  | berangkat   |           6 | 2026-11-20 10:47:25.879031+07
+            6 | berangkat   | di_lokasi   |           6 | 2026-11-20 10:47:25.879031+07
+(3 rows)
+
+--- 6. Selesai: unit kembali tersedia otomatis ---
+BEGIN
+SET
+UPDATE 1
+COMMIT
+ kode_unit |  status  
+-----------+----------
+ POL-01    | tersedia
+(1 row)
+
+--- 7. View waktu respons per penugasan ---
+ penugasan_id | kecamatan | jenis_unit | kode_unit  | menit_dispatch | menit_tempuh | menit_total 
+--------------+-----------+------------+------------+----------------+--------------+-------------
+            1 | Lowokwaru | ambulans   | AMB-PSC-02 |            4.0 |          9.0 |        13.0
+            2 | Lowokwaru | polisi     | POL-02     |            4.0 |         11.0 |        15.0
+            3 | Klojen    | ambulans   | AMB-PSC-01 |            3.0 |          6.0 |         9.0
+            4 | Sukun     | ambulans   | AMB-RLA-01 |            4.0 |         12.0 |        16.0
+            5 | Sukun     | polisi     | POL-03     |            5.0 |         14.0 |        19.0
+            6 | Blimbing  | polisi     | POL-01     |            3.0 |          9.0 |        12.0
+(6 rows)
+
+--- 8. Ringkasan waktu respons per kecamatan ---
+ kecamatan | jenis_unit | jumlah_penugasan | rata_rata_menit | median_menit | terlama_menit 
+-----------+------------+------------------+-----------------+--------------+---------------
+ Blimbing  | polisi     |                1 |            12.0 |         12.0 |          12.0
+ Klojen    | ambulans   |                1 |             9.0 |          9.0 |           9.0
+ Lowokwaru | ambulans   |                1 |            13.0 |         13.0 |          13.0
+ Lowokwaru | polisi     |                1 |            15.0 |         15.0 |          15.0
+ Sukun     | ambulans   |                1 |            16.0 |         16.0 |          16.0
+ Sukun     | polisi     |                1 |            19.0 |         19.0 |          19.0
+(6 rows)
+
+--- 9. Titik rawan (data peta publik) ---
+ kecamatan | kelurahan | jumlah_insiden | insiden_berat | jumlah_korban 
+-----------+-----------+----------------+---------------+---------------
+ Blimbing  | Blimbing  |              1 |             0 |             0
+ Lowokwaru | Dinoyo    |              1 |             1 |             2
+ Klojen    | Kauman    |              1 |             0 |             1
+ Sukun     | Sukun     |              1 |             0 |             1
+(4 rows)
+
+--- 10. Ringkasan jumlah baris per tabel ---
+          tabel           | count 
+--------------------------+-------
+ instansi                 |     4
+ unit                     |     7
+ users                    |    10
+ wilayah                  |    57
+ jenis_kejadian           |     5
+ rumah_sakit              |     4
+ laporan_masuk            |     6
+ insiden                  |     4
+ penugasan                |     6
+ riwayat_status_penugasan |    24
+ langganan_notifikasi     |     2
+(11 rows)
+
+--- 11. Perangkat yang dikirimi notifikasi saat AMB-PSC-02 ditugaskan ---
+    nama     |     perangkat     |               endpoint               
+-------------+-------------------+--------------------------------------
+ Laila Fitri | Chrome di Android | https://push.example/contoh-laila-hp
+(1 row)
+

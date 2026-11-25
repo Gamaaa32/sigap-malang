@@ -1,0 +1,45 @@
+# Dependencies dan build
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment (rahasia)
+.env
+.env.*
+!.env.example
+
+# Vercel
+.vercel
+
+# File kerja lokal (tidak ikut ke GitHub)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+# Log dan OS
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Tambahan dari bawaan Next.js (create-next-app)
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+/coverage
+*.pem
+yarn-error.log*
+.pnpm-debug.log*
+
+# Kunci service account Firebase (rahasia, jangan pernah di-commit)
+*firebase-adminsdk*.json
+serviceAccount*.json

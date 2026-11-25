@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kirim laporan kecelakaan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&amp;family=JetBrains+Mono:wght@500;700&amp;family=Public+Sans:wght@400..800&amp;display=swap">
+<style>
+body{margin:0;background:#F5F4EF}
+button,input,select,textarea{font-family:inherit}
+a{color:#1E4FD8}a:hover{color:#14181F}
+input:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #1E4FD8;outline-offset:2px}
+button,a{transition:background-color .15s,color .15s,transform .15s}
+button:active,a:active{transform:scale(.97)}
+@keyframes sg-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes sg-pulse{0%{box-shadow:0 0 0 0 rgba(181,71,8,.45)}100%{box-shadow:0 0 0 12px rgba(181,71,8,0)}}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}}
+</style>
+</helmet>
+<div style="position: relative; width: 100%; max-width: 480px; margin: 0 auto; min-height: 1500px; box-sizing: border-box; font-family: 'Public Sans', system-ui, sans-serif; color: #14181F; background: #F5F4EF; font-size: 16px; line-height: 1.5; padding-bottom: 110px">
+
+<header style="background: #14181F; color: #fff; padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<a href="Publik-Peta.dc.html" aria-label="SIGAP Malang, peta publik" style="display: inline-flex; align-items: center; gap: 8px; color: #fff; text-decoration: none">
+<svg width="30" height="30" viewBox="0 0 44 44" aria-hidden="true"><rect x="7" y="7" width="30" height="30" rx="4" transform="rotate(45 22 22)" fill="#FFC72C"></rect><path d="M11 23h6l3-6 4 11 3-5h6" fill="none" stroke="#14181F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 900; font-size: 22px">SIGAP</span>
+</a>
+<span aria-label="Andi Wijaya" style="width: 40px; height: 40px; border-radius: 50%; background: #2A303A; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px">AW</span>
+</div>
+<a href="tel:112" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 14px; border-radius: 12px; background: #FFC72C; color: #14181F; text-decoration: none">
+<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.25"><strong>Ada korban? Telepon 112 dulu</strong><span style="font-size: 13px">Laporan ini membantu koordinasi unit</span></span>
+</a>
+</header>
+
+<sc-if value="{{showForm}}" hint-placeholder-val="{{true}}">
+<main style="padding: 20px 16px; display: flex; flex-direction: column; gap: 20px">
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 900; font-size: 34px; line-height: 1; text-transform: uppercase">Laporkan kecelakaan</h1>
+
+<section aria-labelledby="lok" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="lok" style="margin: 0; font-size: 15px; font-weight: 800">Lokasi kejadian</h2>
+<div style="position: relative; height: 150px; border-radius: 14px; overflow: hidden; border: 1px solid #D7D4CB">
+<img src="/_blob/0e9ea4136e55adf287f903d6a16c085b" alt="Peta sekitar titik lokasi" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 28% 32%; transform: scale(1.8); transform-origin: 28% 32%">
+<svg width="34" height="44" viewBox="0 0 24 32" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -92%)"><path d="M12 31s10-11.3 10-19A10 10 0 0 0 2 12c0 7.7 10 19 10 19z" fill="#B42318" stroke="#fff" stroke-width="2"></path><circle cx="12" cy="12" r="4" fill="#fff"></circle></svg>
+</div>
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="flex: 1; display: flex; flex-direction: column; line-height: 1.3"><strong style="font-size: 15px">Jl. MT Haryono, Dinoyo</strong><span style="font-size: 13px; color: #5B6370">Dari lokasi perangkat (izin browser) · akurasi sekitar 12 m</span></span>
+<button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #C9C6BC; background: #fff; font-size: 14px; font-weight: 700; color: #14181F; cursor: pointer">Ubah titik</button>
+</div>
+</section>
+
+<section aria-labelledby="jenis" style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="jenis" style="margin: 0; font-size: 15px; font-weight: 800">Apa yang terjadi?</h2>
+<div role="radiogroup" aria-labelledby="jenis" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{jenis}}" as="j" hint-placeholder-count="5">
+<button type="button" role="radio" aria-checked="{{j.checked}}" onClick="{{j.pick}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 700; cursor: pointer; {{j.style}}">{{j.label}}</button>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="korban" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px; border-radius: 14px; background: #fff">
+<span style="display: flex; flex-direction: column; line-height: 1.3"><strong id="korban" style="font-size: 15px">Perkiraan jumlah korban</strong><span style="font-size: 13px; color: #5B6370">Isi 0 jika tidak ada yang terluka</span></span>
+<div style="display: flex; align-items: center; gap: 4px">
+<button type="button" onClick="{{minus}}" aria-label="Kurangi jumlah korban" style="width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid #C9C6BC; background: #fff; font-size: 22px; font-weight: 700; color: #14181F; cursor: pointer">−</button>
+<output aria-live="polite" style="width: 40px; text-align: center; font-family: 'Archivo', sans-serif; font-stretch: 85%; font-weight: 800; font-size: 26px">{{korban}}</output>
+<button type="button" onClick="{{plus}}" aria-label="Tambah jumlah korban" style="width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid #C9C6BC; background: #fff; font-size: 22px; font-weight: 700; color: #14181F; cursor: pointer">+</button>
+</div>
+</section>
+
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 800">Keterangan singkat
+<textarea rows="3" style="padding: 12px 14px; border-radius: 12px; border: 1.5px solid #C9C6BC; background: #fff; font-size: 16px; font-weight: 400; line-height: 1.45; color: #14181F; resize: vertical">Motor dan mobil bertabrakan di depan kampus, satu orang belum sadar.</textarea>
+</label>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 15px; font-weight: 800">Foto (opsional)</span>
+<button type="button" style="display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 12px; border: 1.5px dashed #8E8A80; background: transparent; font-size: 15px; font-weight: 700; color: #14181F; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Ambil foto</button>
+<span style="font-size: 13px; color: #5B6370">Ambil foto hanya jika kamu berada di tempat aman.</span>
+</div>
+
+<button type="button" onClick="{{kirim}}" style="min-height: 56px; border-radius: 14px; border: 0; background: #14181F; color: #FFC72C; font-family: 'Archivo', sans-serif; font-stretch: 85%; font-weight: 800; font-size: 19px; text-transform: uppercase; letter-spacing: 0.03em; cursor: pointer">Kirim laporan</button>
+</main>
+</sc-if>
+
+<sc-if value="{{showSent}}" hint-placeholder-val="{{false}}">
+<main style="padding: 20px 16px; display: flex; flex-direction: column; gap: 18px; animation: sg-in .3s cubic-bezier(.2,.7,.2,1)">
+<div role="status" style="display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 16px; background: #DCFAE6; color: #054F31">
+<strong style="font-family: 'Archivo', sans-serif; font-stretch: 80%; font-size: 26px; line-height: 1.05; text-transform: uppercase">Laporan terkirim</strong>
+<span style="font-size: 15px">Nomor laporan <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700">LPR-0007</span>. Operator sedang memeriksanya.</span>
+</div>
+<ol aria-label="Status laporan" style="list-style: none; margin: 0; padding: 18px; border-radius: 16px; background: #fff; display: flex; flex-direction: column; gap: 0">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
+<li style="display: flex; gap: 14px">
+<span style="display: flex; flex-direction: column; align-items: center">
+<span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; {{st.dotStyle}}">{{st.mark}}</span>
+<span aria-hidden="true" style="width: 2px; flex: 1; min-height: 22px; {{st.lineStyle}}"></span>
+</span>
+<span style="display: flex; flex-direction: column; padding-bottom: 14px; line-height: 1.3"><strong style="font-size: 15px; {{st.textStyle}}">{{st.label}}</strong><span style="font-size: 13px; color: #5B6370">{{st.note}}</span></span>
+</li>
+</sc-for>
+</ol>
+<p style="margin: 0; font-size: 14px; color: #5B6370">Jika kondisi korban memburuk, telepon 112. Laporan yang sama dari warga lain akan digabung oleh operator.</p>
+<button type="button" onClick="{{baru}}" style="min-height: 52px; border-radius: 14px; border: 1.5px solid #C9C6BC; background: #fff; font-size: 16px; font-weight: 700; color: #14181F; cursor: pointer">Buat laporan lain</button>
+</main>
+</sc-if>
+
+<sc-if value="{{showRiwayat}}" hint-placeholder-val="{{false}}">
+<main style="padding: 20px 16px; display: flex; flex-direction: column; gap: 12px">
+<h1 style="margin: 0 0 4px; font-family: 'Archivo', sans-serif; font-stretch: 78%; font-weight: 900; font-size: 34px; line-height: 1; text-transform: uppercase">Laporanku</h1>
+<sc-for list="{{riwayat}}" as="r" hint-placeholder-count="3">
+<article style="padding: 14px; border-radius: 14px; background: #fff; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+<span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; color: #5B6370">{{r.kode}}</span>
+<span style="padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; {{r.chip}}">{{r.status}}</span>
+</div>
+<strong style="font-size: 15px">{{r.judul}}</strong>
+<span style="font-size: 13px; color: #5B6370">{{r.waktu}} · {{r.lokasi}}</span>
+<span style="font-size: 13px; color: #3A404A">{{r.ket}}</span>
+</article>
+</sc-for>
+</main>
+</sc-if>
+
+<nav aria-label="Menu warga" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 8px 8px 14px; background: #fff; border-top: 1px solid #E2DFD6">
+<button type="button" onClick="{{tabLapor}}" aria-current="{{laporCur}}" style="min-height: 56px; border: 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; cursor: pointer; {{laporStyle}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><path d="M12 5v14M5 12h14"></path></svg>Lapor</button>
+<button type="button" onClick="{{tabRiwayat}}" aria-current="{{riwayatCur}}" style="min-height: 56px; border: 0; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; cursor: pointer; {{riwayatStyle}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"></path></svg>Laporanku</button>
+<a href="Publik-Peta.dc.html" style="min-height: 56px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; color: #5B6370; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"></path><path d="M9 4v14M15 6v14"></path></svg>Peta</a>
+<a href="Main.dc.html" style="min-height: 56px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; font-weight: 700; color: #5B6370; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Akun</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'lapor', sent: false, jenis: 'tabrakan', korban: 1 };
+  }
+  renderVals() {
+    const s = this.state;
+    const J = [['tabrakan', 'Tabrakan kendaraan'], ['pejalan', 'Pejalan kaki tertabrak'], ['tunggal', 'Jatuh sendiri'], ['lari', 'Tabrak lari'], ['tidaktahu', 'Tidak yakin']];
+    const on = 'border: 1.5px solid #14181F; background: #14181F; color: #FFC72C;';
+    const off = 'border: 1.5px solid #C9C6BC; background: #fff; color: #14181F;';
+    const S = [
+      { label: 'Laporan diterima', note: 'Hari ini 07.12', st: 'done' },
+      { label: 'Diverifikasi operator', note: 'Biasanya kurang dari 3 menit', st: 'now' },
+      { label: 'Unit dikirim', note: 'Ambulans dan polisi terdekat', st: 'next' },
+      { label: 'Penanganan selesai', note: 'Status ditutup operator', st: 'next' }
+    ];
+    const tabOn = 'background: #FFF4D1; color: #14181F;';
+    const tabOff = 'background: transparent; color: #5B6370;';
+    return {
+      showForm: s.tab === 'lapor' && !s.sent,
+      showSent: s.tab === 'lapor' && s.sent,
+      showRiwayat: s.tab === 'riwayat',
+      jenis: J.map((j) => ({ label: j[1], checked: s.jenis === j[0] ? 'true' : 'false', style: s.jenis === j[0] ? on : off, pick: () => this.setState({ jenis: j[0] }) })),
+      korban: s.korban,
+      minus: () => this.setState({ korban: Math.max(0, s.korban - 1) }),
+      plus: () => this.setState({ korban: Math.min(20, s.korban + 1) }),
+      kirim: () => this.setState({ sent: true }),
+      baru: () => this.setState({ sent: false, korban: 0, jenis: 'tabrakan' }),
+      steps: S.map((x, i) => ({
+        label: x.label, note: x.note,
+        mark: x.st === 'done' ? '✓' : String(i + 1),
+        dotStyle: x.st === 'done' ? 'background: #067647; color: #fff;' : x.st === 'now' ? 'background: #B54708; color: #fff; animation: sg-pulse 1.4s ease-out infinite;' : 'background: #E7E5DD; color: #5B6370;',
+        lineStyle: i === S.length - 1 ? 'background: transparent;' : (x.st === 'done' ? 'background: #067647;' : 'background: #E7E5DD;'),
+        textStyle: x.st === 'next' ? 'color: #5B6370;' : 'color: #14181F;'
+      })),
+      riwayat: [
+        { kode: 'LPR-0005', status: 'Ditangani', chip: 'background: #FEF0C7; color: #93370D;', judul: 'Tabrakan dua mobil di perempatan', waktu: 'Hari ini 10.04', lokasi: 'Blimbing', ket: 'Unit polisi POL-01 sudah di lokasi.' },
+        { kode: 'LPR-0002', status: 'Digabung', chip: 'background: #E7E5DD; color: #3A404A;', judul: 'Kecelakaan di depan kampus', waktu: '2 Nov 07.14', lokasi: 'Dinoyo', ket: 'Kejadian yang sama sudah dilaporkan warga lain. Terima kasih.' },
+        { kode: 'LPR-0001', status: 'Selesai', chip: 'background: #DCFAE6; color: #067647;', judul: 'Motor dan mobil bertabrakan', waktu: '2 Nov 07.12', lokasi: 'Dinoyo', ket: 'Ambulans tiba 13 menit setelah laporan masuk.' }
+      ],
+      tabLapor: () => this.setState({ tab: 'lapor' }),
+      tabRiwayat: () => this.setState({ tab: 'riwayat' }),
+      laporCur: s.tab === 'lapor' ? 'page' : 'false', riwayatCur: s.tab === 'riwayat' ? 'page' : 'false',
+      laporStyle: s.tab === 'lapor' ? tabOn : tabOff, riwayatStyle: s.tab === 'riwayat' ? tabOn : tabOff
+    };
+  }
+}
+</script>
+</body>
+</html>
