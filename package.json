@@ -10,7 +10,8 @@
     "db:uji": "node --env-file-if-exists=.env.local scripts/db-uji.mjs",
     "firebase:seed": "node --env-file-if-exists=.env.local scripts/firebase-seed.mjs",
     "vapid:buat": "node --env-file-if-exists=.env.local scripts/buat-vapid.mjs",
-    "admin:buat": "node --env-file-if-exists=.env.local scripts/buat-admin.mjs"
+    "admin:buat": "node --env-file-if-exists=.env.local scripts/buat-admin.mjs",
+    "db:pasang": "node --env-file-if-exists=.env.neon scripts/db-pasang.mjs"
   },
   "dependencies": {
     "firebase": "^13.4.0",
@@ -41,6 +42,9 @@
   "overrides": {
     "@firebase/firestore": {
       "@grpc/grpc-js": "1.14.7"
+    },
+    "jwks-rsa": {
+      "jose": "5.10.0"
     }
   }
 }
