@@ -13,14 +13,20 @@ const THETA_PUTAR = 0.25;
 const KECEPATAN = 0.00018; // radian per milidetik, kira-kira satu putaran per 35 detik
 const LAMA_FOKUS = 1300;
 
-// Rotasi terakhir disimpan di modul agar bumi di layar transisi melanjutkan bumi di panel.
-let phiTerakhir = PHI_MALANG - 1.2;
+/**
+ * Sudut putar dari jam halaman (performance.now), bukan dari hitungan per bingkai.
+ * Semua bumi di halaman (latar gelap, latar terang, layar transisi) jadi selalu sejajar.
+ */
+export function phiPutar(kini: number) {
+  return PHI_MALANG - 1.2 + kini * KECEPATAN;
+}
+export { THETA_PUTAR };
 
-function kurangiGerak() {
+export function kurangiGerak() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-function adaWebgl() {
+export function adaWebgl() {
   const c = document.createElement("canvas");
   return !!(c.getContext("webgl2") ?? c.getContext("webgl"));
 }
@@ -88,7 +94,7 @@ export function Bumi({ fokus = false, skalaFokus = 2.8, skala = 1, penuh = false
     let ukuran = sisi();
     bingkai.style.width = bingkai.style.height = `${ukuran}px`;
 
-    let phi = phiTerakhir;
+    let phi = phiPutar(performance.now());
     let theta = THETA_PUTAR;
     let skalaKini = skala * rasio;
     const skalaAkhir = skalaFokus * rasio;
@@ -120,13 +126,10 @@ export function Bumi({ fokus = false, skalaFokus = 2.8, skala = 1, penuh = false
 
     const diam = kurangiGerak();
     let raf = 0;
-    let lalu = performance.now();
     let mulaiFokus: { t: number; phi: number; theta: number; skala: number; tujuan: number } | null = null;
     let sudahSelesai = false;
 
     function bingkaiBerikut(kini: number) {
-      const dt = Math.min(64, kini - lalu);
-      lalu = kini;
       if (fokusRef.current) {
         if (!mulaiFokus) {
           // Jalur terpendek ke Malang, selalu searah putaran agar tidak berbalik arah.
@@ -150,15 +153,13 @@ export function Bumi({ fokus = false, skalaFokus = 2.8, skala = 1, penuh = false
         if (p < 1) raf = requestAnimationFrame(bingkaiBerikut);
         return;
       }
-      phi += dt * KECEPATAN;
-      phiTerakhir = phi;
+      phi = phiPutar(kini);
       globe.update({ phi });
       if (!diam) raf = requestAnimationFrame(bingkaiBerikut);
     }
 
     function jalan() {
       cancelAnimationFrame(raf);
-      lalu = performance.now();
       raf = requestAnimationFrame(bingkaiBerikut);
     }
     // Hemat baterai: berhenti saat tab tidak terlihat.

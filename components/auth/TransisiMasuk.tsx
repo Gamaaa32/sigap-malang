@@ -1,18 +1,22 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { Bumi } from "@/components/auth/Bumi";
 
 const muatPeta = () => import("@/components/auth/ZoomMalang");
 const ZoomMalang = dynamic(muatPeta, { ssr: false });
 
+type OpsiTransisi = { judul: string; keterangan: string };
+const OPSI_MASUK: OpsiTransisi = { judul: "Berhasil masuk", keterangan: "Membuka beranda…" };
+
 type Transisi = {
   /** Muat kode peta lebih awal (dipanggil saat proses masuk dimulai). */
   siapkan: () => void;
   /** Login berhasil: jalankan animasi, lalu pindah ke tujuan. */
-  mulai: (tujuan: string) => void;
+  mulai: (tujuan: string, opsi?: OpsiTransisi) => void;
 };
 
 const Konteks = createContext<Transisi | null>(null);
@@ -44,6 +48,7 @@ export function TransisiMasukProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [tujuan, setTujuan] = useState<string | null>(null);
   const [tahap, setTahap] = useState<Tahap>("bumi");
+  const [opsi, setOpsi] = useState<OpsiTransisi>(OPSI_MASUK);
   const [petaSiap, setPetaSiap] = useState(false);
   const sudahPergi = useRef(false);
   const tombol = useRef<HTMLButtonElement>(null);
@@ -63,7 +68,7 @@ export function TransisiMasukProvider({ children }: { children: ReactNode }) {
       siapkan: () => {
         if (!kurangiGerak()) void muatPeta();
       },
-      mulai: (ke) => {
+      mulai: (ke, o = OPSI_MASUK) => {
         if (kurangiGerak()) {
           pergi(ke);
           return;
@@ -73,6 +78,7 @@ export function TransisiMasukProvider({ children }: { children: ReactNode }) {
           () => setPetaSiap(true),
           () => setPetaSiap(false),
         );
+        setOpsi(o);
         setTujuan(ke);
       },
     }),
@@ -117,9 +123,9 @@ export function TransisiMasukProvider({ children }: { children: ReactNode }) {
           />
           <div className="pointer-events-none absolute inset-x-0 top-6 z-10 mx-auto flex w-[min(92%,420px)] flex-col items-center gap-2 rounded-2xl bg-ink/95 px-5 py-5 text-center shadow-[0_10px_30px_rgba(20,24,31,0.35)] sm:top-10">
             <p role="status" className="font-judul text-2xl font-extrabold uppercase [font-stretch:85%] sm:text-3xl">
-              Berhasil masuk
+              {opsi.judul}
             </p>
-            <p className="text-[#C9CED6]">{tahap === "peta" ? "Menuju Kota Malang…" : "Membuka beranda…"}</p>
+            <p className="text-[#C9CED6]">{tahap === "peta" ? "Menuju Kota Malang…" : opsi.keterangan}</p>
             <button
               ref={tombol}
               type="button"
@@ -132,5 +138,24 @@ export function TransisiMasukProvider({ children }: { children: ReactNode }) {
         </div>
       )}
     </Konteks.Provider>
+  );
+}
+
+/**
+ * Tautan ke peta publik dengan transisi bumi yang sama. Tetap tautan <a> asli:
+ * Ctrl/Cmd+klik, klik tengah, dan tanpa JavaScript berjalan seperti tautan biasa.
+ */
+export function TautanPetaPublik({ className, children }: { className?: string; children: ReactNode }) {
+  const transisi = useTransisiMasuk();
+  function klik(e: MouseEvent<HTMLAnchorElement>) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    transisi.siapkan();
+    transisi.mulai("/", { judul: "Peta titik rawan", keterangan: "Membuka peta publik…" });
+  }
+  return (
+    <Link href="/" onClick={klik} className={className}>
+      {children}
+    </Link>
   );
 }
