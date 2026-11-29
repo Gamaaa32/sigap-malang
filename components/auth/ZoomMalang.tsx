@@ -5,6 +5,7 @@ import L from "leaflet";
 import { useEffect, useRef } from "react";
 import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import { PUSAT_MALANG } from "@/lib/validasi-laporan";
+import { PetaAktif } from "@/components/peta/PetaAktif";
 
 const AWAL: [number, number] = [-7.6, 111.2]; // Pulau Jawa
 const ZOOM_AWAL = 6;
@@ -46,25 +47,27 @@ function Terbang({ mulai, onSelesai }: { mulai: boolean; onSelesai: () => void }
 /** Peta yang terbang dari Pulau Jawa ke Kota Malang setelah login berhasil. */
 export default function ZoomMalang({ mulai, onSelesai }: { mulai: boolean; onSelesai: () => void }) {
   return (
-    <MapContainer
-      center={AWAL}
-      zoom={ZOOM_AWAL}
-      zoomControl={false}
-      dragging={false}
-      keyboard={false}
-      scrollWheelZoom={false}
-      doubleClickZoom={false}
-      touchZoom={false}
-      boxZoom={false}
-      className="h-full w-full bg-ink"
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        maxZoom={19}
-      />
-      <Marker position={PUSAT_MALANG} icon={ikonDenyut} interactive={false} keyboard={false} />
-      <Terbang mulai={mulai} onSelesai={onSelesai} />
-    </MapContainer>
+    <PetaAktif>
+      <MapContainer
+        center={AWAL}
+        zoom={ZOOM_AWAL}
+        zoomControl={false}
+        dragging={false}
+        keyboard={false}
+        scrollWheelZoom={false}
+        doubleClickZoom={false}
+        touchZoom={false}
+        boxZoom={false}
+        className="h-full w-full bg-ink"
+      >
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxZoom={19}
+        />
+        <Marker position={PUSAT_MALANG} icon={ikonDenyut} interactive={false} keyboard={false} />
+        <Terbang mulai={mulai} onSelesai={onSelesai} />
+      </MapContainer>
+    </PetaAktif>
   );
 }

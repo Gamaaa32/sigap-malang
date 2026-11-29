@@ -5,6 +5,7 @@ import L from "leaflet";
 import { MapContainer, Marker, TileLayer } from "react-leaflet";
 import type { InsidenBerjalan, LaporanAntre, RumahSakit, UnitPeta } from "@/lib/queries/dispatch";
 import { PUSAT_MALANG } from "@/lib/validasi-laporan";
+import { PetaAktif } from "@/components/peta/PetaAktif";
 
 type Props = {
   laporan: LaporanAntre[];
@@ -54,47 +55,49 @@ const ikonRs = ikonDiv(
 
 export default function PetaOperasi({ laporan, insiden, unit, rumahSakit, terpilih, onPilihLaporan, onPilihInsiden }: Props) {
   return (
-    <MapContainer center={PUSAT_MALANG} zoom={13} scrollWheelZoom={false} className="h-full w-full" aria-label="Peta operasi">
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        maxZoom={19}
-      />
-      {rumahSakit.map((r) => (
-        <Marker key={`rs-${r.id}`} position={[r.lat, r.lng]} icon={ikonRs} title={`Rumah sakit: ${r.nama}`} alt={r.nama} keyboard={false} />
-      ))}
-      {unit.map((u) => (
-        <Marker
-          key={`u-${u.id}`}
-          position={[u.lat, u.lng]}
-          icon={ikonUnit(u)}
-          title={`${u.kode_unit} (${u.jenis}, ${u.status})`}
-          alt={u.kode_unit}
-          keyboard={false}
+    <PetaAktif>
+      <MapContainer center={PUSAT_MALANG} zoom={13} scrollWheelZoom={false} className="h-full w-full" aria-label="Peta operasi">
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxZoom={19}
         />
-      ))}
-      {insiden.map((i) => (
-        <Marker
-          key={`i-${i.id}`}
-          position={[i.lat, i.lng]}
-          icon={ikonInsiden(i.kode, terpilih?.jenis === "insiden" && terpilih.id === i.id)}
-          title={`${i.kode}: ${i.jenis}, ${i.status}`}
-          alt={i.kode}
-          zIndexOffset={500}
-          eventHandlers={{ click: () => onPilihInsiden(i.id) }}
-        />
-      ))}
-      {laporan.map((l) => (
-        <Marker
-          key={`l-${l.id}`}
-          position={[l.lat, l.lng]}
-          icon={ikonLaporan(terpilih?.jenis === "laporan" && terpilih.id === l.id)}
-          title={`Laporan baru ${l.kode}`}
-          alt={l.kode}
-          zIndexOffset={1000}
-          eventHandlers={{ click: () => onPilihLaporan(l.id) }}
-        />
-      ))}
-    </MapContainer>
+        {rumahSakit.map((r) => (
+          <Marker key={`rs-${r.id}`} position={[r.lat, r.lng]} icon={ikonRs} title={`Rumah sakit: ${r.nama}`} alt={r.nama} keyboard={false} />
+        ))}
+        {unit.map((u) => (
+          <Marker
+            key={`u-${u.id}`}
+            position={[u.lat, u.lng]}
+            icon={ikonUnit(u)}
+            title={`${u.kode_unit} (${u.jenis}, ${u.status})`}
+            alt={u.kode_unit}
+            keyboard={false}
+          />
+        ))}
+        {insiden.map((i) => (
+          <Marker
+            key={`i-${i.id}`}
+            position={[i.lat, i.lng]}
+            icon={ikonInsiden(i.kode, terpilih?.jenis === "insiden" && terpilih.id === i.id)}
+            title={`${i.kode}: ${i.jenis}, ${i.status}`}
+            alt={i.kode}
+            zIndexOffset={500}
+            eventHandlers={{ click: () => onPilihInsiden(i.id) }}
+          />
+        ))}
+        {laporan.map((l) => (
+          <Marker
+            key={`l-${l.id}`}
+            position={[l.lat, l.lng]}
+            icon={ikonLaporan(terpilih?.jenis === "laporan" && terpilih.id === l.id)}
+            title={`Laporan baru ${l.kode}`}
+            alt={l.kode}
+            zIndexOffset={1000}
+            eventHandlers={{ click: () => onPilihLaporan(l.id) }}
+          />
+        ))}
+      </MapContainer>
+    </PetaAktif>
   );
 }

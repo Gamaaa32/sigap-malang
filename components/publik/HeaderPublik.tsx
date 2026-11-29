@@ -53,21 +53,7 @@ export function HeaderPublik() {
       <header className="area-gelap bg-ink px-4 py-3.5 text-permukaan sm:px-6">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-6 gap-y-3">
           <LogoKecil />
-          <nav aria-label="Menu publik" className="flex flex-auto flex-wrap gap-1">
-            <Link
-              href="/"
-              aria-current="page"
-              className="inline-flex min-h-11 items-center rounded-[10px] bg-white/12 px-3.5 text-[15px] font-bold text-permukaan no-underline"
-            >
-              Peta titik rawan
-            </Link>
-            <a
-              href="#cara"
-              className="inline-flex min-h-11 items-center rounded-[10px] px-3.5 text-[15px] font-semibold text-[#C9CED6] no-underline hover:text-permukaan"
-            >
-              Cara melapor
-            </a>
-          </nav>
+          <span className="flex-auto" aria-hidden="true" />
           <div className="flex flex-wrap gap-2">
             <Suspense fallback={<TautanMasuk />}>
               <TombolAkun />

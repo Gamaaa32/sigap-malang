@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect } from "react";
 import { MapContainer, Marker, Polyline, TileLayer, useMap } from "react-leaflet";
+import { PetaAktif } from "@/components/peta/PetaAktif";
 
 type Props = {
   insiden: [number, number];
@@ -41,16 +42,18 @@ export default function PetaTugas({ insiden, unit, jenis, kodeInsiden }: Props) 
   const titik = unit ? [unit, insiden] : [insiden];
 
   return (
-    <MapContainer center={insiden} zoom={15} scrollWheelZoom={false} className="h-full w-full" aria-label="Peta posisi unit dan lokasi insiden">
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        maxZoom={19}
-      />
-      {unit && <Polyline positions={[unit, insiden]} pathOptions={{ color: WARNA[jenis], weight: 4, dashArray: "8 6" }} />}
-      {unit && <Marker position={unit} icon={ikonUnit} title="Posisi terakhir unit" alt="Posisi unit" keyboard={false} />}
-      <Marker position={insiden} icon={ikonInsiden} title={`Lokasi ${kodeInsiden}`} alt={kodeInsiden} keyboard={false} />
-      <Bingkai titik={titik} />
-    </MapContainer>
+    <PetaAktif>
+      <MapContainer center={insiden} zoom={15} scrollWheelZoom={false} className="h-full w-full" aria-label="Peta posisi unit dan lokasi insiden">
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxZoom={19}
+        />
+        {unit && <Polyline positions={[unit, insiden]} pathOptions={{ color: WARNA[jenis], weight: 4, dashArray: "8 6" }} />}
+        {unit && <Marker position={unit} icon={ikonUnit} title="Posisi terakhir unit" alt="Posisi unit" keyboard={false} />}
+        <Marker position={insiden} icon={ikonInsiden} title={`Lokasi ${kodeInsiden}`} alt={kodeInsiden} keyboard={false} />
+        <Bingkai titik={titik} />
+      </MapContainer>
+    </PetaAktif>
   );
 }

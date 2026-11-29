@@ -51,6 +51,18 @@ export function TransisiMasukProvider({ children }: { children: ReactNode }) {
   const [opsi, setOpsi] = useState<OpsiTransisi>(OPSI_MASUK);
   const [petaSiap, setPetaSiap] = useState(false);
   const sudahPergi = useRef(false);
+
+  // Halaman masuk disimpan tersembunyi oleh Next.js (<Activity>) setelah pindah halaman.
+  // Reset saat disembunyikan, agar overlay tidak muncul lagi (dan macet) ketika kembali ke /masuk.
+  useEffect(
+    () => () => {
+      sudahPergi.current = false;
+      setTujuan(null);
+      setTahap("bumi");
+      setOpsi(OPSI_MASUK);
+    },
+    [],
+  );
   const tombol = useRef<HTMLButtonElement>(null);
 
   const pergi = useCallback(

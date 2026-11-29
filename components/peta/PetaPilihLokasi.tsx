@@ -4,6 +4,7 @@ import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { useEffect } from "react";
 import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { PetaAktif } from "@/components/peta/PetaAktif";
 
 type Props = {
   posisi: [number, number];
@@ -50,28 +51,30 @@ function UkuranUlang({ pemicu }: { pemicu: boolean }) {
 
 export default function PetaPilihLokasi({ posisi, bisaDiubah, onUbah, kunciPusat }: Props) {
   return (
-    <MapContainer center={posisi} zoom={16} scrollWheelZoom={false} className="h-full w-full" aria-label="Peta lokasi kejadian">
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        maxZoom={19}
-      />
-      <Marker
-        position={posisi}
-        icon={penanda}
-        draggable={bisaDiubah}
-        title="Titik lokasi kejadian"
-        alt="Titik lokasi kejadian"
-        eventHandlers={{
-          dragend(e) {
-            const p = (e.target as L.Marker).getLatLng();
-            onUbah(p.lat, p.lng);
-          },
-        }}
-      />
-      <KlikPeta aktif={bisaDiubah} onUbah={onUbah} />
-      <Pusatkan posisi={posisi} kunci={kunciPusat} />
-      <UkuranUlang pemicu={bisaDiubah} />
-    </MapContainer>
+    <PetaAktif>
+      <MapContainer center={posisi} zoom={16} scrollWheelZoom={false} className="h-full w-full" aria-label="Peta lokasi kejadian">
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxZoom={19}
+        />
+        <Marker
+          position={posisi}
+          icon={penanda}
+          draggable={bisaDiubah}
+          title="Titik lokasi kejadian"
+          alt="Titik lokasi kejadian"
+          eventHandlers={{
+            dragend(e) {
+              const p = (e.target as L.Marker).getLatLng();
+              onUbah(p.lat, p.lng);
+            },
+          }}
+        />
+        <KlikPeta aktif={bisaDiubah} onUbah={onUbah} />
+        <Pusatkan posisi={posisi} kunci={kunciPusat} />
+        <UkuranUlang pemicu={bisaDiubah} />
+      </MapContainer>
+    </PetaAktif>
   );
 }

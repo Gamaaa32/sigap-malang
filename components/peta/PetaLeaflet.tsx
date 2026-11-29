@@ -7,6 +7,7 @@ import { MapContainer, Marker, TileLayer, useMap } from "react-leaflet";
 import { tingkatRawan } from "@/components/peta/tingkat";
 import { PUSAT_MALANG } from "@/lib/validasi-laporan";
 import type { TitikRawan } from "@/lib/queries/titik-rawan";
+import { PetaAktif } from "@/components/peta/PetaAktif";
 
 type Props = {
   titik: TitikRawan[];
@@ -44,35 +45,37 @@ export default function PetaLeaflet({ titik, terpilih, onPilih }: Props) {
   const maks = useMemo(() => Math.max(1, ...titik.map((t) => t.jumlah_insiden)), [titik]);
 
   return (
-    <MapContainer
-      center={PUSAT_MALANG}
-      zoom={13}
-      minZoom={11}
-      scrollWheelZoom={false}
-      className="h-full w-full"
-      aria-label="Peta titik rawan kecelakaan Kota Malang"
-    >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-        maxZoom={19}
-      />
-      {titik.map((t) => {
-        const tk = tingkatRawan(t.jumlah_insiden);
-        return (
-          <Marker
-            key={t.wilayah_id}
-            position={[t.lat, t.lng]}
-            icon={ikon(t, maks, t.wilayah_id === terpilih)}
-            title={`${t.kelurahan}, ${t.jumlah_insiden} insiden, tingkat ${tk.label.toLowerCase()}`}
-            alt={`${t.kelurahan}, ${t.jumlah_insiden} insiden`}
-            zIndexOffset={t.wilayah_id === terpilih ? 1000 : 0}
-            eventHandlers={{ click: () => onPilih(t.wilayah_id) }}
-            keyboard
-          />
-        );
-      })}
-      <IkutiPilihan titik={titik} terpilih={terpilih} />
-    </MapContainer>
+    <PetaAktif>
+      <MapContainer
+        center={PUSAT_MALANG}
+        zoom={13}
+        minZoom={11}
+        scrollWheelZoom={false}
+        className="h-full w-full"
+        aria-label="Peta titik rawan kecelakaan Kota Malang"
+      >
+        <TileLayer
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+          maxZoom={19}
+        />
+        {titik.map((t) => {
+          const tk = tingkatRawan(t.jumlah_insiden);
+          return (
+            <Marker
+              key={t.wilayah_id}
+              position={[t.lat, t.lng]}
+              icon={ikon(t, maks, t.wilayah_id === terpilih)}
+              title={`${t.kelurahan}, ${t.jumlah_insiden} insiden, tingkat ${tk.label.toLowerCase()}`}
+              alt={`${t.kelurahan}, ${t.jumlah_insiden} insiden`}
+              zIndexOffset={t.wilayah_id === terpilih ? 1000 : 0}
+              eventHandlers={{ click: () => onPilih(t.wilayah_id) }}
+              keyboard
+            />
+          );
+        })}
+        <IkutiPilihan titik={titik} terpilih={terpilih} />
+      </MapContainer>
+    </PetaAktif>
   );
 }
