@@ -22,14 +22,14 @@ const KEBALIKAN_KUNING: [number, number, number] = [0, 0.22, 0.83];
 
 const DASAR: Omit<COBEOptions, "width" | "height" | "devicePixelRatio" | "phi"> = {
   theta: THETA_PUTAR,
-  mapSamples: 45000,
+  mapSamples: 24000,
   dark: 1,
   diffuse: 1.6,
   mapBrightness: 9,
   baseColor: [0.45, 0.49, 0.56],
   markerColor: [1, 0.78, 0.17],
   glowColor: [0.28, 0.31, 0.38],
-  markers: [{ location: PUSAT_MALANG, size: 0.012 }],
+  markers: [{ location: PUSAT_MALANG, size: 0.025 }],
 };
 
 const TERANG: Partial<COBEOptions> = {
@@ -43,11 +43,14 @@ const TERANG: Partial<COBEOptions> = {
 
 type Tata = { lebar: number; tinggi: number; skala: number; offset: [number, number] };
 
-/** Ukuran kanvas dan posisi bumi untuk satu area. Radius bola cobe = 0,4 × skala × tinggi kanvas. */
-function hitung(kiriArea: number, lebarArea: number, W: number, H: number): Tata {
-  const R = Math.max(0.72 * W, 1.05 * H);
-  const cx = 0.12 * W - kiriArea;
-  const cy = -0.15 * H;
+/**
+ * Ukuran kanvas dan posisi bumi untuk satu area. Radius bola cobe = 0,4 × skala × tinggi kanvas.
+ * Pusat bumi di batas panel dan form; bagian bawah bumi tepat di tepi bawah halaman.
+ */
+function hitung(kiriArea: number, lebarArea: number, W: number, H: number, lebarPanel: number): Tata {
+  const R = Math.min(0.62 * H, 0.45 * W);
+  const cx = lebarPanel - kiriArea;
+  const cy = H - R;
   const skala = R / (0.4 * H);
   return {
     lebar: Math.max(1, Math.round(lebarArea)),
@@ -69,7 +72,7 @@ export function BumiLatar() {
     const lapis = (terang: boolean) => {
       const wadah = document.createElement("div");
       wadah.style.cssText = `position:absolute;top:0;height:100%;${
-        terang ? "filter:invert(1);mix-blend-mode:multiply;opacity:.32" : "opacity:.42"
+        terang ? "filter:invert(1);mix-blend-mode:multiply;opacity:.45" : "opacity:.55"
       }`;
       const canvas = document.createElement("canvas");
       canvas.style.cssText = "width:100%;height:100%;display:block";
@@ -109,8 +112,8 @@ export function BumiLatar() {
       }
       el!.style.display = "";
       const lebarPanel = kotak.width;
-      const tg = hitung(0, lebarPanel, W, H);
-      const tt = hitung(lebarPanel, W - lebarPanel, W, H);
+      const tg = hitung(0, lebarPanel, W, H, lebarPanel);
+      const tt = hitung(lebarPanel, W - lebarPanel, W, H, lebarPanel);
       gelap.wadah.style.left = "0px";
       gelap.wadah.style.width = `${tg.lebar}px`;
       terang.wadah.style.left = `${lebarPanel}px`;
