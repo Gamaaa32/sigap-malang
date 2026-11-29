@@ -127,7 +127,7 @@ export default function Beranda({
             </h2>
             <ol className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
               {LANGKAH.map(([judul, isi], i) => (
-                <li key={judul} className="flex flex-col gap-2 rounded-2xl bg-permukaan p-5">
+                <li key={judul} className="muncul-gulir flex flex-col gap-2 rounded-2xl bg-permukaan p-5">
                   <span className="font-mono font-bold text-redup">{String(i + 1).padStart(2, "0")}</span>
                   <strong className="text-lg">{judul}</strong>
                   <span className="text-[15px] text-redup">{isi}</span>

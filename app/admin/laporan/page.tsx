@@ -60,7 +60,7 @@ async function Isi({ searchParams }: { searchParams: Cari }) {
       </div>
 
       <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <section aria-labelledby="per-kec" className="flex min-w-0 flex-col gap-2 rounded-[18px] bg-permukaan p-5">
+        <section aria-labelledby="per-kec" className="muncul-gulir flex min-w-0 flex-col gap-2 rounded-[18px] bg-permukaan p-5">
           <h2 id="per-kec" className="font-judul text-xl font-extrabold [font-stretch:85%]">
             {terlambat ? `${terlambat} paling lambat dijangkau` : "Median waktu respons per kecamatan"}
           </h2>
@@ -71,7 +71,7 @@ async function Isi({ searchParams }: { searchParams: Cari }) {
           <GrafikKecamatan data={kecamatan} />
         </section>
 
-        <section aria-labelledby="mingguan" className="flex min-w-0 flex-col gap-2 rounded-[18px] bg-permukaan p-5">
+        <section aria-labelledby="mingguan" className="muncul-gulir flex min-w-0 flex-col gap-2 rounded-[18px] bg-permukaan p-5">
           <h2 id="mingguan" className="font-judul text-xl font-extrabold [font-stretch:85%]">
             Insiden per minggu
           </h2>
@@ -81,7 +81,7 @@ async function Isi({ searchParams }: { searchParams: Cari }) {
       </div>
 
       <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <section aria-labelledby="per-inst" className="flex min-w-0 flex-col gap-2 rounded-[18px] bg-permukaan p-5">
+        <section aria-labelledby="per-inst" className="muncul-gulir flex min-w-0 flex-col gap-2 rounded-[18px] bg-permukaan p-5">
           <h2 id="per-inst" className="font-judul text-xl font-extrabold [font-stretch:85%]">
             Per instansi
           </h2>
@@ -111,7 +111,7 @@ async function Isi({ searchParams }: { searchParams: Cari }) {
           </div>
         </section>
 
-        <section aria-labelledby="rawan" className="flex min-w-0 flex-col gap-2 rounded-[18px] bg-permukaan p-5">
+        <section aria-labelledby="rawan" className="muncul-gulir flex min-w-0 flex-col gap-2 rounded-[18px] bg-permukaan p-5">
           <div className="flex items-center justify-between gap-2">
             <h2 id="rawan" className="font-judul text-xl font-extrabold [font-stretch:85%]">
               Titik rawan

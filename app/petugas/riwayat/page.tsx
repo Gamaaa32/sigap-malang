@@ -15,7 +15,7 @@ async function Daftar() {
     <ul className="flex flex-col gap-3">
       {riwayat.map((r) => (
         <li key={r.penugasan_id}>
-          <article className="flex flex-col gap-2 rounded-2xl bg-permukaan p-3.5" aria-labelledby={`r-${r.penugasan_id}`}>
+          <article className="muncul-gulir flex flex-col gap-2 rounded-2xl bg-permukaan p-3.5" aria-labelledby={`r-${r.penugasan_id}`}>
             <div className="flex items-center justify-between gap-2">
               <span className="font-mono text-[13px] font-bold text-redup">
                 {r.kode_insiden} · {tanggal(r.waktu_ditugaskan)}

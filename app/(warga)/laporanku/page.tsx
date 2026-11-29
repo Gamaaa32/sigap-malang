@@ -75,7 +75,7 @@ async function Daftar() {
         const chip = CHIP[l.status_warga];
         return (
           <li key={l.id}>
-            <article className="flex flex-col gap-1.5 rounded-[14px] bg-permukaan p-3.5" aria-labelledby={`lpr-${l.id}`}>
+            <article className="muncul-gulir flex flex-col gap-1.5 rounded-[14px] bg-permukaan p-3.5" aria-labelledby={`lpr-${l.id}`}>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[13px] font-bold text-redup">{l.kode}</span>
                 <span className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold ${chip.kelas}`}>{chip.label}</span>

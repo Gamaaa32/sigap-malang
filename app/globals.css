@@ -67,6 +67,69 @@
   }
 }
 
+/*
+ * Muncul saat digulir: kartu memudar dan naik saat masuk layar dari bawah,
+ * dan memudar lagi saat keluar di atas (berlaku untuk gulir ke bawah maupun ke atas).
+ * Murni CSS (scroll-driven animation). Browser yang belum mendukung menampilkan kartu biasa.
+ */
+@keyframes muncul-gulir {
+  entry 0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  entry 60% {
+    opacity: 1;
+    transform: none;
+  }
+  exit 40% {
+    opacity: 1;
+    transform: none;
+  }
+  exit 100% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.98);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .muncul-gulir {
+      animation: muncul-gulir linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+/* Titik Malang yang berdenyut di peta transisi setelah login. */
+.sigap-denyut {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 3px solid var(--color-ink);
+  background: var(--color-kuning);
+}
+.sigap-denyut::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 3px solid var(--color-kuning);
+  animation: sigap-denyut 1.4s ease-out infinite;
+}
+@keyframes sigap-denyut {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

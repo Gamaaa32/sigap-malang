@@ -50,7 +50,7 @@ async function Isi() {
       <KartuPasang />
       <KartuLokasi terakhirDiServer={unit.lokasi_diperbarui_at ? unit.lokasi_diperbarui_at.toISOString() : null} />
 
-      <section aria-labelledby="judul-bulan" className="flex flex-col gap-2 rounded-2xl bg-permukaan p-4">
+      <section aria-labelledby="judul-bulan" className="muncul-gulir flex flex-col gap-2 rounded-2xl bg-permukaan p-4">
         <h2 id="judul-bulan" className="text-xs font-extrabold tracking-[0.08em] text-redup">
           BULAN INI
         </h2>

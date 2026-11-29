@@ -14,6 +14,7 @@
     "db:pasang": "node --env-file-if-exists=.env.neon scripts/db-pasang.mjs"
   },
   "dependencies": {
+    "cobe": "2.0.1",
     "firebase": "^13.4.0",
     "firebase-admin": "^14.5.1",
     "leaflet": "^1.9.4",

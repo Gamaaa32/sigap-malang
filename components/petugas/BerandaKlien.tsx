@@ -32,7 +32,7 @@ export function SakelarSiap({ status, adaTugas }: { status: "tersedia" | "bertug
   }
 
   return (
-    <section aria-labelledby="judul-siap" className="flex flex-col gap-2 rounded-2xl bg-permukaan p-4">
+    <section aria-labelledby="judul-siap" className="muncul-gulir flex flex-col gap-2 rounded-2xl bg-permukaan p-4">
       <div className="flex items-center justify-between gap-3">
         <span className="flex flex-col leading-snug">
           <strong id="judul-siap">Siap menerima tugas</strong>
@@ -82,7 +82,7 @@ export function KartuLokasi({ terakhirDiServer }: { terakhirDiServer: string | n
   else keterangan = "Menunggu lokasi perangkat…";
 
   return (
-    <section aria-labelledby="judul-lokasi" className="flex flex-col gap-2 rounded-2xl bg-permukaan p-4">
+    <section aria-labelledby="judul-lokasi" className="muncul-gulir flex flex-col gap-2 rounded-2xl bg-permukaan p-4">
       <div className="flex items-center gap-3">
         <span
           aria-hidden="true"

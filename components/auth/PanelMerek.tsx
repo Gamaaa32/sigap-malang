@@ -1,10 +1,14 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
+import { Bumi } from "@/components/auth/Bumi";
 
 /** Panel kiri halaman masuk/daftar (design/screens/Main.dc.html). */
 export function PanelMerek() {
   return (
-    <aside className="area-gelap flex flex-[1_1_460px] flex-col gap-5 bg-ink px-4 py-6 sm:gap-8 text-permukaan sm:px-12 sm:py-10">
+    <aside className="area-gelap relative isolate flex flex-[1_1_460px] flex-col gap-5 overflow-hidden bg-ink px-4 py-6 text-permukaan *:relative *:z-10 sm:gap-8 sm:px-12 sm:py-10">
+      {/* Bumi besar sebagai latar: pusatnya di tepi kanan atas panel, hanya sebagian yang terlihat. */}
+      <Bumi className="pointer-events-none absolute! top-[calc(32%-68vh)] right-[-68vh] z-0! hidden h-[136vh] w-[136vh] opacity-45 [mask-image:linear-gradient(to_right,transparent_15%,black_60%)] sm:block" />
+
       <Logo />
 
       <div className="mt-auto flex max-w-[520px] flex-col gap-[18px]">

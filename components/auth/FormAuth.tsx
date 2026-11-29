@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useTransisiMasuk } from "@/components/auth/TransisiMasuk";
 import { useId, useState, type FormEvent } from "react";
 import {
   createUserWithEmailAndPassword,
@@ -93,7 +93,7 @@ async function buatSesi(user: User, opsi: { daftarOtomatisWarga?: boolean } = {}
 }
 
 export function FormAuth({ mode }: { mode: Mode }) {
-  const router = useRouter();
+  const transisi = useTransisiMasuk();
   const daftar = mode === "daftar";
   const id = useId();
   const [nama, setNama] = useState("");
@@ -136,10 +136,10 @@ export function FormAuth({ mode }: { mode: Mode }) {
     setGalat(null);
     setInfo(null);
     setSibuk(true);
+    transisi.siapkan();
     try {
       const tujuan = await aksi();
-      router.replace(tujuan);
-      router.refresh();
+      transisi.mulai(tujuan);
     } catch (err) {
       setGalat(pesanGalat(err));
       setSibuk(false);
