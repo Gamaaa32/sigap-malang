@@ -42,7 +42,7 @@ export function NavWarga() {
   const path = usePathname();
   return (
     <nav aria-label="Menu warga" className="fixed inset-x-0 bottom-0 z-[1000] border-t border-garis-lembut bg-permukaan">
-      <div className="mx-auto grid max-w-[480px] grid-cols-4 gap-0.5 px-2 pt-2 pb-[max(14px,env(safe-area-inset-bottom))]">
+      <div className="mx-auto grid max-w-[480px] grid-cols-4 lg:max-w-[640px] gap-0.5 px-2 pt-2 pb-[max(14px,env(safe-area-inset-bottom))]">
         {MENU.map((m) => {
           const aktif = m.href === path;
           return (

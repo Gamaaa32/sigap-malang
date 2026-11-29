@@ -19,7 +19,7 @@ export function berandaUntukRole(role: Role): string {
     case "ambulans":
       return "/petugas";
     case "user":
-      return "/lapor";
+      return "/"; // warga mendarat di peta publik; tombol Kirim laporan ada di header
   }
 }
 

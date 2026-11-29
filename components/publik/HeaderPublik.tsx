@@ -1,4 +1,38 @@
 import Link from "next/link";
+import { unstable_rethrow } from "next/navigation";
+import { Suspense } from "react";
+import { getSessionUser, type SessionUser } from "@/lib/auth";
+import { berandaUntukRole } from "@/lib/peran";
+
+const KELAS_AKUN =
+  "inline-flex min-h-11 items-center rounded-[10px] border-[1.5px] border-white/35 px-4 text-[15px] font-bold text-permukaan no-underline hover:border-permukaan";
+
+function TautanMasuk() {
+  return (
+    <Link href="/masuk" className={KELAS_AKUN}>
+      Masuk
+    </Link>
+  );
+}
+
+/** Sudah masuk: ganti tombol Masuk dengan tautan ke halaman utama sesuai role di database. */
+async function TombolAkun() {
+  let user: SessionUser | null = null;
+  try {
+    user = await getSessionUser();
+  } catch (err) {
+    unstable_rethrow(err);
+    console.error("[auth] Gagal membaca sesi:", err);
+  }
+  if (!user) return <TautanMasuk />;
+  const label = user.role === "user" ? "Laporanku" : user.role === "admin" ? "Dashboard" : "Tugas saya";
+  const href = user.role === "user" ? "/laporanku" : berandaUntukRole(user.role);
+  return (
+    <Link href={href} className={KELAS_AKUN}>
+      {label}
+    </Link>
+  );
+}
 
 function LogoKecil() {
   return (
@@ -35,12 +69,9 @@ export function HeaderPublik() {
             </a>
           </nav>
           <div className="flex flex-wrap gap-2">
-            <Link
-              href="/masuk"
-              className="inline-flex min-h-11 items-center rounded-[10px] border-[1.5px] border-white/35 px-4 text-[15px] font-bold text-permukaan no-underline hover:border-permukaan"
-            >
-              Masuk
-            </Link>
+            <Suspense fallback={<TautanMasuk />}>
+              <TombolAkun />
+            </Suspense>
             <Link
               href="/lapor"
               className="inline-flex min-h-11 items-center gap-2 rounded-[10px] bg-kuning px-4 text-[15px] font-extrabold text-ink no-underline hover:bg-[#FFD666]"

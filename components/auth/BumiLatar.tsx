@@ -47,8 +47,11 @@ type Tata = { lebar: number; tinggi: number; skala: number; offset: [number, num
  * Ukuran kanvas dan posisi bumi untuk satu area. Radius bola cobe = 0,4 × skala × tinggi kanvas.
  * Pusat bumi di batas panel dan form; bagian bawah bumi tepat di tepi bawah halaman.
  */
+/** Radius bumi dalam px; dipakai juga untuk garis tepi di area terang. */
+const radiusBumi = (W: number, H: number) => Math.min(0.62 * H, 0.45 * W);
+
 function hitung(kiriArea: number, lebarArea: number, W: number, H: number, lebarPanel: number): Tata {
-  const R = Math.min(0.62 * H, 0.45 * W);
+  const R = radiusBumi(W, H);
   const cx = lebarPanel - kiriArea;
   const cy = H - R;
   const skala = R / (0.4 * H);
@@ -82,6 +85,15 @@ export function BumiLatar() {
     };
     const gelap = lapis(false);
     const terang = lapis(true);
+
+    // Garis tepi bumi di area terang, warnanya mengikuti cahaya tepi bumi di panel gelap.
+    const bingkaiGaris = document.createElement("div");
+    bingkaiGaris.style.cssText = "position:absolute;top:0;height:100%;overflow:hidden";
+    const garis = document.createElement("div");
+    garis.style.cssText =
+      "position:absolute;border-radius:50%;border:1.5px solid rgba(138,147,163,.6);box-shadow:0 0 14px rgba(138,147,163,.28)";
+    bingkaiGaris.append(garis);
+    el.append(bingkaiGaris);
 
     let bumi: Globe[] = [];
     let raf = 0;
@@ -118,6 +130,11 @@ export function BumiLatar() {
       gelap.wadah.style.width = `${tg.lebar}px`;
       terang.wadah.style.left = `${lebarPanel}px`;
       terang.wadah.style.width = `${tt.lebar}px`;
+      const R = radiusBumi(W, H);
+      bingkaiGaris.style.left = `${lebarPanel}px`;
+      bingkaiGaris.style.width = `${tt.lebar}px`;
+      // Pusat bumi di batas panel (x = 0 di bingkai ini), bagian bawah di tepi bawah halaman.
+      Object.assign(garis.style, { left: `${-R}px`, top: `${H - 2 * R}px`, width: `${2 * R}px`, height: `${2 * R}px` });
       const phi = phiPutar(performance.now());
       if (!bumi.length) {
         bumi = [

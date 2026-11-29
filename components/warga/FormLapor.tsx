@@ -130,17 +130,25 @@ export function FormLapor({ jenis }: { jenis: Jenis[] }) {
     "inline-flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] px-3.5 text-sm font-bold peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fokus";
 
   return (
-    <main className="flex flex-col gap-5 px-4 py-5">
+    <main className="flex flex-col gap-5 px-4 py-5 lg:px-6 lg:py-7">
       <h1 className="font-judul text-[34px] leading-none font-black uppercase [font-stretch:78%]">Laporkan kecelakaan</h1>
 
-      <form className="flex flex-col gap-5" onSubmit={kirim} noValidate>
-        <section aria-labelledby="judul-lokasi" className="flex flex-col gap-2">
+      {/* Di layar lebar: peta di kolom kiri (menempel saat digulir), isian di kolom kanan. */}
+      <form
+        className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-start lg:gap-x-8 lg:*:col-start-2"
+        onSubmit={kirim}
+        noValidate
+      >
+        <section
+          aria-labelledby="judul-lokasi"
+          className="flex flex-col gap-2 lg:sticky lg:top-4 lg:col-start-1! lg:row-span-6 lg:row-start-1"
+        >
           <h2 id="judul-lokasi" className="text-[15px] font-extrabold">
             Lokasi kejadian
           </h2>
           <div
             className={`relative overflow-hidden rounded-[14px] border border-[#D7D4CB] bg-[#ECEAE3] ${
-              ubahTitik ? "h-[320px]" : "h-[150px]"
+              ubahTitik ? "h-[320px] lg:h-[min(520px,60vh)]" : "h-[150px] lg:h-[min(520px,60vh)]"
             }`}
           >
             <PetaPilihLokasi posisi={posisi} bisaDiubah={ubahTitik} onUbah={ubahPosisi} kunciPusat={kunciPusat} />
@@ -292,7 +300,7 @@ function LaporanTerkirim({ kode, waktu, onBaru }: Terkirim & { onBaru: () => voi
     { label: "Penanganan selesai", catatan: "Status ditutup operator", st: "nanti" },
   ] as const;
   return (
-    <main className="flex flex-col gap-[18px] px-4 py-5">
+    <main className="flex w-full flex-col gap-[18px] px-4 py-5 lg:mx-auto lg:max-w-[640px]">
       <div role="status" className="flex flex-col gap-1.5 rounded-2xl bg-tersedia-latar p-[18px] text-[#054F31]">
         <strong className="font-judul text-[26px] leading-[1.05] uppercase [font-stretch:80%]">Laporan terkirim</strong>
         <span className="text-[15px]">

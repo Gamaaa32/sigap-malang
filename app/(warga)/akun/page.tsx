@@ -33,7 +33,7 @@ async function Isi() {
 
 export default function AkunPage() {
   return (
-    <main className="flex flex-col gap-3 px-4 py-5">
+    <main className="flex w-full flex-col gap-3 px-4 py-5 lg:mx-auto lg:max-w-[640px]">
       <h1 className="mb-1 font-judul text-[34px] leading-none font-black uppercase [font-stretch:78%]">Akun</h1>
       <Suspense fallback={<p className="text-redup">Memuat akun…</p>}>
         <Isi />
