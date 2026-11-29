@@ -101,6 +101,13 @@
   }
 }
 
+/* Ruang untuk menu bawah warga (fixed) di layar sempit, di halaman mana pun menu itu tampil. */
+@media (max-width: 1023.98px) {
+  body:has([data-nav-warga]) {
+    padding-bottom: 96px;
+  }
+}
+
 /* Titik Malang yang berdenyut di peta transisi setelah login. */
 .sigap-denyut {
   position: relative;
