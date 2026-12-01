@@ -3,7 +3,7 @@ import { aksiAdmin, idDari } from "@/lib/api-admin";
 import { withTransaction } from "@/lib/db";
 import { kunciLaporanBaru } from "@/lib/queries/dispatch";
 
-/** POST /api/admin/laporan/[id]/tolak — tolak laporan (palsu, uji coba, atau di luar cakupan). */
+/** POST /api/admin/laporan/[id]/tolak: tolak laporan (palsu, uji coba, atau di luar cakupan). */
 export const POST = aksiAdmin(async ({ admin, params }) => {
   const laporanId = idDari(params);
   if (!laporanId) return json({ pesan: "Laporan tidak ditemukan." }, 404);

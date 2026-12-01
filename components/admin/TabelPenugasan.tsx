@@ -5,10 +5,18 @@ import { kirimJson, menitSejak } from "@/components/admin/kirim";
 import type { PenugasanAktif } from "@/lib/queries/dispatch";
 
 const STATUS: Record<PenugasanAktif["status"], { label: string; kelas: string }> = {
-  ditugaskan: { label: "Ditugaskan", kelas: "bg-polisi-latar text-polisi" },
-  berangkat: { label: "Berangkat", kelas: "bg-sedang-latar text-sedang" },
-  di_lokasi: { label: "Di lokasi", kelas: "bg-tersedia-latar text-tersedia" },
+  ditugaskan: { label: "Ditugaskan", kelas: "badge-kuning" },
+  berangkat: { label: "Berangkat", kelas: "badge-peringatan" },
+  di_lokasi: { label: "Di lokasi", kelas: "badge-teal" },
 };
+
+/** 75 menit jadi "1 jam 15 mnt", 3 hari lebih jadi "3 hari 2 jam". */
+function durasi(menit: number) {
+  if (menit < 60) return `${menit} mnt`;
+  const jam = Math.floor(menit / 60);
+  if (jam < 24) return `${jam} jam ${menit % 60} mnt`;
+  return `${Math.floor(jam / 24)} hari ${jam % 24} jam`;
+}
 
 export function TabelPenugasan({
   daftar,
@@ -38,59 +46,62 @@ export function TabelPenugasan({
   }
 
   return (
-    <section aria-labelledby="judul-aktif" className="flex min-w-0 flex-col gap-3 rounded-[18px] bg-permukaan p-4">
-      <h2 id="judul-aktif" className="font-judul text-xl font-extrabold uppercase [font-stretch:85%]">
-        Penugasan aktif
-      </h2>
+    <section aria-labelledby="judul-aktif" className="kartu min-w-0">
+      <div className="kartu-kepala">
+        <h2 id="judul-aktif" className="t-section">
+          Penugasan aktif
+        </h2>
+        <span className="badge tabular-nums">{daftar.length}</span>
+      </div>
       {galat && (
-        <p role="alert" className="text-sm text-berat">
+        <p role="alert" className="px-5 pt-3 text-xs text-berat">
           {galat}
         </p>
       )}
       {daftar.length === 0 ? (
-        <p className="text-redup">Tidak ada unit yang sedang bertugas.</p>
+        <p className="px-5 py-4 text-redup">Tidak ada unit yang sedang bertugas.</p>
       ) : (
         <div className="relative max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Tabel penugasan aktif, geser ke samping">
-          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+          <table className="tabel min-w-[680px]">
             <thead>
-              <tr className="border-b border-garis-lembut text-xs tracking-[0.06em] text-redup">
-                <th scope="col" className="py-2 pr-3 font-extrabold">UNIT</th>
-                <th scope="col" className="py-2 pr-3 font-extrabold">INSIDEN</th>
-                <th scope="col" className="py-2 pr-3 font-extrabold">STATUS</th>
-                <th scope="col" className="py-2 pr-3 font-extrabold">SEJAK DITUGASKAN</th>
-                <th scope="col" className="py-2 pr-3 font-extrabold">RUMAH SAKIT</th>
-                <th scope="col" className="py-2 font-extrabold"><span className="sr-only">Aksi</span></th>
+              <tr>
+                <th scope="col" className="pl-5!">Unit</th>
+                <th scope="col">Insiden</th>
+                <th scope="col">Status</th>
+                <th scope="col">Sejak ditugaskan</th>
+                <th scope="col">Rumah sakit</th>
+                <th scope="col"><span className="sr-only">Aksi</span></th>
               </tr>
             </thead>
             <tbody>
               {daftar.map((p) => {
                 const st = STATUS[p.status];
                 return (
-                  <tr key={p.penugasan_id} className="border-b border-garis-lembut last:border-0">
-                    <td className="py-2 pr-3 font-mono font-bold">{p.kode_unit}</td>
-                    <td className="py-2 pr-3">
+                  <tr key={p.penugasan_id}>
+                    <td className="pl-5! font-mono whitespace-nowrap">{p.kode_unit}</td>
+                    <td>
                       <span className="font-mono">INS-{String(p.insiden_id).padStart(4, "0")}</span>
                       <span className="block text-xs text-redup">
-                        {p.jenis_kejadian} · {p.tingkat_keparahan}
+                        {p.jenis_kejadian}, {p.tingkat_keparahan}
                       </span>
                     </td>
-                    <td className="py-2 pr-3">
-                      <span className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold ${st.kelas}`}>{st.label}</span>
+                    <td>
+                      <span className={`badge ${st.kelas}`}>{st.label}</span>
                     </td>
-                    <td className="py-2 pr-3 font-mono">{menitSejak(p.waktu_ditugaskan, sekarang)} mnt</td>
-                    <td className="py-2 pr-3">{p.rumah_sakit_tujuan ?? "—"}</td>
-                    <td className="py-2 text-right">
+                    <td className="whitespace-nowrap tabular-nums">{durasi(menitSejak(p.waktu_ditugaskan, sekarang))}</td>
+                    <td className={p.rumah_sakit_tujuan ? "" : "text-redup"}>{p.rumah_sakit_tujuan ?? "Belum ada"}</td>
+                    <td className="pr-3! text-right whitespace-nowrap">
                       {konfirmasi === p.penugasan_id ? (
                         <span className="inline-flex gap-1">
                           <button
                             type="button"
                             disabled={sibuk !== null}
                             onClick={() => batalkan(p)}
-                            className="min-h-11 rounded-lg bg-berat px-3 text-xs font-bold text-permukaan disabled:opacity-60"
+                            className="btn btn-44 border-transparent bg-berat text-white hover:bg-[#a50d1a] hover:text-white"
                           >
                             {sibuk === p.penugasan_id ? "Memproses…" : "Ya, batalkan"}
                           </button>
-                          <button type="button" onClick={() => setKonfirmasi(null)} className="min-h-11 rounded-lg border border-garis px-3 text-xs font-bold">
+                          <button type="button" onClick={() => setKonfirmasi(null)} className="btn btn-44">
                             Tidak
                           </button>
                         </span>
@@ -99,7 +110,7 @@ export function TabelPenugasan({
                           type="button"
                           onClick={() => setKonfirmasi(p.penugasan_id)}
                           aria-label={`Batalkan penugasan ${p.kode_unit}`}
-                          className="min-h-11 rounded-lg px-3 text-xs font-bold text-berat hover:underline"
+                          className="btn btn-bahaya btn-44"
                         >
                           Batalkan
                         </button>

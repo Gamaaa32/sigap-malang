@@ -27,8 +27,8 @@ export default function Galat({ error }: { error: Error & { digest?: string }; r
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 py-16">
-      <p className="font-mono text-sm font-bold text-berat">Terjadi kesalahan</p>
-      <h1 className="mt-2 font-judul text-5xl leading-none font-black uppercase [font-stretch:75%]">
+      <p className="font-mono text-[13px] font-semibold text-berat">Terjadi kesalahan</p>
+      <h1 className="t-display mt-2">
         Halaman gagal dimuat
       </h1>
       <p className="mt-4 text-redup">
@@ -39,7 +39,7 @@ export default function Galat({ error }: { error: Error & { digest?: string }; r
         type="button"
         // Muat ulang penuh, bukan reset(): versi halaman yang lama ikut diganti.
         onClick={() => window.location.reload()}
-        className="mt-6 min-h-11 self-start rounded-xl bg-ink px-4 font-bold text-kuning hover:bg-[#2A303B]"
+        className="btn btn-primer btn-44 mt-6 self-start"
       >
         Coba lagi
       </button>

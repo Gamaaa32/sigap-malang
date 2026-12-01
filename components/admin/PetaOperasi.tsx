@@ -20,11 +20,11 @@ type Props = {
 const ikonDiv = (html: string, w: number, h: number) =>
   L.divIcon({ className: "sigap-penanda", html, iconSize: [w, h], iconAnchor: [w / 2, h / 2] });
 
-const cincin = "box-shadow:0 0 0 4px #1E4FD8;";
+const cincin = "box-shadow:0 0 0 2px #fff,0 0 0 5px #F2B705;";
 
 function ikonLaporan(dipilih: boolean) {
   return ikonDiv(
-    `<span style="display:block;width:18px;height:18px;margin:4px;transform:rotate(45deg);background:#FFC72C;border:2.5px solid #14181F;border-radius:3px;${dipilih ? cincin : ""}"></span>`,
+    `<span style="display:block;width:16px;height:16px;margin:5px;transform:rotate(45deg);background:#F2B705;border:2px solid #1F1F1F;border-radius:2px;${dipilih ? cincin : "box-shadow:0 2px 4px rgba(0,0,0,.24);"}"></span>`,
     26,
     26,
   );
@@ -32,23 +32,23 @@ function ikonLaporan(dipilih: boolean) {
 
 function ikonInsiden(kode: string, dipilih: boolean) {
   return ikonDiv(
-    `<span style="display:inline-block;padding:3px 7px;border-radius:6px;background:#B42318;color:#fff;font:800 12px/1.2 'JetBrains Mono',monospace;white-space:nowrap;border:2px solid #fff;${dipilih ? cincin : "box-shadow:0 2px 6px rgba(20,24,31,.3);"}">${kode}</span>`,
+    `<span style="display:inline-block;padding:2px 6px;border-radius:4px;background:#C50F1F;color:#fff;font:600 12px/16px 'Cascadia Mono',Consolas,monospace;white-space:nowrap;${dipilih ? cincin : "box-shadow:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14);"}">${kode}</span>`,
     82,
     24,
   );
 }
 
 function ikonUnit(u: UnitPeta) {
-  const bg = u.status === "bertugas" ? "#5B6370" : u.jenis === "ambulans" ? "#0E7490" : "#1E4FD8";
+  const bg = u.status === "bertugas" ? "#616161" : u.jenis === "ambulans" ? "#00666D" : "#0F548C";
   return ikonDiv(
-    `<span style="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:${bg};border:2px solid #fff;color:#fff;font:800 12px/1 'Public Sans',sans-serif;box-shadow:0 2px 5px rgba(20,24,31,.3)">${u.jenis === "ambulans" ? "A" : "P"}</span>`,
+    `<span style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin:1px;border-radius:50%;background:${bg};color:#fff;font:600 11px/1 'Segoe UI',Selawik,sans-serif;box-shadow:0 0 0 2px #fff,0 2px 4px rgba(0,0,0,.24)">${u.jenis === "ambulans" ? "A" : "P"}</span>`,
     26,
     26,
   );
 }
 
 const ikonRs = ikonDiv(
-  `<span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;background:#fff;border:2px solid #B42318;color:#B42318;font:900 15px/1 sans-serif">+</span>`,
+  `<span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;background:#fff;border:1.5px solid #C50F1F;color:#C50F1F;font:700 15px/1 sans-serif;box-shadow:0 2px 4px rgba(0,0,0,.18)">+</span>`,
   22,
   22,
 );

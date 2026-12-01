@@ -7,7 +7,7 @@ import { query } from "@/lib/db";
 const skema = z.object({ siap: z.boolean({ error: "Nilai ketersediaan tidak valid." }) });
 
 /**
- * PATCH /api/petugas/ketersediaan — unit siap menerima tugas (tersedia) atau istirahat (nonaktif).
+ * PATCH /api/petugas/ketersediaan: unit siap menerima tugas (tersedia) atau istirahat (nonaktif).
  * Ditolak selama unit punya tugas aktif; status 'bertugas' hanya diatur trigger penugasan.
  */
 export const PATCH = aksiPetugas(async ({ request, petugas }) => {

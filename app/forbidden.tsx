@@ -4,8 +4,8 @@ import { TombolKeluar } from "@/components/TombolKeluar";
 export default function Forbidden() {
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 py-16">
-      <p className="font-mono text-sm font-bold text-berat">403 · Akses ditolak</p>
-      <h1 className="mt-2 font-judul text-5xl leading-none font-black uppercase [font-stretch:75%]">
+      <p className="font-mono text-[13px] font-semibold text-berat">403, akses ditolak</p>
+      <h1 className="t-display mt-2">
         Halaman ini bukan untuk akunmu
       </h1>
       <p className="mt-4 text-redup">
@@ -14,7 +14,7 @@ export default function Forbidden() {
       <div className="mt-6 flex flex-wrap items-start gap-3">
         <Link
           href="/masuk"
-          className="inline-flex min-h-11 items-center rounded-xl bg-ink px-4 font-bold text-kuning no-underline hover:bg-[#2A303B]"
+          className="btn btn-primer btn-44"
         >
           Ke halaman utamaku
         </Link>

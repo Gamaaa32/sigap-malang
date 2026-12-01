@@ -27,7 +27,7 @@ function namaPerangkat(ua: string): string {
   return `${browser} di ${os}`;
 }
 
-/** POST /api/push/langganan — simpan perangkat ini sebagai penerima notifikasi tugas. */
+/** POST /api/push/langganan: simpan perangkat ini sebagai penerima notifikasi tugas. */
 export const POST = aksiPetugas(async ({ request, petugas }) => {
   const body = await bacaBody(request, skemaSimpan);
   if (body.galat) return body.galat;
@@ -44,7 +44,7 @@ export const POST = aksiPetugas(async ({ request, petugas }) => {
   return json({ ok: true }, 201);
 });
 
-/** DELETE /api/push/langganan — hentikan notifikasi ke perangkat ini (hanya milik sendiri). */
+/** DELETE /api/push/langganan: hentikan notifikasi ke perangkat ini (hanya milik sendiri). */
 export const DELETE = aksiPetugas(async ({ request, petugas }) => {
   const body = await bacaBody(request, skemaHapus);
   if (body.galat) return body.galat;

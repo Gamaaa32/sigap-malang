@@ -25,7 +25,7 @@ const skema = z
   .refine((d) => d.role !== "admin" || !d.unit_id, "Admin tidak terhubung ke unit.");
 
 /**
- * POST /api/admin/akun — buat akun polisi, ambulans, atau admin.
+ * POST /api/admin/akun: buat akun polisi, ambulans, atau admin.
  * Akun Firebase dibuat dulu, lalu INSERT users. Jika INSERT gagal, akun Firebase dihapus lagi.
  * Domain email dikunci sesuai role; CHECK role_sesuai_email dan trigger cek_unit_petugas tetap menjaga.
  */

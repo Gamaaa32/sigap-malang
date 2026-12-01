@@ -8,6 +8,8 @@ import { FormLaporan112 } from "@/components/admin/FormLaporan112";
 import { PanelPenugasan } from "@/components/admin/PanelPenugasan";
 import { PanelVerifikasi } from "@/components/admin/PanelVerifikasi";
 import { TabelPenugasan } from "@/components/admin/TabelPenugasan";
+import { CHIP_KEPARAHAN, LABEL_KEPARAHAN } from "@/components/petugas/tema";
+import { Ikon } from "@/components/ui";
 import type {
   InsidenBerjalan,
   LaporanAntre,
@@ -44,22 +46,13 @@ type Pilihan =
 
 const INTERVAL_SEGAR_MS = 20_000;
 
-const fmtJam = new Intl.DateTimeFormat("id-ID", {
-  weekday: "long",
-  day: "numeric",
-  month: "short",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Asia/Jakarta",
-});
-
 const LEGENDA = [
-  ["bg-kuning border-2 border-ink rotate-45 rounded-[2px]", "Laporan baru"],
-  ["bg-berat rounded-[3px]", "Insiden"],
+  ["bg-kuning rotate-45 rounded-[1px]", "Laporan baru"],
+  ["bg-berat rounded-[2px]", "Insiden"],
   ["bg-ambulans rounded-full", "Ambulans (A)"],
-  ["bg-fokus rounded-full", "Polisi (P)"],
+  ["bg-polisi rounded-full", "Polisi (P)"],
   ["bg-bertugas-peta rounded-full", "Unit bertugas"],
-  ["bg-permukaan border-2 border-berat rounded-[3px]", "Rumah sakit"],
+  ["bg-permukaan border border-berat rounded-[2px]", "Rumah sakit"],
 ] as const;
 
 export function DashboardDispatch({ data }: { data: DataDispatch }) {
@@ -92,156 +85,231 @@ export function DashboardDispatch({ data }: { data: DataDispatch }) {
   const laporanTerpilih = pilihan?.jenis === "laporan" ? data.antrean.find((l) => l.id === pilihan.id) : undefined;
   const insidenTerpilih = pilihan?.jenis === "insiden" ? data.insiden.find((i) => i.id === pilihan.id) : undefined;
 
-  let label = "LANGKAH 1 · PILIH LAPORAN";
-  let judulPanel = "Pilih laporan dari antrean";
+  let label = "";
+  let judulPanel = "";
   if (pilihan?.jenis === "laporan") {
-    label = "LANGKAH 1 · VERIFIKASI";
+    label = "Langkah 1, verifikasi";
     judulPanel = laporanTerpilih ? `Verifikasi ${laporanTerpilih.kode}` : "Laporan sudah diproses";
   } else if (pilihan?.jenis === "insiden") {
-    label = "LANGKAH 2 · TUGASKAN UNIT";
-    judulPanel = insidenTerpilih ? `${insidenTerpilih.kode} · ${insidenTerpilih.kelurahan}` : "Insiden sudah selesai";
+    label = "Langkah 2, tugaskan unit";
+    judulPanel = insidenTerpilih ? `${insidenTerpilih.kode}, ${insidenTerpilih.kelurahan}` : "Insiden sudah selesai";
   } else if (pilihan?.jenis === "input112") {
-    label = "LAPORAN DARI 112";
+    label = "Laporan dari 112";
     judulPanel = "Input laporan telepon";
   } else if (pilihan?.jenis === "hasil") {
-    label = "SELESAI";
+    label = "Selesai";
     judulPanel = pilihan.judul;
   }
 
-  const kpi = [
-    { teks: `${data.ringkasan.laporan_baru} laporan baru`, kelas: data.ringkasan.laporan_baru > 0 ? "bg-kuning text-ink" : "bg-permukaan" },
-    { teks: `${data.ringkasan.insiden_aktif} insiden aktif`, kelas: "bg-permukaan" },
-    { teks: `Ambulans tersedia ${data.ringkasan.ambulans_tersedia}`, kelas: "bg-ambulans-latar text-ambulans" },
-    { teks: `Polisi tersedia ${data.ringkasan.polisi_tersedia}`, kelas: "bg-polisi-latar text-polisi" },
+  const kpi: [string, number][] = [
+    ["Laporan baru", data.ringkasan.laporan_baru],
+    ["Insiden aktif", data.ringkasan.insiden_aktif],
+    ["Ambulans tersedia", data.ringkasan.ambulans_tersedia],
+    ["Polisi tersedia", data.ringkasan.polisi_tersedia],
   ];
 
   return (
-    <main className="flex min-w-0 flex-col gap-4 p-4 sm:p-5">
+    <main className="flex min-w-0 flex-col gap-4">
       <p className="sr-only" aria-live="polite">
         {pengumuman}
       </p>
 
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div className="flex flex-col">
-          <h1 className="font-judul text-[40px] leading-none font-black uppercase [font-stretch:75%]">Dispatch</h1>
-          <span className="font-mono text-sm text-redup">{fmtJam.format(sekarang).replace(/\./g, ".")} WIB</span>
+      <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col gap-2">
+          <h1 className="t-title">Dispatch</h1>
+          <p className="text-redup">Pilih laporan dari antrean, verifikasi, lalu tugaskan unit terdekat.</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {kpi.map((k) => (
-            <span key={k.teks} className={`inline-flex min-h-9 items-center rounded-full px-3 text-sm font-extrabold ${k.kelas}`}>
-              {k.teks}
-            </span>
-          ))}
-          <button
-            type="button"
-            onClick={segarkan}
-            aria-busy={menyegarkan}
-            className="min-h-11 rounded-[10px] border-[1.5px] border-garis bg-permukaan px-3 text-sm font-bold hover:border-ink"
-          >
+          <button type="button" onClick={segarkan} aria-busy={menyegarkan} className="btn btn-44">
+            <Ikon nama="segarkan" ukuran={16} className={menyegarkan ? "animate-spin" : ""} />
             {menyegarkan ? "Menyegarkan…" : "Segarkan"}
+          </button>
+          <button type="button" onClick={() => setPilihan({ jenis: "input112" })} className="btn btn-primer btn-44">
+            <Ikon nama="tambah" ukuran={16} />
+            Laporan 112
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[300px_minmax(0,1fr)_360px]">
-        {/* Antrean laporan + insiden berjalan */}
+      <section aria-label="Ringkasan" className="kartu grid grid-cols-2 lg:grid-cols-4">
+        {kpi.map(([k, v], i) => (
+          <div
+            key={k}
+            className={`px-4 py-3.5 ${i % 2 ? "border-l border-garis-lembut" : ""} ${i >= 2 ? "border-t border-garis-lembut lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
+          >
+            <div className="stat-k">{k}</div>
+            <div className={`stat-v ${k === "Laporan baru" && v > 0 ? "text-kuning-teks" : ""}`}>{v}</div>
+          </div>
+        ))}
+      </section>
+
+      <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[340px_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">
-          <section aria-labelledby="judul-antrean" className="flex flex-col gap-2.5 rounded-[18px] bg-permukaan p-4">
-            <div className="flex items-center justify-between gap-2">
-              <h2 id="judul-antrean" className="font-judul text-lg font-extrabold uppercase [font-stretch:85%]">
+          {pilihan !== null && (
+            <section aria-labelledby="judul-panel" className="kartu">
+              <div className="kartu-kepala">
+                <div className="min-w-0">
+                  <div className="t-caption">{label}</div>
+                  <h2 id="judul-panel" className="t-section">
+                    {judulPanel}
+                  </h2>
+                </div>
+                <button type="button" onClick={() => setPilihan(null)} aria-label="Tutup panel" className="btn btn-halus size-11 flex-none p-0">
+                  <Ikon nama="silang" ukuran={16} />
+                </button>
+              </div>
+              <div className="flex flex-col gap-3.5 px-5 py-4">
+                {pilihan.jenis === "laporan" &&
+                  (laporanTerpilih ? (
+                    <PanelVerifikasi
+                      key={laporanTerpilih.id}
+                      laporan={laporanTerpilih}
+                      jenis={data.jenis}
+                      wilayah={data.wilayah}
+                      onTerverifikasi={(insidenId, kode) => {
+                        setPengumuman(`Insiden ${kode} dibuat. Pilih unit untuk ditugaskan.`);
+                        setPilihan({ jenis: "insiden", id: insidenId });
+                        segarkan();
+                      }}
+                      onSelesai={tampilkanHasil}
+                    />
+                  ) : (
+                    <p className="text-redup">Laporan ini sudah tidak ada di antrean (mungkin diproses admin lain).</p>
+                  ))}
+
+                {pilihan.jenis === "insiden" &&
+                  (insidenTerpilih || menyegarkan ? (
+                    <PanelPenugasan
+                      key={pilihan.id}
+                      insidenId={pilihan.id}
+                      versi={data.waktuServer}
+                      penugasanBerjalan={insidenTerpilih?.penugasan_berjalan ?? 0}
+                      onDitugaskan={tampilkanHasil}
+                      onTutup={tampilkanHasil}
+                    />
+                  ) : (
+                    <p className="text-redup">Insiden ini sudah tidak berjalan.</p>
+                  ))}
+
+                {pilihan.jenis === "input112" && (
+                  <FormLaporan112
+                    jenis={data.jenis}
+                    onBatal={() => setPilihan(null)}
+                    onTersimpan={(id, kode) => {
+                      setPengumuman(`Laporan ${kode} dari 112 masuk antrean.`);
+                      setPilihan({ jenis: "laporan", id });
+                      segarkan();
+                    }}
+                  />
+                )}
+
+                {pilihan.jenis === "hasil" && (
+                  <div role="status" className="flex flex-col gap-3">
+                    <p className="pesan pesan-sukses">{pilihan.teks}</p>
+                    <button
+                      type="button"
+                      onClick={() => setPilihan(data.antrean[0] ? { jenis: "laporan", id: data.antrean[0].id } : null)}
+                      className="btn btn-44"
+                    >
+                      {data.antrean.length > 0 ? "Laporan berikutnya" : "Tutup"}
+                    </button>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          <section aria-labelledby="judul-antrean" className="kartu">
+            <div className="kartu-kepala">
+              <h2 id="judul-antrean" className="t-section">
                 Antrean laporan
               </h2>
-              <button
-                type="button"
-                onClick={() => setPilihan({ jenis: "input112" })}
-                className="min-h-11 flex-none whitespace-nowrap rounded-[10px] bg-ink px-3 text-sm font-bold text-kuning"
-              >
-                + Laporan 112
-              </button>
+              <span className="badge tabular-nums">{data.antrean.length}</span>
             </div>
-            {data.antrean.length === 0 && <p className="text-sm text-redup">Belum ada laporan baru.</p>}
-            <ul className="flex flex-col gap-2">
-              {data.antrean.map((l) => {
-                const dipilih = pilihan?.jenis === "laporan" && pilihan.id === l.id;
-                return (
-                  <li key={l.id}>
-                    <button
-                      type="button"
-                      onClick={() => setPilihan({ jenis: "laporan", id: l.id })}
-                      aria-pressed={dipilih}
-                      className={`flex w-full flex-col gap-1 rounded-xl border-[1.5px] p-3 text-left ${
-                        dipilih ? "border-ink bg-[#FFF4D1]" : "border-garis-lembut hover:border-garis"
-                      }`}
-                    >
-                      <span className="flex items-center justify-between gap-2">
-                        <span className="flex items-center gap-1.5">
-                          <span className="font-mono text-[13px] font-bold">{l.kode}</span>
-                          <span
-                            className={`rounded px-1.5 py-px text-[11px] font-extrabold ${
-                              l.sumber === "112" ? "bg-ink text-kuning" : "bg-polisi-latar text-polisi"
-                            }`}
-                          >
-                            {l.sumber === "112" ? "112" : "WEB"}
+            {data.antrean.length === 0 ? (
+              <div className="flex flex-col items-center px-5 py-7 text-center">
+                <Ikon nama="centang" ukuran={24} />
+                <p className="mt-2 font-semibold">Antrean kosong</p>
+                <p className="text-xs text-redup">Laporan warga dan panggilan 112 yang masuk akan muncul di sini.</p>
+              </div>
+            ) : (
+              <ul>
+                {data.antrean.map((l) => {
+                  const dipilih = pilihan?.jenis === "laporan" && pilihan.id === l.id;
+                  return (
+                    <li key={l.id} className="border-t border-garis-lembut first:border-t-0">
+                      <button
+                        type="button"
+                        onClick={() => setPilihan({ jenis: "laporan", id: l.id })}
+                        aria-pressed={dipilih}
+                        className={`flex w-full flex-col gap-0.5 px-5 py-3 text-left ${dipilih ? "bg-terpilih" : "hover:bg-white/60"}`}
+                      >
+                        <span className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-1.5">
+                            <span className="font-mono text-[13px]">{l.kode}</span>
+                            <span className={`badge ${l.sumber === "112" ? "badge-gelap" : "badge-biru"}`}>{l.sumber === "112" ? "112" : "Web"}</span>
                           </span>
+                          <span className="font-mono text-xs text-redup">{umur(l.waktu_masuk, sekarang)}</span>
                         </span>
-                        <span className="font-mono text-xs text-redup">{umur(l.waktu_masuk, sekarang)}</span>
-                      </span>
-                      <span className="line-clamp-2 text-sm">{l.deskripsi}</span>
-                      <span className="text-xs text-redup">
-                        {l.jenis ?? "Jenis belum jelas"}
-                        {l.perkiraan_korban !== null ? ` · ${l.perkiraan_korban} korban` : ""}
-                      </span>
-                      {l.duplikat[0] && (
-                        <span className="rounded-md bg-sedang-latar px-2 py-1 text-xs font-bold text-sedang">
-                          Kemungkinan sama dengan {l.duplikat[0].kode} (sekitar {Math.round(l.duplikat[0].jarak_km * 1000)} m)
+                        <span className="line-clamp-2 font-semibold">{l.deskripsi}</span>
+                        <span className="text-xs text-redup">
+                          {l.jenis ?? "Jenis belum jelas"}
+                          {l.perkiraan_korban !== null ? `, ${l.perkiraan_korban} korban` : ""}
                         </span>
-                      )}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                        {l.duplikat[0] && (
+                          <span className="badge badge-peringatan mt-1 self-start whitespace-normal">
+                            Kemungkinan sama dengan {l.duplikat[0].kode} (sekitar {Math.round(l.duplikat[0].jarak_km * 1000)} m)
+                          </span>
+                        )}
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </section>
 
-          <section aria-labelledby="judul-insiden" className="flex flex-col gap-2.5 rounded-[18px] bg-permukaan p-4">
-            <h2 id="judul-insiden" className="font-judul text-lg font-extrabold uppercase [font-stretch:85%]">
-              Insiden berjalan
-            </h2>
-            {data.insiden.length === 0 && <p className="text-sm text-redup">Tidak ada insiden berjalan.</p>}
-            <ul className="flex flex-col gap-2">
-              {data.insiden.map((i) => {
-                const dipilih = pilihan?.jenis === "insiden" && pilihan.id === i.id;
-                return (
-                  <li key={i.id}>
-                    <button
-                      type="button"
-                      onClick={() => setPilihan({ jenis: "insiden", id: i.id })}
-                      aria-pressed={dipilih}
-                      className={`flex w-full flex-col gap-0.5 rounded-xl border-[1.5px] p-3 text-left ${
-                        dipilih ? "border-ink bg-[#FFF4D1]" : "border-garis-lembut hover:border-garis"
-                      }`}
-                    >
-                      <span className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[13px] font-bold">{i.kode}</span>
-                        <span className="text-xs font-bold text-redup">
-                          {i.penugasan_berjalan > 0 ? `${i.penugasan_berjalan} unit bertugas` : "Belum ada unit"}
+          <section aria-labelledby="judul-insiden" className="kartu">
+            <div className="kartu-kepala">
+              <h2 id="judul-insiden" className="t-section">
+                Insiden berjalan
+              </h2>
+              <span className="badge tabular-nums">{data.insiden.length}</span>
+            </div>
+            {data.insiden.length === 0 ? (
+              <p className="px-5 py-4 text-xs text-redup">Tidak ada insiden berjalan.</p>
+            ) : (
+              <ul>
+                {data.insiden.map((i) => {
+                  const dipilih = pilihan?.jenis === "insiden" && pilihan.id === i.id;
+                  return (
+                    <li key={i.id} className="border-t border-garis-lembut first:border-t-0">
+                      <button
+                        type="button"
+                        onClick={() => setPilihan({ jenis: "insiden", id: i.id })}
+                        aria-pressed={dipilih}
+                        className={`flex w-full flex-col gap-0.5 px-5 py-3 text-left ${dipilih ? "bg-terpilih" : "hover:bg-white/60"}`}
+                      >
+                        <span className="flex items-center justify-between gap-2">
+                          <span className="font-mono">{i.kode}</span>
+                          <span className={`badge ${CHIP_KEPARAHAN[i.tingkat_keparahan]}`}>{LABEL_KEPARAHAN[i.tingkat_keparahan]}</span>
                         </span>
-                      </span>
-                      <span className="text-sm">
-                        {i.jenis} · <span className="font-bold">{i.tingkat_keparahan}</span>
-                      </span>
-                      <span className="text-xs text-redup">{i.alamat ? `${i.alamat}, ` : ""}{i.kelurahan}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                        <span className="font-semibold">{i.jenis}</span>
+                        <span className="text-xs text-redup">
+                          {i.alamat ? `${i.alamat}, ` : ""}
+                          {i.kelurahan}, {i.penugasan_berjalan > 0 ? `${i.penugasan_berjalan} unit bertugas` : "belum ada unit"}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
           </section>
         </div>
 
-        {/* Peta operasi */}
-        <section aria-label="Peta operasi" className="flex min-w-0 flex-col gap-2">
-          <div className="relative h-[420px] overflow-hidden rounded-[18px] border border-[#D7D4CB] bg-[#ECEAE3] xl:h-[560px]">
+        <section aria-label="Peta operasi" className="kartu p-1">
+          <div className="relative h-[420px] overflow-hidden rounded-lg bg-[#eef0ec] xl:h-[560px]">
             <PetaOperasi
               laporan={data.antrean}
               insiden={data.insiden}
@@ -251,88 +319,15 @@ export function DashboardDispatch({ data }: { data: DataDispatch }) {
               onPilihLaporan={(id) => setPilihan({ jenis: "laporan", id })}
               onPilihInsiden={(id) => setPilihan({ jenis: "insiden", id })}
             />
-          </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] font-semibold">
-            {LEGENDA.map(([kelas, teks]) => (
-              <span key={teks} className="inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className={`inline-block size-3 ${kelas}`} />
-                {teks}
-              </span>
-            ))}
-          </div>
-        </section>
-
-        {/* Panel aksi */}
-        <section aria-labelledby="judul-panel" className="flex flex-col gap-3.5 self-start rounded-[18px] bg-permukaan p-4 md:col-span-1">
-          <div className="flex flex-col gap-0.5">
-            <span className="text-xs font-extrabold tracking-[0.06em] text-redup">{label}</span>
-            <h2 id="judul-panel" className="font-judul text-2xl leading-tight font-extrabold [font-stretch:85%]">
-              {judulPanel}
-            </h2>
-          </div>
-
-          {pilihan === null && (
-            <p className="text-sm text-redup">
-              Pilih laporan dari antrean atau peta untuk memverifikasi, atau pilih insiden berjalan untuk menambah unit.
-            </p>
-          )}
-
-          {pilihan?.jenis === "laporan" &&
-            (laporanTerpilih ? (
-              <PanelVerifikasi
-                key={laporanTerpilih.id}
-                laporan={laporanTerpilih}
-                jenis={data.jenis}
-                wilayah={data.wilayah}
-                onTerverifikasi={(insidenId, kode) => {
-                  setPengumuman(`Insiden ${kode} dibuat. Pilih unit untuk ditugaskan.`);
-                  setPilihan({ jenis: "insiden", id: insidenId });
-                  segarkan();
-                }}
-                onSelesai={tampilkanHasil}
-              />
-            ) : (
-              <p className="text-sm text-redup">Laporan ini sudah tidak ada di antrean (mungkin diproses admin lain).</p>
-            ))}
-
-          {pilihan?.jenis === "insiden" &&
-            (insidenTerpilih || menyegarkan ? (
-              <PanelPenugasan
-                key={pilihan.id}
-                insidenId={pilihan.id}
-                versi={data.waktuServer}
-                penugasanBerjalan={insidenTerpilih?.penugasan_berjalan ?? 0}
-                onDitugaskan={tampilkanHasil}
-                onTutup={tampilkanHasil}
-              />
-            ) : (
-              <p className="text-sm text-redup">Insiden ini sudah tidak berjalan.</p>
-            ))}
-
-          {pilihan?.jenis === "input112" && (
-            <FormLaporan112
-              jenis={data.jenis}
-              onBatal={() => setPilihan(null)}
-              onTersimpan={(id, kode) => {
-                setPengumuman(`Laporan ${kode} dari 112 masuk antrean.`);
-                setPilihan({ jenis: "laporan", id });
-                segarkan();
-              }}
-            />
-          )}
-
-          {pilihan?.jenis === "hasil" && (
-            <div role="status" className="flex flex-col gap-3">
-              <p className="rounded-xl bg-tersedia-latar p-3 text-sm text-[#054F31]">{pilihan.teks}</p>
-              <button
-                type="button"
-                onClick={() => setPilihan(data.antrean[0] ? { jenis: "laporan", id: data.antrean[0].id } : null)}
-                className="min-h-12 rounded-xl border-[1.5px] border-garis bg-permukaan font-bold hover:border-ink"
-              >
-                {data.antrean.length > 0 ? "Laporan berikutnya" : "Kembali"}
-              </button>
+            <div className="kaca-bening pointer-events-none absolute bottom-3 left-3 z-[500] flex max-w-[calc(100%-24px)] flex-wrap gap-x-4 gap-y-1 rounded-2xl px-3 py-1.5 text-xs text-teks-2">
+              {LEGENDA.map(([kelas, teks]) => (
+                <span key={teks} className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" className={`inline-block size-2 ${kelas}`} />
+                  {teks}
+                </span>
+              ))}
             </div>
-          )}
+          </div>
         </section>
       </div>
 

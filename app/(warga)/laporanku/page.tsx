@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Ikon } from "@/components/ui";
 import { requireRole } from "@/lib/auth";
 import { laporanMilik, type LaporanSaya, type StatusWarga } from "@/lib/queries/laporan";
 
-export const metadata: Metadata = { title: "Laporanku · SIGAP Malang" };
+export const metadata: Metadata = { title: "Laporanku | SIGAP Malang" };
 
 const CHIP: Record<StatusWarga, { label: string; kelas: string }> = {
-  diterima: { label: "Diterima", kelas: "bg-polisi-latar text-polisi" },
-  diverifikasi: { label: "Diverifikasi", kelas: "bg-ambulans-latar text-ambulans" },
-  ditangani: { label: "Ditangani", kelas: "bg-sedang-latar text-sedang" },
-  selesai: { label: "Selesai", kelas: "bg-tersedia-latar text-tersedia" },
-  digabung: { label: "Digabung", kelas: "bg-[#E7E5DD] text-[#3A404A]" },
-  ditolak: { label: "Ditolak", kelas: "bg-berat-latar text-berat" },
+  diterima: { label: "Diterima", kelas: "badge-kuning" },
+  diverifikasi: { label: "Diverifikasi", kelas: "badge-teal" },
+  ditangani: { label: "Ditangani", kelas: "badge-peringatan" },
+  selesai: { label: "Selesai", kelas: "badge-ok" },
+  digabung: { label: "Digabung", kelas: "" },
+  ditolak: { label: "Ditolak", kelas: "badge-bahaya" },
 };
 
 const fmtJam = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" });
@@ -60,9 +61,10 @@ async function Daftar() {
 
   if (laporan.length === 0) {
     return (
-      <div className="flex flex-col gap-3 rounded-[14px] bg-permukaan p-5">
+      <div className="kartu flex flex-col items-start gap-3 px-5 py-6">
         <p>Kamu belum pernah mengirim laporan.</p>
-        <Link href="/lapor" className="font-bold">
+        <Link href="/lapor" className="btn btn-primer btn-44">
+          <Ikon nama="tambah" ukuran={16} />
           Kirim laporan pertama
         </Link>
       </div>
@@ -70,36 +72,43 @@ async function Daftar() {
   }
 
   return (
-    <ul className="flex flex-col gap-3">
-      {laporan.map((l) => {
-        const chip = CHIP[l.status_warga];
-        return (
-          <li key={l.id}>
-            <article className="muncul-gulir flex flex-col gap-1.5 rounded-[14px] bg-permukaan p-3.5" aria-labelledby={`lpr-${l.id}`}>
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[13px] font-bold text-redup">{l.kode}</span>
-                <span className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold ${chip.kelas}`}>{chip.label}</span>
-              </div>
-              <strong id={`lpr-${l.id}`} className="text-[15px]">
-                {judul(l)}
-              </strong>
-              <span className="text-[13px] text-redup">
-                {waktu(l.waktu_masuk)} · {l.kelurahan ?? "Lokasi menunggu verifikasi"}
-                {l.jenis ? ` · ${l.jenis}` : ""}
-              </span>
-              <span className="text-[13px] text-[#3A404A]">{keterangan(l)}</span>
-            </article>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <p className="-mt-3 mb-4 text-redup">{laporan.length} laporan, terbaru di atas</p>
+      <ul className="kartu overflow-hidden">
+        {laporan.map((l) => {
+          const chip = CHIP[l.status_warga];
+          const rincian = [waktu(l.waktu_masuk), l.kelurahan ?? "Lokasi menunggu verifikasi", l.jenis].filter(Boolean).join(", ");
+          return (
+            <li key={l.id} className="border-t border-garis-lembut first:border-t-0">
+              <article className="muncul-gulir flex flex-col gap-1 px-5 py-4" aria-labelledby={`lpr-${l.id}`}>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-[13px] text-redup">{l.kode}</span>
+                  <span className={`badge ${chip.kelas}`}>{chip.label}</span>
+                </div>
+                <h2 id={`lpr-${l.id}`} className="font-semibold">
+                  {judul(l)}
+                </h2>
+                <span className="text-xs text-redup">{rincian}</span>
+                <span className="text-xs">{keterangan(l)}</span>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 
 export default function LaporankuPage() {
   return (
-    <main className="flex w-full flex-col gap-3 px-4 py-5 lg:mx-auto lg:max-w-[640px]">
-      <h1 className="mb-1 font-judul text-[34px] leading-none font-black uppercase [font-stretch:78%]">Laporanku</h1>
+    <main className="mx-auto w-full max-w-[800px]">
+      <div className="flex items-end justify-between gap-4 pt-5 pb-5 sm:pt-7">
+        <h1 className="t-display">Laporanku</h1>
+        <Link href="/lapor" className="btn btn-primer btn-44">
+          <Ikon nama="tambah" ukuran={16} />
+          Laporan baru
+        </Link>
+      </div>
       <Suspense fallback={<p className="text-redup">Memuat laporan…</p>}>
         <Daftar />
       </Suspense>

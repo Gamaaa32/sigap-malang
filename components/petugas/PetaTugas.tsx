@@ -13,7 +13,7 @@ type Props = {
   kodeInsiden: string;
 };
 
-const WARNA = { ambulans: "#0E7490", polisi: "#1E40AF" } as const;
+const WARNA = { ambulans: "#00666D", polisi: "#0F548C" } as const;
 
 function Bingkai({ titik }: { titik: [number, number][] }) {
   const map = useMap();
@@ -31,13 +31,13 @@ export default function PetaTugas({ insiden, unit, jenis, kodeInsiden }: Props) 
     className: "sigap-penanda",
     iconSize: [82, 24],
     iconAnchor: [41, 12],
-    html: `<span style="display:inline-block;padding:3px 7px;border-radius:6px;background:#B42318;color:#fff;font:800 12px/1.2 'JetBrains Mono',monospace;border:2px solid #fff;box-shadow:0 2px 6px rgba(20,24,31,.3)">${kodeInsiden}</span>`,
+    html: `<span style="display:inline-block;padding:2px 6px;border-radius:4px;background:#C50F1F;color:#fff;font:600 12px/16px 'Cascadia Mono',Consolas,monospace;box-shadow:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14)">${kodeInsiden}</span>`,
   });
   const ikonUnit = L.divIcon({
     className: "sigap-penanda",
     iconSize: [28, 28],
     iconAnchor: [14, 14],
-    html: `<span style="display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:${WARNA[jenis]};border:2px solid #fff;color:#fff;font:800 13px/1 'Public Sans',sans-serif">${jenis === "ambulans" ? "A" : "P"}</span>`,
+    html: `<span style="display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin:2px;border-radius:50%;background:${WARNA[jenis]};box-shadow:0 0 0 2px #fff,0 2px 4px rgba(0,0,0,.24);color:#fff;font:600 11px/1 'Segoe UI',Selawik,sans-serif">${jenis === "ambulans" ? "A" : "P"}</span>`,
   });
   const titik = unit ? [unit, insiden] : [insiden];
 
@@ -49,7 +49,7 @@ export default function PetaTugas({ insiden, unit, jenis, kodeInsiden }: Props) 
           url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
           maxZoom={19}
         />
-        {unit && <Polyline positions={[unit, insiden]} pathOptions={{ color: WARNA[jenis], weight: 4, dashArray: "8 6" }} />}
+        {unit && <Polyline positions={[unit, insiden]} pathOptions={{ color: "#1F1F1F", weight: 2.5, dashArray: "6 5" }} />}
         {unit && <Marker position={unit} icon={ikonUnit} title="Posisi terakhir unit" alt="Posisi unit" keyboard={false} />}
         <Marker position={insiden} icon={ikonInsiden} title={`Lokasi ${kodeInsiden}`} alt={kodeInsiden} keyboard={false} />
         <Bingkai titik={titik} />

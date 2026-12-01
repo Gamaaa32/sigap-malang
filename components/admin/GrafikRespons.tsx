@@ -9,7 +9,7 @@ const SERI = [
 ] as const;
 
 export const menit = (n: number | null) =>
-  n === null ? "—" : `${n.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mnt`;
+  n === null ? "Belum ada" : `${n.toLocaleString("id-ID", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} mnt`;
 
 /** Kecamatan dengan median terbesar; null jika pembandingnya kurang dari dua kecamatan. */
 export function kecamatanTerlambat(data: ResponsKecamatan[]): string | null {
@@ -26,7 +26,7 @@ export function GrafikKecamatan({ data }: { data: ResponsKecamatan[] }) {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] font-semibold">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold">
         {SERI.map((s) => (
           <span key={s.jenis} className="inline-flex items-center gap-1.5">
             <span aria-hidden="true" className={`size-3 rounded-[3px] ${s.warna}`} />
@@ -42,7 +42,7 @@ export function GrafikKecamatan({ data }: { data: ResponsKecamatan[] }) {
       <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-x-3" aria-hidden="true">
         {KECAMATAN.map((k) => (
           <div key={k} className="contents">
-            <span className="self-center py-2 text-[13px] font-bold">{k}</span>
+            <span className="self-center py-2 text-xs font-semibold">{k}</span>
             {/* Padding kanan menyediakan tempat untuk angka di ujung batang terpanjang. */}
             <div className="border-l border-garis py-2 pr-[72px]">
               <div className="relative flex flex-col gap-0.5">
@@ -60,9 +60,9 @@ export function GrafikKecamatan({ data }: { data: ResponsKecamatan[] }) {
                     <span key={s.jenis} className="group relative flex h-5 items-center">
                       {/* shrink-0: panjang batang tidak boleh menyusut di layar sempit. */}
                       <span className={`h-4 shrink-0 rounded-r-[4px] ${s.warna}`} style={{ width: posisi(d.median) }} />
-                      <span className="relative z-20 ml-1 bg-permukaan px-0.5 text-xs font-bold whitespace-nowrap">{menit(d.median)}</span>
+                      <span className="relative z-20 ml-1 bg-permukaan px-0.5 text-xs font-semibold whitespace-nowrap">{menit(d.median)}</span>
                       <span className="pointer-events-none absolute bottom-full left-2 z-20 hidden rounded-lg bg-ink px-2.5 py-1.5 text-xs whitespace-nowrap text-permukaan group-hover:block">
-                        {k} · {s.label}: {menit(d.median)} dari {d.jumlah} penugasan
+                        {k}, {s.label}: {menit(d.median)} dari {d.jumlah} penugasan
                       </span>
                     </span>
                   );
@@ -79,24 +79,24 @@ export function GrafikKecamatan({ data }: { data: ResponsKecamatan[] }) {
         </div>
       </div>
 
-      <details className="text-sm">
-        <summary className="min-h-11 cursor-pointer py-3 font-bold">Lihat sebagai tabel</summary>
-        <table className="w-full border-collapse text-left">
+      <details>
+        <summary className="inline-flex min-h-11 cursor-pointer items-center text-kuning-teks">Lihat sebagai tabel</summary>
+        <table className="tabel">
           <thead>
             <tr className="border-b border-garis-lembut text-xs text-redup">
-              <th scope="col" className="py-1.5 pr-3">KECAMATAN</th>
-              <th scope="col" className="py-1.5 pr-3">UNIT</th>
-              <th scope="col" className="py-1.5 pr-3">MEDIAN</th>
-              <th scope="col" className="py-1.5">PENUGASAN</th>
+              <th scope="col">Kecamatan</th>
+              <th scope="col">Unit</th>
+              <th scope="col">Median</th>
+              <th scope="col">Penugasan</th>
             </tr>
           </thead>
           <tbody>
             {data.map((d) => (
-              <tr key={`${d.kecamatan}-${d.jenis_unit}`} className="border-b border-garis-lembut last:border-0">
-                <th scope="row" className="py-1.5 pr-3 font-semibold">{d.kecamatan}</th>
-                <td className="py-1.5 pr-3 capitalize">{d.jenis_unit}</td>
-                <td className="py-1.5 pr-3">{menit(d.median)}</td>
-                <td className="py-1.5">{d.jumlah}</td>
+              <tr key={`${d.kecamatan}-${d.jenis_unit}`}>
+                <th scope="row" className="font-semibold">{d.kecamatan}</th>
+                <td className="capitalize">{d.jenis_unit}</td>
+                <td>{menit(d.median)}</td>
+                <td>{d.jumlah}</td>
               </tr>
             ))}
           </tbody>
@@ -121,7 +121,7 @@ export function GrafikMingguan({ data }: { data: Mingguan[] }) {
               Minggu mulai {tgl}: {d.jumlah} insiden{terakhir ? " (minggu berjalan)" : ""}
             </span>
             <span aria-hidden="true" className="flex h-[140px] w-full flex-col items-center justify-end gap-1 border-b border-garis">
-              <span className="text-xs font-bold">{d.jumlah}</span>
+              <span className="text-xs font-semibold">{d.jumlah}</span>
               <span
                 className={`w-full max-w-6 rounded-t-[4px] ${terakhir ? "bg-ink" : "bg-nonaktif"}`}
                 style={{ height: `${(d.jumlah / maks) * 78}%` }}

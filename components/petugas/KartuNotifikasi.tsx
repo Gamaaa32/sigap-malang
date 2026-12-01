@@ -1,22 +1,23 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { Ikon } from "@/components/ui";
 import { aktifkanLangganan, langgananSekarang, perangkatIos, pushDidukung, terpasang } from "@/lib/push-klien";
 
 type Keadaan = "memeriksa" | "tidak_didukung" | "belum" | "ditolak" | "aktif";
 
-const TEKS: Record<Keadaan, string> = {
-  memeriksa: "Memeriksa perangkat…",
-  tidak_didukung: "Browser ini belum mendukung notifikasi",
-  belum: "Belum diizinkan di browser ini",
-  ditolak: "Diblokir di pengaturan browser",
-  aktif: "Aktif di perangkat ini",
+const TEKS: Record<Keadaan, [string, string]> = {
+  memeriksa: ["Memeriksa", ""],
+  tidak_didukung: ["Tidak didukung", "badge-bahaya"],
+  belum: ["Belum diizinkan", "badge-bahaya"],
+  ditolak: ["Diblokir", "badge-bahaya"],
+  aktif: ["Aktif", "badge-ok"],
 };
 
 /** Pendaftaran pertama ke layanan push bisa lambat; setelah ini tombol bisa dicoba lagi. */
 const BATAS_TUNGGU_MS = 90_000;
 
-const kelasUtama = "min-h-12 rounded-xl bg-ink px-4 font-bold text-kuning hover:bg-[#2A303B] disabled:opacity-60";
+const kelasUtama = "btn btn-primer btn-44 self-start";
 
 export function KartuNotifikasi() {
   const [keadaan, setKeadaan] = useState<Keadaan>("memeriksa");
@@ -96,61 +97,55 @@ export function KartuNotifikasi() {
   }
 
   const aktif = keadaan === "aktif";
+  const [labelBadge, kelasBadge] = TEKS[keadaan];
   return (
-    <section aria-labelledby="judul-notif" className="flex flex-col gap-2.5 rounded-2xl bg-permukaan p-4">
-      <div className="flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className={`flex size-10 flex-none items-center justify-center rounded-full ${aktif ? "bg-tersedia-latar text-tersedia" : "bg-berat-latar text-berat"}`}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2.2 2.2 0 0 0 4 0" />
-          </svg>
-        </span>
-        <span className="flex flex-col leading-snug" aria-live="polite">
-          <strong id="judul-notif">Notifikasi tugas darurat</strong>
-          <span className={`text-[13px] font-bold ${aktif ? "text-tersedia" : keadaan === "memeriksa" ? "text-redup" : "text-berat"}`}>{TEKS[keadaan]}</span>
-        </span>
+    <section aria-labelledby="judul-notif" className="flex items-start gap-3 px-4 py-3">
+      <Ikon nama="lonceng" className="mt-px" />
+      <div className="flex min-w-0 flex-1 flex-col gap-2">
+        <div className="flex items-center justify-between gap-2" aria-live="polite">
+          <h2 id="judul-notif" className="font-semibold">
+            Notifikasi tugas darurat
+          </h2>
+          <span className={`badge ${kelasBadge}`}>{labelBadge}</span>
+        </div>
+        {aktif ? (
+          <p className="-mt-1.5 text-xs text-redup">Tugas baru muncul sebagai notifikasi di perangkat ini.</p>
+        ) : (
+          keadaan !== "memeriksa" && (
+            <p className="-mt-1.5 text-xs text-redup">
+              Tanpa izin notifikasi, tugas baru hanya terlihat saat halaman ini terbuka.
+              {keadaan === "ditolak" && " Izinkan Notifikasi di pengaturan situs, lalu muat ulang."}
+            </p>
+          )
+        )}
+        {keadaan === "belum" && (
+          <button type="button" onClick={izinkan} disabled={sibuk} aria-busy={sibuk} className={kelasUtama}>
+            {sibuk ? "Memproses…" : "Izinkan notifikasi"}
+          </button>
+        )}
+        {aktif && (
+          <button type="button" onClick={kirimUji} disabled={sibuk} aria-busy={sibuk} className="btn btn-44 self-start">
+            {sibuk ? "Mengirim…" : "Kirim notifikasi uji"}
+          </button>
+        )}
+        {info && (
+          <p role="status" className="pesan pesan-sukses text-xs">
+            {info}
+          </p>
+        )}
+        {galat && (
+          <p role="alert" className="pesan pesan-bahaya text-xs">
+            {galat}
+          </p>
+        )}
+        <details className="text-xs text-redup">
+          <summary className="inline-flex min-h-11 cursor-pointer items-center text-kuning-teks">Pakai iPhone?</summary>
+          <p>
+            Notifikasi website di iPhone hanya bisa setelah SIGAP dipasang ke layar utama: buka menu Bagikan, pilih Tambah ke
+            Layar Utama, lalu buka SIGAP dari ikonnya dan izinkan notifikasi.
+          </p>
+        </details>
       </div>
-
-      {(keadaan === "belum" || keadaan === "tidak_didukung" || keadaan === "ditolak") && (
-        <p className="text-[13px] text-redup">
-          Tanpa izin notifikasi, tugas baru hanya terlihat saat halaman ini sedang dibuka.
-          {keadaan === "ditolak" && " Buka pengaturan situs di browser, izinkan Notifikasi, lalu muat ulang halaman ini."}
-        </p>
-      )}
-      {keadaan === "belum" && (
-        <button type="button" onClick={izinkan} disabled={sibuk} aria-busy={sibuk} className={kelasUtama}>
-          {sibuk ? "Memproses…" : "Izinkan notifikasi"}
-        </button>
-      )}
-      {aktif && (
-        <button
-          type="button"
-          onClick={kirimUji}
-          disabled={sibuk}
-          aria-busy={sibuk}
-          className="min-h-12 rounded-xl border-[1.5px] border-garis bg-permukaan px-4 font-bold text-ink hover:border-ink disabled:opacity-60"
-        >
-          {sibuk ? "Mengirim…" : "Kirim notifikasi uji"}
-        </button>
-      )}
-      {info && (
-        <p role="status" className="rounded-[10px] bg-tersedia-latar px-3 py-2.5 text-sm text-tersedia">
-          {info}
-        </p>
-      )}
-      {galat && (
-        <p role="alert" className="rounded-[10px] border-[1.5px] border-[#F4B4AE] bg-berat-latar px-3 py-2.5 text-sm text-[#7A271A]">
-          {galat}
-        </p>
-      )}
-
-      <details className="text-[13px] text-redup">
-        <summary className="min-h-11 cursor-pointer py-3.5 font-bold text-ink">Pakai iPhone?</summary>
-        Notifikasi website di iPhone hanya bisa setelah SIGAP dipasang ke layar utama: buka menu Bagikan, pilih Tambah ke
-        Layar Utama, lalu buka SIGAP dari ikonnya dan izinkan notifikasi.
-      </details>
     </section>
   );
 }
@@ -211,18 +206,19 @@ export function KartuPasang() {
   }
 
   return (
-    <section aria-labelledby="judul-pasang" className="flex items-center gap-3 rounded-2xl bg-permukaan p-4">
-      <span aria-hidden="true" className="flex size-10 flex-none items-center justify-center rounded-xl bg-ink">
-        <svg width="24" height="24" viewBox="0 0 44 44">
-          <rect x="7" y="7" width="30" height="30" rx="4" transform="rotate(45 22 22)" fill="#FFC72C" />
-        </svg>
-      </span>
-      <span className="flex flex-1 flex-col leading-snug">
-        <strong id="judul-pasang">{keadaan === "terpasang" ? "SIGAP terpasang di layar utama" : "Pasang SIGAP ke layar utama"}</strong>
-        <span className="text-[13px] text-redup">{TEKS_PASANG[keadaan]}</span>
-      </span>
+    <section aria-labelledby="judul-pasang" className="flex items-start gap-3 px-4 py-3">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="mt-px flex-none">
+        <rect x="7" y="3" width="10" height="18" rx="2" />
+        <path d="M11 18h2" />
+      </svg>
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <h2 id="judul-pasang" className="font-semibold">
+          {keadaan === "terpasang" ? "SIGAP terpasang di layar utama" : "Pasang SIGAP ke layar utama"}
+        </h2>
+        <p className="text-xs text-redup">{TEKS_PASANG[keadaan]}</p>
+      </div>
       {keadaan === "siap" && (
-        <button type="button" onClick={pasang} className="min-h-11 flex-none rounded-xl bg-ink px-4 font-bold text-kuning hover:bg-[#2A303B]">
+        <button type="button" onClick={pasang} className="btn btn-primer btn-44 flex-none">
           Pasang
         </button>
       )}

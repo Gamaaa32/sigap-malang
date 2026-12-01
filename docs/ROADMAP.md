@@ -1,6 +1,6 @@
-# Roadmap — SIGAP Malang
+# Roadmap SIGAP Malang
 
-Setiap tahap selesai jika fiturnya berjalan di lokal, `npm run lint` dan `npm run build` lolos, dan sudah dicoba di lebar HP (360–390 px).
+Setiap tahap selesai jika fiturnya berjalan di lokal, `npm run lint` dan `npm run build` lolos, dan sudah dicoba di lebar HP (360 sampai 390 px).
 
 | Tahap | Isi | Selesai jika |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Setiap tahap selesai jika fiturnya berjalan di lokal, `npm run lint` dan `npm ru
 | Peran | Tahap utama |
 | --- | --- |
 | Database | 0 (database), 3 (query dispatch), 6 (laporan), penyesuaian SQL dan dokumentasi ERD |
-| Backend + auth | 1, 5, API di tahap 3–4 |
+| Backend + auth | 1, 5, API di tahap 3 dan 4 |
 | Frontend publik/warga | 2, komponen dasar di tahap 0 |
 | Frontend admin/petugas | Tampilan tahap 3, 4, 6 |
 | Laporan dan riset | Sumber data resmi, wawancara NCC 112 / PSC 119, penulisan laporan |

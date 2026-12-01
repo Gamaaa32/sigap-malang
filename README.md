@@ -22,13 +22,13 @@ Proyek akhir mata kuliah basis data (PostgreSQL).
 
 ## Stack
 
-- Next.js (App Router) + TypeScript + Tailwind CSS — frontend dan backend dalam satu aplikasi
-- PostgreSQL — lokal saat pengembangan, Neon (region Singapura) saat produksi
+- Next.js (App Router) + TypeScript + Tailwind CSS: frontend dan backend dalam satu aplikasi
+- PostgreSQL: lokal saat pengembangan, Neon (region Singapura) saat produksi
 - Driver `pg` dengan raw SQL berparameter (tanpa ORM)
-- Firebase Authentication — login; role disimpan di tabel `users`
-- Web Push (VAPID, `web-push`) + PWA — notifikasi tugas darurat untuk petugas
-- Leaflet + OpenStreetMap — peta
-- Vercel — deployment, region fungsi Singapura (`sin1`)
+- Firebase Authentication: login; role disimpan di tabel `users`
+- Web Push (VAPID, `web-push`) + PWA: notifikasi tugas darurat untuk petugas
+- Leaflet + OpenStreetMap: peta
+- Vercel: deployment, region fungsi Singapura (`sin1`)
 
 ## Menjalankan database lokal
 

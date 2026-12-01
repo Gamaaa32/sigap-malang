@@ -15,7 +15,7 @@ const skema = z.object({
  */
 const JEDA_MINIMAL = "25 seconds";
 
-/** POST /api/petugas/lokasi — perbarui lokasi terakhir unit petugas. */
+/** POST /api/petugas/lokasi: perbarui lokasi terakhir unit petugas. */
 export const POST = aksiPetugas(async ({ request, petugas }) => {
   const body = await bacaBody(request, skema);
   if (body.galat) return body.galat;

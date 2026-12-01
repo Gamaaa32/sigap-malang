@@ -4,7 +4,7 @@ import { query } from "@/lib/db";
 import { buatLaporanWarga } from "@/lib/queries/laporan";
 import { skemaLaporan } from "@/lib/validasi-laporan";
 
-/** POST /api/laporan — warga mengirim laporan kecelakaan (sumber 'web'). */
+/** POST /api/laporan: warga mengirim laporan kecelakaan (sumber 'web'). */
 export const POST = aman(async (request: Request) => {
   if (!originSah(request)) return json({ pesan: "Permintaan ditolak." }, 403);
 

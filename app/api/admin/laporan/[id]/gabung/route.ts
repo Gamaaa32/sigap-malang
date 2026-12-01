@@ -6,7 +6,7 @@ import { kodeInsiden, kunciLaporanBaru } from "@/lib/queries/dispatch";
 
 const skema = z.object({ insiden_id: z.number({ error: "Pilih insiden tujuan." }).int().positive() });
 
-/** POST /api/admin/laporan/[id]/gabung — tandai laporan sebagai duplikat dari insiden yang masih berjalan. */
+/** POST /api/admin/laporan/[id]/gabung: tandai laporan sebagai duplikat dari insiden yang masih berjalan. */
 export const POST = aksiAdmin(async ({ request, admin, params }) => {
   const laporanId = idDari(params);
   if (!laporanId) return json({ pesan: "Laporan tidak ditemukan." }, 404);

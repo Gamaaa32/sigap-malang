@@ -18,7 +18,7 @@ const KEPARAHAN = [
   { nilai: "berat", label: "Berat", aktif: "border-berat bg-berat-latar text-berat" },
 ] as const;
 
-const kelasInput = "min-h-11 rounded-[10px] border-[1.5px] border-garis bg-permukaan px-3 text-[15px] font-normal text-ink";
+const kelasInput = "input input-44 font-normal";
 
 export function PanelVerifikasi({ laporan, jenis, wilayah, onTerverifikasi, onSelesai }: Props) {
   const [jenisId, setJenisId] = useState<number | "">(laporan.jenis_kejadian_id ?? "");
@@ -69,27 +69,27 @@ export function PanelVerifikasi({ laporan, jenis, wilayah, onTerverifikasi, onSe
 
   return (
     <form className="flex flex-col gap-3.5" onSubmit={verifikasi} noValidate>
-      <p className="rounded-xl bg-latar p-3 leading-snug">
+      <p className="rounded-md bg-permukaan-2 px-3 py-2.5">
         “{laporan.deskripsi}”
         <br />
-        <span className="text-[13px] text-redup">
-          {laporan.sumber === "112" ? `Panggilan 112${laporan.no_hp_pelapor ? ` · ${laporan.no_hp_pelapor}` : ""}` : laporan.pelapor}
-          {" · "}
+        <span className="text-xs text-redup">
+          {laporan.sumber === "112" ? `Panggilan 112${laporan.no_hp_pelapor ? ` dari ${laporan.no_hp_pelapor}` : ""}` : laporan.pelapor}
+          {", "}
           <span className="font-mono">
             {laporan.lat.toFixed(5)}, {laporan.lng.toFixed(5)}
           </span>
-          {laporan.perkiraan_korban !== null && ` · perkiraan korban ${laporan.perkiraan_korban}`}
+          {laporan.perkiraan_korban !== null && `, perkiraan korban ${laporan.perkiraan_korban}`}
         </span>
       </p>
 
       {dup && (
-        <p className="rounded-xl border-[1.5px] border-[#F5C26B] bg-sedang-latar p-3 text-sm text-sedang">
+        <p className="pesan pesan-peringatan">
           Kemungkinan sama dengan <strong className="font-mono">{dup.kode}</strong> (sekitar {Math.round(dup.jarak_km * 1000)} m).
           Periksa sebelum membuat insiden baru.
         </p>
       )}
 
-      <label className="flex flex-col gap-1.5 text-sm font-bold">
+      <label className="label flex flex-col gap-1">
         Jenis kejadian
         <select value={jenisId} onChange={(e) => setJenisId(e.target.value ? Number(e.target.value) : "")} className={kelasInput}>
           <option value="">Pilih jenis kejadian</option>
@@ -102,7 +102,7 @@ export function PanelVerifikasi({ laporan, jenis, wilayah, onTerverifikasi, onSe
       </label>
 
       <fieldset className="flex flex-col gap-1.5">
-        <legend className="mb-1.5 text-sm font-bold">Tingkat keparahan</legend>
+        <legend className="label mb-1.5">Tingkat keparahan</legend>
         <div className="grid grid-cols-3 gap-2">
           {KEPARAHAN.map((k) => (
             <label key={k.nilai}>
@@ -114,7 +114,7 @@ export function PanelVerifikasi({ laporan, jenis, wilayah, onTerverifikasi, onSe
                 onChange={() => setKeparahan(k.nilai)}
               />
               <span
-                className={`flex min-h-11 cursor-pointer items-center justify-center rounded-[10px] border-[1.5px] text-sm font-bold peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fokus ${
+                className={`flex min-h-11 cursor-pointer items-center justify-center rounded border peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-fokus ${
                   keparahan === k.nilai ? k.aktif : "border-garis bg-permukaan text-ink"
                 }`}
               >
@@ -126,11 +126,11 @@ export function PanelVerifikasi({ laporan, jenis, wilayah, onTerverifikasi, onSe
       </fieldset>
 
       <div className="grid grid-cols-[110px_minmax(0,1fr)] gap-2">
-        <label className="flex flex-col gap-1.5 text-sm font-bold">
+        <label className="label flex flex-col gap-1">
           Jumlah korban
           <input type="number" min={0} inputMode="numeric" value={korban} onChange={(e) => setKorban(e.target.value)} className={kelasInput} />
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-bold">
+        <label className="label flex flex-col gap-1">
           Kelurahan
           <select value={wilayahId} onChange={(e) => setWilayahId(e.target.value ? Number(e.target.value) : "")} className={kelasInput}>
             <option value="">Pilih kelurahan</option>
@@ -147,13 +147,13 @@ export function PanelVerifikasi({ laporan, jenis, wilayah, onTerverifikasi, onSe
         </label>
       </div>
 
-      <label className="flex flex-col gap-1.5 text-sm font-bold">
+      <label className="label flex flex-col gap-1">
         Alamat atau ruas jalan (opsional)
         <input type="text" maxLength={200} value={alamat} onChange={(e) => setAlamat(e.target.value)} placeholder="Contoh: Jl. MT Haryono, depan kampus" className={kelasInput} />
       </label>
 
       {galat && (
-        <p role="alert" className="rounded-[10px] border-[1.5px] border-[#F4B4AE] bg-berat-latar px-3 py-2.5 text-sm text-[#7A271A]">
+        <p role="alert" className="pesan pesan-bahaya">
           {galat}
         </p>
       )}
@@ -161,7 +161,7 @@ export function PanelVerifikasi({ laporan, jenis, wilayah, onTerverifikasi, onSe
       <button
         type="submit"
         disabled={sibuk !== null}
-        className="min-h-[52px] rounded-xl bg-ink font-judul text-[17px] font-extrabold text-kuning uppercase [font-stretch:85%] hover:bg-[#2A303B] disabled:opacity-60"
+        className="btn btn-primer btn-lg btn-44 w-full"
       >
         {sibuk === "verifikasi" ? "Memproses…" : "Jadikan insiden baru"}
       </button>
@@ -176,15 +176,15 @@ export function PanelVerifikasi({ laporan, jenis, wilayah, onTerverifikasi, onSe
               onSelesai("Laporan digabung", `${laporan.kode} ditandai sebagai duplikat ${dup.kode}.`);
             })
           }
-          className="min-h-12 rounded-xl border-[1.5px] border-garis bg-permukaan font-bold text-ink hover:border-ink disabled:opacity-60"
+          className="btn btn-44 w-full"
         >
           {sibuk === "gabung" ? "Memproses…" : `Gabungkan ke ${dup.kode}`}
         </button>
       )}
 
       {konfirmasiTolak ? (
-        <div className="flex flex-col gap-2 rounded-xl border-[1.5px] border-[#F4B4AE] p-3">
-          <span className="text-sm">Tolak {laporan.kode}? Warga akan melihat status Ditolak.</span>
+        <div className="flex flex-col gap-2 rounded border border-berat-garis bg-berat-latar p-3">
+          <span>Tolak {laporan.kode}? Warga akan melihat status Ditolak.</span>
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
@@ -195,11 +195,11 @@ export function PanelVerifikasi({ laporan, jenis, wilayah, onTerverifikasi, onSe
                   onSelesai("Laporan ditolak", `${laporan.kode} ditolak.`);
                 })
               }
-              className="min-h-11 rounded-[10px] bg-berat font-bold text-permukaan disabled:opacity-60"
+              className="btn btn-44 border-transparent bg-berat text-white hover:bg-[#a50d1a] hover:text-white"
             >
               {sibuk === "tolak" ? "Memproses…" : "Ya, tolak"}
             </button>
-            <button type="button" onClick={() => setKonfirmasiTolak(false)} className="min-h-11 rounded-[10px] border-[1.5px] border-garis font-bold">
+            <button type="button" onClick={() => setKonfirmasiTolak(false)} className="btn btn-44">
               Batal
             </button>
           </div>
@@ -208,7 +208,7 @@ export function PanelVerifikasi({ laporan, jenis, wilayah, onTerverifikasi, onSe
         <button
           type="button"
           onClick={() => setKonfirmasiTolak(true)}
-          className="min-h-11 self-center px-3 font-bold text-berat underline-offset-2 hover:underline"
+          className="btn btn-bahaya btn-44 self-center"
         >
           Tolak laporan
         </button>

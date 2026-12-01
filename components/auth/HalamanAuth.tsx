@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { redirect, unstable_rethrow } from "next/navigation";
-import { PanelMerek } from "@/components/auth/PanelMerek";
 import { FormAuth } from "@/components/auth/FormAuth";
-import { TransisiMasukProvider } from "@/components/auth/TransisiMasuk";
-import { BumiLatar } from "@/components/auth/BumiLatar";
+import { Globe } from "@/components/auth/Globe";
+import { TautanPetaPublik, TransisiMasukProvider } from "@/components/auth/TransisiMasuk";
+import { Ikon, PesanDarurat } from "@/components/ui";
 import { getSessionUser, type SessionUser } from "@/lib/auth";
 import { berandaUntukRole } from "@/lib/peran";
 
@@ -20,19 +20,31 @@ async function AlihkanJikaSudahMasuk() {
   return null;
 }
 
+/** Halaman masuk/daftar: kartu kaca di depan globe yang berputar. */
 export function HalamanAuth({ mode }: { mode: "masuk" | "daftar" }) {
   return (
     <TransisiMasukProvider>
-      <div className="relative isolate flex min-h-screen flex-wrap bg-latar">
-        <BumiLatar />
-        <Suspense fallback={null}>
-          <AlihkanJikaSudahMasuk />
-        </Suspense>
-        <PanelMerek />
-        <main className="flex min-w-0 flex-[999_1_520px] items-center justify-center px-4 py-10 *:relative *:z-10 sm:px-6 sm:py-12">
-          <FormAuth mode={mode} />
-        </main>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed top-[-48vw] left-[-25vw] z-0 aspect-square w-[150vw] opacity-75 md:top-auto md:right-[max(-14vw,-220px)] md:bottom-[-30vh] md:left-auto md:w-[min(118vh,1100px)] md:opacity-100"
+      >
+        <Globe start={70} tilt={-10} />
       </div>
+      <Suspense fallback={null}>
+        <AlihkanJikaSudahMasuk />
+      </Suspense>
+      <main className="relative z-[1] grid min-h-dvh place-items-center px-4 py-8">
+        <div className="flex w-full max-w-[440px] flex-col gap-4">
+          <FormAuth mode={mode} />
+          <PesanDarurat />
+          <p className="text-center">
+            <TautanPetaPublik className="inline-flex min-h-11 items-center gap-1.5">
+              <Ikon nama="peta" ukuran={16} />
+              Lihat peta titik rawan tanpa masuk
+            </TautanPetaPublik>
+          </p>
+        </div>
+      </main>
     </TransisiMasukProvider>
   );
 }

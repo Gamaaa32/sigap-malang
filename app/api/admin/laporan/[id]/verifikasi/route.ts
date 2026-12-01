@@ -17,7 +17,7 @@ const skema = z.object({
 });
 
 /**
- * POST /api/admin/laporan/[id]/verifikasi — jadikan laporan sebuah insiden baru.
+ * POST /api/admin/laporan/[id]/verifikasi: jadikan laporan sebuah insiden baru.
  * Satu transaksi: kunci laporan, INSERT insiden, UPDATE laporan menjadi terverifikasi.
  */
 export const POST = aksiAdmin(async ({ request, admin, params }) => {

@@ -2,10 +2,10 @@ import { json } from "@/lib/api";
 import { aksiPetugas } from "@/lib/api-petugas";
 import { kirimPushKeUser } from "@/lib/push";
 
-/** POST /api/push/uji — kirim notifikasi uji hanya ke perangkat milik pemanggil. */
+/** POST /api/push/uji: kirim notifikasi uji hanya ke perangkat milik pemanggil. */
 export const POST = aksiPetugas(async ({ petugas }) => {
   const hasil = await kirimPushKeUser(petugas.id, {
-    judul: "UJI NOTIFIKASI · SIGAP",
+    judul: "Uji notifikasi SIGAP",
     isi: "Notifikasi tugas darurat akan muncul seperti ini.",
     tag: "uji",
     url: "/petugas",

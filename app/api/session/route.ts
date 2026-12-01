@@ -14,7 +14,7 @@ const skemaMasuk = z.object({
 /** Batas umur login Firebase sebelum ditukar menjadi session cookie (rekomendasi Firebase). */
 const BATAS_UMUR_LOGIN_DETIK = 5 * 60;
 
-/** POST /api/session — tukar ID token Firebase menjadi session cookie httpOnly. */
+/** POST /api/session: tukar ID token Firebase menjadi session cookie httpOnly. */
 export const POST = aman(async (request: Request) => {
   if (!originSah(request)) return json({ pesan: "Permintaan ditolak." }, 403);
 
@@ -57,7 +57,7 @@ export const POST = aman(async (request: Request) => {
   return json({ tujuan: wajibGanti ? "/ganti-sandi" : berandaUntukRole(user.role) });
 });
 
-/** DELETE /api/session — keluar: hapus cookie dan cabut refresh token Firebase. */
+/** DELETE /api/session: keluar: hapus cookie dan cabut refresh token Firebase. */
 export const DELETE = aman(async (request: Request) => {
   if (!originSah(request)) return json({ pesan: "Permintaan ditolak." }, 403);
 

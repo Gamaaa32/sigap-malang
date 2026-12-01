@@ -2,7 +2,7 @@ import { json } from "@/lib/api";
 import { aksiAdmin, idDari } from "@/lib/api-admin";
 import { withTransaction } from "@/lib/db";
 
-/** POST /api/admin/insiden/[id]/selesai — tutup insiden jika tidak ada penugasan yang masih berjalan. */
+/** POST /api/admin/insiden/[id]/selesai: tutup insiden jika tidak ada penugasan yang masih berjalan. */
 export const POST = aksiAdmin(async ({ admin, params }) => {
   const id = idDari(params);
   if (!id) return json({ pesan: "Insiden tidak ditemukan." }, 404);

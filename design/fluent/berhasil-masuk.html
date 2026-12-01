@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Berhasil masuk · SIGAP Malang</title>
+<meta name="description" content="SIGAP Malang — pelaporan dan koordinasi kecelakaan lalu lintas Kota Malang">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23f2b705'/%3E%3Cpath d='M3 12h4l2-5 4 10 2-5h6' fill='none' stroke='%23242424' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fluent.css">
+</head>
+<body class="">
+<div class="globe-full" aria-hidden="true"><canvas id="globe"></canvas></div>
+<div class="splash-toast" role="status" aria-live="polite">
+<div class="between"><div class="hstack"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><div><div class="t-body-strong" id="st-title">Berhasil masuk</div><div class="small muted" id="st-sub">Menuju Kota Malang…</div></div></div>
+<button class="btn subtle" id="skip">Lewati</button></div>
+<div class="track"><i id="bar"></i></div>
+<div class="hstack" id="done" style="display:none;margin-top:12px;justify-content:flex-end"><button class="btn" id="replay">Putar ulang</button><a class="btn primary" href="index.html">Lanjut ke beranda</a></div>
+</div>
+<div class="splash-place" id="place">Kota Malang</div>
+<script src="assets/globe-dots.js"></script><script src="assets/globe.js"></script>
+<script>
+const g = SigapGlobe(document.getElementById('globe'), { start: 20, tilt: 5, scale: .62 });
+const bar = document.getElementById('bar'), place = document.getElementById('place');
+function run() {
+  document.getElementById('done').style.display = 'none';
+  document.getElementById('skip').style.display = '';
+  document.getElementById('st-title').textContent = 'Berhasil masuk';
+  document.getElementById('st-sub').textContent = 'Menuju Kota Malang…';
+  place.classList.remove('show'); bar.style.transition = 'none'; bar.style.width = '0';
+  requestAnimationFrame(() => { bar.style.transition = 'width 3.4s cubic-bezier(.65,0,.35,1)'; bar.style.width = '100%'; });
+  g.reset();
+  setTimeout(() => g.focusMalang({ duration: 3400, zoom: 6, onDone: finish }), 500);
+}
+function finish() {
+  bar.style.transition = 'none'; bar.style.width = '100%'; place.classList.add('show');
+  document.getElementById('st-title').textContent = 'Selamat datang, Andi';
+  document.getElementById('st-sub').textContent = 'Di aplikasi asli, beranda sesuai peran langsung terbuka.';
+  document.getElementById('done').style.display = 'flex';
+  document.getElementById('skip').style.display = 'none';
+}
+document.getElementById('skip').onclick = () => g.skip();
+document.getElementById('replay').onclick = run;
+run();
+</script>
+</body>
+</html>

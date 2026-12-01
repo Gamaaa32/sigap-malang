@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useLokasiUnit } from "@/components/petugas/LokasiUnit";
 import { jam } from "@/components/petugas/tema";
+import { Ikon } from "@/components/ui";
 
 /** Sakelar "Siap menerima tugas": tersedia ↔ nonaktif, terkunci selama ada tugas aktif. */
 export function SakelarSiap({ status, adaTugas }: { status: "tersedia" | "bertugas" | "nonaktif"; adaTugas: boolean }) {
@@ -32,12 +33,14 @@ export function SakelarSiap({ status, adaTugas }: { status: "tersedia" | "bertug
   }
 
   return (
-    <section aria-labelledby="judul-siap" className="muncul-gulir flex flex-col gap-2 rounded-2xl bg-permukaan p-4">
-      <div className="flex items-center justify-between gap-3">
-        <span className="flex flex-col leading-snug">
-          <strong id="judul-siap">Siap menerima tugas</strong>
-          <span className="text-[13px] text-redup">Matikan saat istirahat atau kendaraan servis</span>
-        </span>
+    <section aria-labelledby="judul-siap" className="kartu muncul-gulir">
+      <div className="flex items-center gap-3 px-4 pt-3.5 pb-2">
+        <div className="min-w-0 flex-1">
+          <h2 id="judul-siap" className="font-semibold">
+            Siap menerima tugas
+          </h2>
+          <p className="text-xs text-redup">Matikan saat istirahat atau kendaraan servis</p>
+        </div>
         <button
           type="button"
           role="switch"
@@ -45,24 +48,26 @@ export function SakelarSiap({ status, adaTugas }: { status: "tersedia" | "bertug
           aria-labelledby="judul-siap"
           disabled={terkunci || sibuk}
           onClick={ubah}
-          className={`relative inline-flex h-11 w-[72px] flex-none items-center rounded-full p-1 transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
-            siap ? "bg-tersedia" : "bg-[#C9C6BC]"
-          }`}
+          className="grid h-11 w-12 flex-none place-items-center disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span className="sr-only">{siap ? "Aktif" : "Mati"}</span>
           <span
             aria-hidden="true"
-            className={`size-9 rounded-full bg-permukaan shadow transition-transform ${siap ? "translate-x-7" : "translate-x-0"}`}
-          />
+            className={`relative block h-5 w-10 rounded-full ${siap ? "bg-ink" : "border border-redup bg-permukaan"}`}
+          >
+            <span
+              className={`absolute top-1/2 size-3 -translate-y-1/2 rounded-full ${siap ? "right-1 bg-permukaan" : "left-[3px] bg-redup"}`}
+            />
+          </span>
         </button>
       </div>
-      <span className="text-[13px] font-semibold text-redup">
+      <p className="px-4 pb-3.5 text-xs text-redup">
         {terkunci ? "Tidak bisa dimatikan selama ada tugas aktif." : siap ? "Status unit: tersedia." : "Status unit: nonaktif. Admin tidak akan melihat unit ini di saran."}
-      </span>
+      </p>
       {galat && (
-        <span role="alert" className="text-sm text-berat">
+        <p role="alert" className="px-4 pb-3.5 text-xs text-berat">
           {galat}
-        </span>
+        </p>
       )}
     </section>
   );
@@ -78,30 +83,24 @@ export function KartuLokasi({ terakhirDiServer }: { terakhirDiServer: string | n
   else if (s.keadaan === "tidak_didukung") keterangan = "Browser ini tidak mendukung lokasi.";
   else if (s.keadaan === "gagal") keterangan = "Lokasi perangkat belum didapat.";
   else if (s.galat) keterangan = s.galat;
-  else if (terakhir) keterangan = `Terakhir ${jam(terakhir)}${s.akurasi ? ` · akurasi sekitar ${s.akurasi} m` : ""}`;
+  else if (terakhir) keterangan = `Terakhir ${jam(terakhir)}${s.akurasi ? `, akurasi sekitar ${s.akurasi} m` : ""}`;
   else keterangan = "Menunggu lokasi perangkat…";
 
   return (
-    <section aria-labelledby="judul-lokasi" className="muncul-gulir flex flex-col gap-2 rounded-2xl bg-permukaan p-4">
-      <div className="flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className={`flex size-10 flex-none items-center justify-center rounded-full ${baik ? "bg-tersedia-latar text-tersedia" : "bg-berat-latar text-berat"}`}
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
-            <circle cx="12" cy="10" r="2.5" />
-          </svg>
-        </span>
-        <span className="flex flex-col leading-snug" aria-live="polite">
-          <strong id="judul-lokasi">{baik ? "Lokasi unit terkirim" : "Lokasi unit belum terkirim"}</strong>
-          <span className="text-[13px] text-redup">{keterangan}</span>
-        </span>
+    <section aria-labelledby="judul-lokasi" className="flex items-start gap-3 px-4 py-3">
+      <Ikon nama="pin" className="mt-px" />
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5" aria-live="polite">
+        <div className="flex items-center justify-between gap-2">
+          <h2 id="judul-lokasi" className="font-semibold">
+            Lokasi unit
+          </h2>
+          <span className={`badge ${baik ? "badge-ok" : "badge-bahaya"}`}>{baik ? "Terkirim" : "Belum terkirim"}</span>
+        </div>
+        <p className="text-xs text-redup">{keterangan}</p>
+        <p className="text-xs text-redup">
+          Lokasi hanya terkirim selama SIGAP terbuka. Biarkan halaman ini terbuka selama bertugas agar saran unit terdekat tetap akurat.
+        </p>
       </div>
-      <p className="text-[13px] text-redup">
-        Lokasi hanya terkirim selama halaman SIGAP terbuka. Biarkan halaman ini terbuka selama bertugas agar saran unit
-        terdekat tetap akurat.
-      </p>
     </section>
   );
 }

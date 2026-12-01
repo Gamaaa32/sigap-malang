@@ -15,6 +15,7 @@ import {
 } from "firebase/auth";
 import { authKlien, firebaseSiap } from "@/lib/firebase-client";
 import { LABEL_ROLE, perkiraanRoleDariEmail, PESAN_DOMAIN_PETUGAS } from "@/lib/peran";
+import { LogoSigap, Pesan } from "@/components/ui";
 
 type Mode = "masuk" | "daftar";
 
@@ -26,10 +27,10 @@ const PETUNJUK_ROLE = {
 } as const;
 
 const GAYA_BADGE = {
-  admin: "bg-ink text-kuning",
-  polisi: "bg-polisi-latar text-polisi",
-  ambulans: "bg-ambulans-latar text-ambulans",
-  user: "bg-[#E7E5DD] text-ink",
+  admin: "badge-gelap",
+  polisi: "badge-biru",
+  ambulans: "badge-teal",
+  user: "badge-kuning",
 } as const;
 
 const PESAN_FIREBASE: Record<string, string> = {
@@ -113,17 +114,19 @@ export function FormAuth({ mode }: { mode: Mode }) {
   let petunjuk: string;
   let kotakGalat = false;
   if (perkiraan === null) {
-    label = "EMAIL";
-    gayaBadge = "bg-[#E7E5DD] text-redup";
-    petunjuk = "Peran akun ditentukan dari data akunmu setelah masuk.";
+    label = "";
+    gayaBadge = "";
+    petunjuk = daftar
+      ? "Akun baru selalu terdaftar sebagai warga."
+      : "Peranmu (warga, polisi, ambulans, atau admin) dikenali otomatis dari akunmu.";
   } else if (perkiraan === "tidak_dikenal") {
-    label = "TIDAK DIKENAL";
-    gayaBadge = "bg-berat text-permukaan";
+    label = "Tidak dikenal";
+    gayaBadge = "badge-bahaya";
     petunjuk = "Domain ini bukan domain petugas SIGAP yang terdaftar.";
     kotakGalat = true;
   } else if (daftar && staf) {
     label = LABEL_ROLE[perkiraan];
-    gayaBadge = "bg-berat text-permukaan";
+    gayaBadge = "badge-bahaya";
     petunjuk = PESAN_DOMAIN_PETUGAS;
     kotakGalat = true;
   } else {
@@ -217,89 +220,81 @@ export function FormAuth({ mode }: { mode: Mode }) {
     setInfo("Jika email terdaftar, tautan untuk mengatur ulang kata sandi sudah dikirim.");
   }
 
-  const kelasInput =
-    "min-h-12 rounded-[10px] border-[1.5px] border-garis bg-permukaan px-3.5 text-base font-normal text-ink";
-
   return (
-    <div className="flex w-full max-w-[440px] flex-col gap-6">
-      <nav aria-label="Masuk atau daftar" className="grid grid-cols-2 gap-1 rounded-xl bg-[#E7E5DD] p-1">
-        {(["masuk", "daftar"] as const).map((m) => (
-          <Link
-            key={m}
-            href={`/${m}`}
-            aria-current={mode === m ? "page" : undefined}
-            className={`flex min-h-11 items-center justify-center rounded-[9px] text-[15px] font-bold no-underline ${
-              mode === m ? "bg-permukaan text-ink shadow-[0_1px_2px_rgba(20,24,31,0.12)]" : "text-redup hover:text-ink"
-            }`}
-          >
-            {m === "masuk" ? "Masuk" : "Daftar"}
-          </Link>
-        ))}
-      </nav>
-
-      <div className="flex flex-col gap-1.5">
-        <h2 className="font-judul text-[32px] leading-[1.1] font-extrabold [font-stretch:85%]">
-          {daftar ? "Buat akun warga" : "Masuk ke SIGAP"}
-        </h2>
-        <p className="text-redup">
-          {daftar
-            ? "Untuk mengirim laporan kecelakaan dan memantau statusnya."
-            : "Satu halaman masuk untuk warga, petugas, dan admin."}
-        </p>
-      </div>
+    <section className="kartu bg-white/60 px-6 pt-8 pb-7 sm:px-10 sm:pt-9 sm:pb-8">
+      <LogoSigap />
+      <h1 className="t-title mt-4">{daftar ? "Buat akun warga" : "Masuk"}</h1>
+      <p className="mt-1 mb-5 text-redup">
+        {daftar
+          ? "Untuk mengirim laporan kecelakaan dan memantau statusnya."
+          : "Satu halaman masuk untuk warga, petugas, dan admin."}
+      </p>
 
       {!siap && (
-        <p role="alert" className="rounded-[10px] border-[1.5px] border-[#F4B4AE] bg-berat-latar px-3.5 py-3 text-sm text-[#7A271A]">
-          Login belum bisa dipakai: konfigurasi Firebase (NEXT_PUBLIC_FIREBASE_*) belum diisi di .env.local.
-        </p>
+        <div className="mb-4">
+          <Pesan jenis="bahaya" role="alert">
+            Login belum bisa dipakai: konfigurasi Firebase (NEXT_PUBLIC_FIREBASE_*) belum diisi di .env.local.
+          </Pesan>
+        </div>
       )}
 
       <form className="flex flex-col gap-4" onSubmit={onSubmit} noValidate>
         {daftar && (
-          <label className="flex flex-col gap-1.5 text-sm font-bold">
-            Nama lengkap
+          <div className="grid gap-1">
+            <label className="label" htmlFor={`${id}-nama`}>
+              Nama lengkap<span className="wajib">*</span>
+            </label>
             <input
+              id={`${id}-nama`}
               type="text"
               name="nama"
               autoComplete="name"
-              placeholder="Nama sesuai KTP"
+              placeholder="Sesuai KTP"
               required
               value={nama}
               onChange={(e) => setNama(e.target.value)}
-              className={kelasInput}
+              className="input input-44"
             />
-          </label>
+          </div>
         )}
 
-        <label className="flex flex-col gap-1.5 text-sm font-bold">
-          Email
+        <div className="grid gap-1">
+          <label className="label" htmlFor={`${id}-email`}>
+            Email{daftar && <span className="wajib">*</span>}
+          </label>
           <input
+            id={`${id}-email`}
             type="email"
             name="email"
             autoComplete="email"
             inputMode="email"
+            placeholder="nama@contoh.com"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             aria-describedby={`${id}-petunjuk`}
-            className={kelasInput}
+            className="input input-44"
           />
-        </label>
-
-        <div
-          id={`${id}-petunjuk`}
-          role="status"
-          className={`flex items-start gap-2.5 rounded-[10px] border-[1.5px] px-3.5 py-3 text-sm leading-[1.4] ${
-            kotakGalat ? "border-[#F4B4AE] bg-berat-latar text-[#7A271A]" : "border-[#D7D4CB] bg-permukaan text-ink"
-          }`}
-        >
-          <span className={`flex-none rounded-full px-2 py-0.5 text-xs font-extrabold ${gayaBadge}`}>{label}</span>
-          <span>{petunjuk}</span>
         </div>
 
-        <label className="flex flex-col gap-1.5 text-sm font-bold">
-          Kata sandi
+        <div className="grid gap-1">
+          <div className="flex items-center justify-between gap-3">
+            <label className="label" htmlFor={`${id}-sandi`}>
+              Kata sandi{daftar && <span className="wajib">*</span>}
+            </label>
+            {!daftar && (
+              <button
+                type="button"
+                onClick={lupaSandi}
+                disabled={!siap}
+                className="min-h-8 text-xs text-kuning-teks hover:underline disabled:cursor-not-allowed disabled:text-redup"
+              >
+                Lupa kata sandi?
+              </button>
+            )}
+          </div>
           <input
+            id={`${id}-sandi`}
             type="password"
             name="sandi"
             autoComplete={daftar ? "new-password" : "current-password"}
@@ -307,80 +302,75 @@ export function FormAuth({ mode }: { mode: Mode }) {
             minLength={6}
             value={sandi}
             onChange={(e) => setSandi(e.target.value)}
-            className={kelasInput}
+            className="input input-44"
           />
-        </label>
+          {daftar && <span className="hint">Minimal 6 karakter.</span>}
+        </div>
 
-        {!daftar && (
-          <button
-            type="button"
-            onClick={lupaSandi}
-            disabled={!siap}
-            className="min-h-11 self-end px-1 text-sm font-semibold text-fokus underline-offset-2 hover:text-ink hover:underline disabled:cursor-not-allowed disabled:text-redup"
-          >
-            Lupa kata sandi?
-          </button>
-        )}
+        <p id={`${id}-petunjuk`} role="status" className={`flex items-start gap-2 text-xs ${kotakGalat ? "text-berat" : "text-redup"}`}>
+          {label && <span className={`badge flex-none ${gayaBadge}`}>{label}</span>}
+          <span>{petunjuk}</span>
+        </p>
 
         {galat && (
-          <p role="alert" className="rounded-[10px] border-[1.5px] border-[#F4B4AE] bg-berat-latar px-3.5 py-3 text-sm text-[#7A271A]">
+          <Pesan jenis="bahaya" role="alert">
             {galat}
-          </p>
+          </Pesan>
         )}
         {info && (
-          <p role="status" className="rounded-[10px] border-[1.5px] border-[#A6E9C1] bg-tersedia-latar px-3.5 py-3 text-sm text-tersedia">
+          <Pesan jenis="sukses" role="status">
             {info}
-          </p>
+          </Pesan>
         )}
 
         {diblokir ? (
-          <button
-            type="button"
-            disabled
-            className="min-h-[52px] cursor-not-allowed rounded-xl bg-[#D7D4CB] font-judul text-lg font-extrabold text-redup uppercase [font-stretch:85%]"
-          >
+          <button type="button" disabled className="btn btn-lg btn-44 w-full">
             {daftar ? "Daftar tidak tersedia" : "Masuk tidak tersedia"}
           </button>
         ) : (
-          <button
-            type="submit"
-            disabled={sibuk || !siap}
-            aria-busy={sibuk}
-            className="min-h-[52px] rounded-xl bg-ink font-judul text-lg font-extrabold tracking-[0.03em] text-kuning uppercase [font-stretch:85%] hover:bg-[#2A303B] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {sibuk ? "Memproses…" : daftar ? "Daftar" : "Masuk"}
+          <button type="submit" disabled={sibuk || !siap} aria-busy={sibuk} className="btn btn-primer btn-lg btn-44 w-full">
+            {sibuk ? "Memproses…" : daftar ? "Buat akun" : "Masuk"}
           </button>
         )}
+
+        {!daftar && (
+          <>
+            <div className="flex items-center gap-3 text-xs text-redup">
+              <span className="h-px flex-1 bg-garis-lembut" />
+              atau, khusus warga
+              <span className="h-px flex-1 bg-garis-lembut" />
+            </div>
+            <button type="button" onClick={masukGoogle} disabled={sibuk || !siap} className="btn btn-lg btn-44 w-full">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" />
+                <path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" />
+                <path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z" />
+                <path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z" />
+              </svg>
+              Masuk dengan Google
+            </button>
+          </>
+        )}
+
+        <p className="hint">
+          {daftar ? (
+            "Akun polisi, ambulans, dan admin tidak dibuat dari sini. Hubungi admin SIGAP."
+          ) : (
+            <>
+              Akun polisi, ambulans, dan admin dibuat oleh admin SIGAP. Email petugas memakai domain{" "}
+              <span className="font-mono">@polisi.sigap.id</span>, <span className="font-mono">@ambulans.sigap.id</span>, atau{" "}
+              <span className="font-mono">@admin.sigap.id</span>.
+            </>
+          )}
+        </p>
       </form>
 
-      {!daftar && (
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center gap-3 text-[13px] text-redup">
-            <span className="h-px flex-1 bg-[#D7D4CB]" />
-            atau, khusus warga
-            <span className="h-px flex-1 bg-[#D7D4CB]" />
-          </div>
-          <button
-            type="button"
-            onClick={masukGoogle}
-            disabled={sibuk || !siap}
-            className="flex min-h-12 items-center justify-center gap-2.5 rounded-xl border-[1.5px] border-garis bg-permukaan font-bold text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 8v8M8 12h8" />
-            </svg>
-            Masuk dengan Google
-          </button>
-        </div>
-      )}
-
-      <p className="text-[13px] text-redup">
-        Akun polisi, ambulans, dan admin dibuat oleh admin SIGAP. Email petugas memakai domain{" "}
-        <span className="font-mono text-xs">@polisi.sigap.id</span>,{" "}
-        <span className="font-mono text-xs">@ambulans.sigap.id</span>, atau{" "}
-        <span className="font-mono text-xs">@admin.sigap.id</span>.
+      <p className="mt-5 border-t border-garis-lembut pt-4 text-center">
+        {daftar ? "Sudah punya akun? " : "Belum punya akun? "}
+        <Link href={daftar ? "/masuk" : "/daftar"} className="inline-flex min-h-11 items-center">
+          {daftar ? "Masuk" : "Buat akun warga"}
+        </Link>
       </p>
-    </div>
+    </section>
   );
 }

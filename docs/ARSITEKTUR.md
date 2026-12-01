@@ -1,4 +1,4 @@
-# Arsitektur — SIGAP Malang
+# Arsitektur SIGAP Malang
 
 ## Gambaran
 

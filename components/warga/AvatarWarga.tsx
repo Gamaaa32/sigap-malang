@@ -1,23 +1,16 @@
 import Link from "next/link";
+import { Avatar } from "@/components/ui";
 
-function inisial(nama: string) {
-  return nama
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((k) => k[0]!.toUpperCase())
-    .join("");
-}
-
-/** Lingkaran inisial warga, menuju halaman Akun. Dipakai di header halaman warga dan homepage. */
+/** Lingkaran inisial warga, menuju halaman Akun. Area sentuh 44 px. */
 export function AvatarWarga({ nama }: { nama: string }) {
   return (
     <Link
       href="/akun"
       aria-label={`Akun ${nama}`}
-      className="flex size-11 flex-none items-center justify-center rounded-full bg-[#2A303A] text-sm font-extrabold text-permukaan no-underline"
+      title={`Akun ${nama}`}
+      className="grid size-11 flex-none place-items-center rounded-full hover:no-underline"
     >
-      {inisial(nama)}
+      <Avatar nama={nama} />
     </Link>
   );
 }

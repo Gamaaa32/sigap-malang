@@ -3,49 +3,21 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { TEMA, type JenisUnit } from "@/components/petugas/tema";
+import { Ikon, type NamaIkon } from "@/components/ui";
 
-const MENU = [
-  { href: "/petugas", label: "Beranda", ikon: <path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /> },
-  {
-    href: "/petugas/tugas",
-    label: "Tugas",
-    ikon: (
-      <>
-        <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
-        <circle cx="12" cy="10" r="2.5" />
-      </>
-    ),
-  },
-  {
-    href: "/petugas/riwayat",
-    label: "Riwayat",
-    ikon: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </>
-    ),
-  },
-  {
-    href: "/petugas/akun",
-    label: "Akun",
-    ikon: (
-      <>
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
-      </>
-    ),
-  },
+const MENU: { href: string; label: string; ikon: NamaIkon }[] = [
+  { href: "/petugas", label: "Beranda", ikon: "rumah" },
+  { href: "/petugas/tugas", label: "Tugas", ikon: "pin" },
+  { href: "/petugas/riwayat", label: "Riwayat", ikon: "jam" },
+  { href: "/petugas/akun", label: "Akun", ikon: "orang" },
 ];
 
 /** Cadangan Web Push: halaman yang terbuka tetap disegarkan berkala. */
 const INTERVAL_SEGAR_MS = 20_000;
 
-export function NavPetugas({ jenis }: { jenis: JenisUnit }) {
+export function NavPetugas() {
   const path = usePathname();
   const router = useRouter();
-  const tema = TEMA[jenis];
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -55,26 +27,14 @@ export function NavPetugas({ jenis }: { jenis: JenisUnit }) {
   }, [router]);
 
   return (
-    <nav aria-label="Menu petugas" className="fixed inset-x-0 bottom-0 z-[1000] border-t border-garis-lembut bg-permukaan">
-      <div className="mx-auto grid max-w-[480px] grid-cols-4 gap-0.5 px-2 pt-2 pb-[max(14px,env(safe-area-inset-bottom))]">
-        {MENU.map((m) => {
-          const aktif = m.href === path;
-          return (
-            <Link
-              key={m.href}
-              href={m.href}
-              aria-current={aktif ? "page" : undefined}
-              className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl text-xs font-bold no-underline ${
-                aktif ? tema.aktif : "text-redup hover:text-ink"
-              }`}
-            >
-              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                {m.ikon}
-              </svg>
-              {m.label}
-            </Link>
-          );
-        })}
+    <nav aria-label="Menu petugas" className="kaca fixed inset-x-0 bottom-0 z-[1000] border-t border-black/[.07]">
+      <div className="mx-auto grid max-w-[440px] grid-cols-4 px-1 pt-1.5 pb-[calc(6px+env(safe-area-inset-bottom))]">
+        {MENU.map((m) => (
+          <Link key={m.href} href={m.href} aria-current={m.href === path ? "page" : undefined} className="m-tab">
+            <Ikon nama={m.ikon} ukuran={24} />
+            {m.label}
+          </Link>
+        ))}
       </div>
     </nav>
   );

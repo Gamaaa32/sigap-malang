@@ -11,7 +11,7 @@ const skema = z.object({ aktif: z.boolean({ error: "Nilai aktif tidak valid." })
 class AkunFirebaseHilang extends Error {}
 
 /**
- * PATCH /api/admin/akun/[id] — aktifkan atau nonaktifkan akun petugas/admin. Akun tidak dihapus.
+ * PATCH /api/admin/akun/[id]: aktifkan atau nonaktifkan akun petugas/admin. Akun tidak dihapus.
  * users.aktif dan status login Firebase berubah bersama: jika Firebase gagal, transaksi di-ROLLBACK.
  */
 export const PATCH = aksiAdmin(async ({ request, admin, params }) => {

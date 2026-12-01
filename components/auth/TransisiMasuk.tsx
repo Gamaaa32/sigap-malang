@@ -1,19 +1,17 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { Bumi } from "@/components/auth/Bumi";
-
-const muatPeta = () => import("@/components/auth/ZoomMalang");
-const ZoomMalang = dynamic(muatPeta, { ssr: false });
+import { Globe, type KendaliGlobe } from "@/components/auth/Globe";
+import { TandaSigap } from "@/components/ui";
 
 type OpsiTransisi = { judul: string; keterangan: string };
-const OPSI_MASUK: OpsiTransisi = { judul: "Berhasil masuk", keterangan: "Membuka beranda…" };
+const OPSI_MASUK: OpsiTransisi = { judul: "Berhasil masuk", keterangan: "Menuju Kota Malang…" };
+const DURASI = 3400;
 
 type Transisi = {
-  /** Muat kode peta lebih awal (dipanggil saat proses masuk dimulai). */
+  /** Dipanggil saat proses masuk dimulai (cadangan untuk persiapan). */
   siapkan: () => void;
   /** Login berhasil: jalankan animasi, lalu pindah ke tujuan. */
   mulai: (tujuan: string, opsi?: OpsiTransisi) => void;
@@ -42,28 +40,83 @@ export function useTransisiMasuk(): Transisi {
   );
 }
 
-type Tahap = "bumi" | "peta";
+/** Layar transisi: globe berputar lalu zoom ke Kota Malang, dengan toast kaca di atas. */
+function LayarTransisi({ opsi, onSelesai }: { opsi: OpsiTransisi; onSelesai: () => void }) {
+  const globe = useRef<KendaliGlobe>(null);
+  const tombol = useRef<HTMLButtonElement>(null);
+  const [jalan, setJalan] = useState(false);
+  const [tiba, setTiba] = useState(false);
+
+  useEffect(() => {
+    tombol.current?.focus();
+    const t = window.setTimeout(() => {
+      setJalan(true);
+      globe.current?.fokusMalang({
+        durasi: DURASI,
+        zoom: 6,
+        onSelesai: () => {
+          setTiba(true);
+          window.setTimeout(onSelesai, 450);
+        },
+      });
+    }, 400);
+    return () => window.clearTimeout(t);
+  }, [onSelesai]);
+
+  return (
+    <div className="fixed inset-0 z-[2000] overflow-hidden bg-latar">
+      <div aria-hidden="true" className="absolute inset-0">
+        <Globe start={20} tilt={5} scale={0.62} ref={globe} />
+      </div>
+      <div className="kaca-bening absolute top-8 left-1/2 z-[2] w-[min(420px,calc(100vw-32px))] -translate-x-1/2 rounded-xl px-5 py-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <TandaSigap />
+            <div role="status" aria-live="polite">
+              <div className="font-semibold">{opsi.judul}</div>
+              <div className="text-xs text-redup">{tiba ? "Membuka beranda…" : opsi.keterangan}</div>
+            </div>
+          </div>
+          <button ref={tombol} type="button" onClick={onSelesai} className="btn btn-halus btn-44">
+            Lewati
+          </button>
+        </div>
+        <div className="mt-3 h-[3px] overflow-hidden rounded-sm bg-black/[.08]">
+          <i
+            className="block h-full rounded-sm bg-kuning"
+            style={{
+              width: jalan ? "100%" : "0%",
+              transition: jalan ? `width ${DURASI}ms cubic-bezier(.65,0,.35,1)` : "none",
+            }}
+          />
+        </div>
+      </div>
+      <div
+        aria-hidden="true"
+        className={`kaca-bening absolute top-1/2 left-1/2 z-[2] translate-x-[-50%] translate-y-7 rounded-full px-3 py-1.5 font-semibold transition-opacity duration-400 ${tiba ? "opacity-100" : "opacity-0"}`}
+      >
+        Kota Malang
+      </div>
+    </div>
+  );
+}
 
 export function TransisiMasukProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [tujuan, setTujuan] = useState<string | null>(null);
-  const [tahap, setTahap] = useState<Tahap>("bumi");
   const [opsi, setOpsi] = useState<OpsiTransisi>(OPSI_MASUK);
-  const [petaSiap, setPetaSiap] = useState(false);
   const sudahPergi = useRef(false);
 
   // Halaman masuk disimpan tersembunyi oleh Next.js (<Activity>) setelah pindah halaman.
-  // Reset saat disembunyikan, agar overlay tidak muncul lagi (dan macet) ketika kembali ke /masuk.
+  // Reset saat disembunyikan, agar overlay tidak muncul lagi ketika kembali ke /masuk.
   useEffect(
     () => () => {
       sudahPergi.current = false;
       setTujuan(null);
-      setTahap("bumi");
       setOpsi(OPSI_MASUK);
     },
     [],
   );
-  const tombol = useRef<HTMLButtonElement>(null);
 
   const pergi = useCallback(
     (ke: string) => {
@@ -77,19 +130,13 @@ export function TransisiMasukProvider({ children }: { children: ReactNode }) {
 
   const nilai = useMemo<Transisi>(
     () => ({
-      siapkan: () => {
-        if (!kurangiGerak()) void muatPeta();
-      },
+      siapkan: () => {},
       mulai: (ke, o = OPSI_MASUK) => {
         if (kurangiGerak()) {
           pergi(ke);
           return;
         }
         router.prefetch(ke);
-        void muatPeta().then(
-          () => setPetaSiap(true),
-          () => setPetaSiap(false),
-        );
         setOpsi(o);
         setTujuan(ke);
       },
@@ -97,64 +144,27 @@ export function TransisiMasukProvider({ children }: { children: ReactNode }) {
     [pergi, router],
   );
 
-  // Fokus ke tombol Lewati agar pengguna keyboard bisa langsung melewati animasi.
   // Batas waktu cadangan: apa pun yang terjadi, pindah halaman paling lambat 7 detik.
   useEffect(() => {
     if (!tujuan) return;
-    tombol.current?.focus();
     const t = window.setTimeout(() => pergi(tujuan), 7000);
     return () => window.clearTimeout(t);
   }, [tujuan, pergi]);
 
-  const keTahapPeta = useCallback(() => {
-    if (!tujuan) return;
-    // Kode peta gagal dimuat: lewati bagian peta.
-    if (!petaSiap) pergi(tujuan);
-    else setTahap("peta");
-  }, [petaSiap, pergi, tujuan]);
+  const selesai = useCallback(() => {
+    if (tujuan) pergi(tujuan);
+  }, [pergi, tujuan]);
 
   return (
     <Konteks.Provider value={nilai}>
       {children}
-      {tujuan && (
-        <div className="area-gelap fixed inset-0 z-[2000] overflow-hidden bg-ink text-permukaan">
-          <div
-            aria-hidden="true"
-            className={`absolute inset-0 isolate z-0 transition-opacity duration-700 ${tahap === "peta" ? "opacity-100" : "opacity-0"}`}
-          >
-            {petaSiap && <ZoomMalang mulai={tahap === "peta"} onSelesai={() => pergi(tujuan)} />}
-          </div>
-          <Bumi
-            fokus
-            penuh
-            skala={0.85}
-            skalaFokus={2.6}
-            onFokusSelesai={keTahapPeta}
-            onTidakDidukung={keTahapPeta}
-            className={`absolute inset-0 z-[1] transition-opacity duration-700 ${tahap === "peta" ? "opacity-0" : "opacity-100"}`}
-          />
-          <div className="pointer-events-none absolute inset-x-0 top-6 z-10 mx-auto flex w-[min(92%,420px)] flex-col items-center gap-2 rounded-2xl bg-ink/95 px-5 py-5 text-center shadow-[0_10px_30px_rgba(20,24,31,0.35)] sm:top-10">
-            <p role="status" className="font-judul text-2xl font-extrabold uppercase [font-stretch:85%] sm:text-3xl">
-              {opsi.judul}
-            </p>
-            <p className="text-[#C9CED6]">{tahap === "peta" ? "Menuju Kota Malang…" : opsi.keterangan}</p>
-            <button
-              ref={tombol}
-              type="button"
-              onClick={() => pergi(tujuan)}
-              className="pointer-events-auto min-h-11 rounded-xl border-[1.5px] border-[#5B6370] px-5 font-bold text-permukaan hover:border-kuning hover:text-kuning"
-            >
-              Lewati animasi
-            </button>
-          </div>
-        </div>
-      )}
+      {tujuan && <LayarTransisi opsi={opsi} onSelesai={selesai} />}
     </Konteks.Provider>
   );
 }
 
 /**
- * Tautan ke peta publik dengan transisi bumi yang sama. Tetap tautan <a> asli:
+ * Tautan ke peta publik dengan transisi globe yang sama. Tetap tautan <a> asli:
  * Ctrl/Cmd+klik, klik tengah, dan tanpa JavaScript berjalan seperti tautan biasa.
  */
 export function TautanPetaPublik({ className, children }: { className?: string; children: ReactNode }) {
@@ -162,7 +172,6 @@ export function TautanPetaPublik({ className, children }: { className?: string; 
   function klik(e: MouseEvent<HTMLAnchorElement>) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    transisi.siapkan();
     transisi.mulai("/", { judul: "Peta titik rawan", keterangan: "Membuka peta publik…" });
   }
   return (

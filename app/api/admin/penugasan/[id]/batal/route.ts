@@ -3,7 +3,7 @@ import { aksiAdmin, idDari } from "@/lib/api-admin";
 import { withTransaction } from "@/lib/db";
 
 /**
- * POST /api/admin/penugasan/[id]/batal — batalkan penugasan yang masih berjalan.
+ * POST /api/admin/penugasan/[id]/batal: batalkan penugasan yang masih berjalan.
  * Trigger mengisi waktu_selesai, mencatat riwayat, dan mengembalikan unit menjadi tersedia.
  */
 export const POST = aksiAdmin(async ({ admin, params }) => {

@@ -13,7 +13,7 @@ import {
 } from "@/lib/queries/dispatch";
 import { daftarJenisKejadian } from "@/lib/queries/laporan";
 
-export const metadata: Metadata = { title: "Dispatch · SIGAP Malang" };
+export const metadata: Metadata = { title: "Dispatch | SIGAP Malang" };
 
 async function Isi() {
   await requireRole("admin");

@@ -19,90 +19,94 @@ export function PanelTitikRawan({ titik }: { titik: TitikRawan[] }) {
   const [terpilih, setTerpilih] = useState<number | null>(titik[0]?.wilayah_id ?? null);
   const pilihan = titik.find((t) => t.wilayah_id === terpilih) ?? titik[0];
   const maks = Math.max(1, ...titik.map((t) => t.jumlah_insiden));
+  const tkPilihan = pilihan ? tingkatRawan(pilihan.jumlah_insiden) : null;
 
   return (
-    <div className="flex flex-wrap items-start gap-5">
-      <section aria-label="Peta" className="flex min-w-0 flex-[999_1_640px] flex-col gap-2.5">
-        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[18px] border border-[#D7D4CB] bg-[#ECEAE3] sm:aspect-[3/2]">
-          <PetaLeaflet titik={titik} terpilih={pilihan?.wilayah_id ?? null} onPilih={setTerpilih} />
-          <div className="pointer-events-none absolute bottom-3 left-3 z-[500] flex max-w-[calc(100%-24px)] flex-wrap gap-x-3 gap-y-1.5 rounded-xl bg-white/95 px-3 py-2.5 text-[13px] font-semibold">
-            {LEGENDA.map((l) => (
-              <span key={l.label} className="inline-flex items-center gap-1.5">
-                <span aria-hidden="true" className="size-3.5 rounded-full" style={{ background: l.warna }} />
-                {l.label}
-              </span>
-            ))}
-            <span className="text-redup">Angka = jumlah insiden. Ukuran lingkaran ikut jumlah.</span>
-          </div>
-        </div>
-        <p className="text-[13px] text-redup">
-          Titik adalah perkiraan tengah lokasi insiden tiap kelurahan (dibulatkan sekitar 100 m), bukan batas wilayah. Pilih kelurahan dari peta atau
-          dari peringkat.
-        </p>
-      </section>
-
-      <aside aria-labelledby="peringkat" className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5">
-        {pilihan && (
-          <div className="flex flex-col gap-2.5 rounded-[18px] bg-ink p-5 text-permukaan" aria-live="polite">
-            <span className="text-[13px] font-bold tracking-[0.06em] text-kuning">KELURAHAN DIPILIH</span>
-            <strong className="font-judul text-[30px] leading-none [font-stretch:80%]">{pilihan.kelurahan}</strong>
-            <span className="text-sm text-[#C9CED6]">Kecamatan {pilihan.kecamatan}</span>
-            <div className="grid grid-cols-2 gap-2">
-              <span className="flex flex-col rounded-[10px] bg-white/8 px-3 py-2.5 text-[13px] text-[#C9CED6]">
-                <strong className="text-[22px] text-permukaan">{pilihan.jumlah_insiden}</strong>insiden
-              </span>
-              <span className="flex flex-col rounded-[10px] bg-white/8 px-3 py-2.5 text-[13px] text-[#C9CED6]">
-                <strong className="text-[22px] text-permukaan">{pilihan.insiden_berat}</strong>keparahan berat
-              </span>
+    <div className="flex flex-col gap-4">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <section aria-label="Peta" className="kartu p-1">
+          <div className="relative h-[420px] overflow-hidden rounded-lg bg-[#eef0ec] sm:h-[520px]">
+            <PetaLeaflet titik={titik} terpilih={pilihan?.wilayah_id ?? null} onPilih={setTerpilih} />
+            <div className="kaca-bening pointer-events-none absolute bottom-3 left-3 z-[500] flex max-w-[calc(100%-24px)] flex-wrap gap-x-4 gap-y-1 rounded-2xl px-3 py-1.5 text-xs text-teks-2">
+              {LEGENDA.map((l) => (
+                <span key={l.label} className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" className="size-2 rounded-full" style={{ background: l.warna }} />
+                  {l.label}
+                </span>
+              ))}
+              <span>Angka = jumlah insiden</span>
             </div>
-            <span className="text-sm text-[#E5E7EB]">
-              Jenis terbanyak: <strong>{pilihan.jenis_terbanyak ?? "—"}</strong>
-            </span>
-            <span className="text-sm text-[#E5E7EB]">
-              Ruas yang sering muncul: <strong>{pilihan.ruas_terbanyak ?? "—"}</strong>
-            </span>
           </div>
-        )}
+        </section>
 
-        <div className="flex flex-col gap-2.5 rounded-[18px] bg-permukaan p-5">
-          <h2 id="peringkat" className="font-judul text-xl font-extrabold uppercase [font-stretch:85%]">
-            Peringkat kelurahan
-          </h2>
-          <ol className="flex flex-col gap-1">
+        <aside aria-labelledby="peringkat" className="kartu overflow-hidden">
+          {pilihan && tkPilihan && (
+            <div className="flex flex-col gap-2 px-5 py-4" aria-live="polite">
+              <span className="t-caption">Kelurahan dipilih</span>
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="t-title">{pilihan.kelurahan}</h2>
+                <span className={`badge ${tkPilihan.badge}`}>{tkPilihan.label}</span>
+              </div>
+              <span className="text-redup">Kecamatan {pilihan.kecamatan}</span>
+              <dl className="mt-2 grid grid-cols-2 gap-2">
+                <div className="rounded-md bg-permukaan-2 px-3 py-2.5">
+                  <dt className="text-xs text-redup">Insiden</dt>
+                  <dd className="t-subtitle tabular-nums">{pilihan.jumlah_insiden}</dd>
+                </div>
+                <div className="rounded-md bg-permukaan-2 px-3 py-2.5">
+                  <dt className="text-xs text-redup">Keparahan berat</dt>
+                  <dd className="t-subtitle tabular-nums">{pilihan.insiden_berat}</dd>
+                </div>
+              </dl>
+              <p className="mt-1 text-xs">
+                <span className="text-redup">Jenis terbanyak:</span> {pilihan.jenis_terbanyak ?? "belum ada data"}
+              </p>
+              <p className="text-xs">
+                <span className="text-redup">Ruas sering muncul:</span> {pilihan.ruas_terbanyak ?? "belum ada data"}
+              </p>
+            </div>
+          )}
+          <div className="flex items-center justify-between gap-3 border-t border-garis-lembut px-5 pt-3.5 pb-1">
+            <h2 id="peringkat" className="t-section">
+              Peringkat kelurahan
+            </h2>
+          </div>
+          <ol>
             {titik.slice(0, 8).map((t, i) => {
               const tk = tingkatRawan(t.jumlah_insiden);
               const dipilih = t.wilayah_id === pilihan?.wilayah_id;
               return (
-                <li key={t.wilayah_id}>
+                <li key={t.wilayah_id} className="border-t border-garis-lembut first:border-t-0">
                   <button
                     type="button"
                     onClick={() => setTerpilih(t.wilayah_id)}
                     aria-pressed={dipilih}
-                    className={`flex min-h-12 w-full items-center gap-3 rounded-[10px] px-2.5 py-1.5 text-left text-[15px] text-ink ${
-                      dipilih ? "bg-[#FFF4D1]" : "hover:bg-[#F0EEE7]"
+                    className={`flex min-h-14 w-full items-center gap-3 px-5 py-2.5 text-left ${
+                      dipilih ? "bg-terpilih" : "hover:bg-white/60"
                     }`}
                   >
-                    <span className="w-[22px] font-mono text-[13px] font-bold text-redup">{i + 1}</span>
-                    <span className="flex flex-1 flex-col leading-tight">
-                      <strong>{t.kelurahan}</strong>
-                      <span className="text-[13px] text-redup">
-                        {t.kecamatan} · {tk.label}
+                    <span className="w-4 text-redup tabular-nums">{i + 1}</span>
+                    <span className="flex min-w-0 flex-1 flex-col">
+                      <span className="font-semibold">{t.kelurahan}</span>
+                      <span className="text-xs text-redup">
+                        Kec. {t.kecamatan}, {tk.label.toLowerCase()}
                       </span>
                     </span>
-                    <span aria-hidden="true" className="h-2 flex-[0_0_80px] overflow-hidden rounded-full bg-[#EEECE5]">
-                      <span
-                        className="block h-full rounded-full"
-                        style={{ width: `${Math.round((t.jumlah_insiden / maks) * 100)}%`, background: tk.warna }}
-                      />
+                    <span aria-hidden="true" className="bar w-20">
+                      <i style={{ width: `${Math.round((t.jumlah_insiden / maks) * 100)}%` }} />
                     </span>
-                    <strong className="w-7 text-right">{t.jumlah_insiden}</strong>
+                    <span className="w-6 text-right font-semibold tabular-nums">{t.jumlah_insiden}</span>
                   </button>
                 </li>
               );
             })}
           </ol>
-        </div>
-      </aside>
+        </aside>
+      </div>
+      <p className="text-xs text-redup">
+        Titik adalah perkiraan tengah lokasi insiden tiap kelurahan (dibulatkan sekitar 100 m), bukan batas wilayah. Pilih kelurahan dari
+        peta atau dari peringkat.
+      </p>
     </div>
   );
 }

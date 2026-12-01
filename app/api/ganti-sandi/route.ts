@@ -17,7 +17,7 @@ const skema = z
   .refine((d) => d.sandi_lama !== d.sandi_baru, "Kata sandi baru harus berbeda dari yang lama.");
 
 /**
- * POST /api/ganti-sandi — endpoint yang tetap boleh dipakai akun dengan kata sandi sementara.
+ * POST /api/ganti-sandi: endpoint yang tetap boleh dipakai akun dengan kata sandi sementara.
  * Server memeriksa sandi lama, menyimpan yang baru, menghapus penanda, mencabut sesi lain, lalu membuat sesi baru.
  */
 export const POST = aman(async (request: Request) => {

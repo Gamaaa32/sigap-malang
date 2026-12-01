@@ -4,7 +4,7 @@ import { kodeFirebase, resetSandiSementara } from "@/lib/akun-petugas";
 import { query } from "@/lib/db";
 
 /**
- * POST /api/admin/akun/[id]/sandi — kata sandi sementara baru untuk petugas yang lupa.
+ * POST /api/admin/akun/[id]/sandi: kata sandi sementara baru untuk petugas yang lupa.
  * Email *.sigap.id tidak punya kotak masuk, jadi tautan "Lupa kata sandi" tidak akan sampai.
  */
 export const POST = aksiAdmin(async ({ admin, params }) => {

@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 
-const kelasInput = "min-h-12 rounded-[10px] border-[1.5px] border-garis bg-permukaan px-3.5 text-base font-normal text-ink";
+const kelasInput = "input input-44";
 
 /**
  * Form ganti kata sandi. Server memeriksa sandi lama, menyimpan yang baru,
@@ -49,32 +49,32 @@ export function FormGantiSandi({
   }
 
   return (
-    <form onSubmit={simpan} noValidate className="flex flex-col gap-3">
+    <form onSubmit={simpan} noValidate className="flex flex-col gap-4">
       <input type="email" name="email" autoComplete="username" value={email} readOnly hidden />
-      <label className="flex flex-col gap-1.5 text-sm font-bold">
+      <label className="label flex flex-col gap-1">
         {sementara ? "Kata sandi sementara dari admin" : "Kata sandi lama"}
         <input type="password" autoComplete="current-password" value={lama} onChange={(e) => setLama(e.target.value)} className={kelasInput} />
       </label>
-      <label className="flex flex-col gap-1.5 text-sm font-bold">
+      <label className="label flex flex-col gap-1">
         Kata sandi baru (minimal 8 karakter)
         <input type="password" autoComplete="new-password" value={baru} onChange={(e) => setBaru(e.target.value)} className={kelasInput} />
       </label>
-      <label className="flex flex-col gap-1.5 text-sm font-bold">
+      <label className="label flex flex-col gap-1">
         Ulangi kata sandi baru
         <input type="password" autoComplete="new-password" value={ulang} onChange={(e) => setUlang(e.target.value)} className={kelasInput} />
       </label>
       {galat && (
-        <p role="alert" className="rounded-[10px] border-[1.5px] border-[#F4B4AE] bg-berat-latar px-3 py-2.5 text-sm text-[#7A271A]">
+        <p role="alert" className="pesan pesan-bahaya">
           {galat}
         </p>
       )}
       <div className="flex gap-2">
         {onBatal && (
-          <button type="button" onClick={onBatal} className="min-h-12 flex-1 rounded-xl border-[1.5px] border-garis bg-permukaan font-bold">
+          <button type="button" onClick={onBatal} className="btn btn-44 flex-1">
             Batal
           </button>
         )}
-        <button type="submit" disabled={sibuk} aria-busy={sibuk} className="min-h-12 flex-1 rounded-xl bg-ink font-bold text-kuning disabled:opacity-60">
+        <button type="submit" disabled={sibuk} aria-busy={sibuk} className="btn btn-primer btn-44 flex-1">
           {sibuk ? "Menyimpan…" : "Simpan kata sandi"}
         </button>
       </div>

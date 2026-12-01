@@ -3,8 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { matikanLangganan } from "@/lib/push-klien";
+import { Ikon } from "@/components/ui";
 
-export function TombolKeluar({ className = "" }: { className?: string }) {
+export function TombolKeluar({ className = "", nav = false }: { className?: string; nav?: boolean }) {
   const router = useRouter();
   const [sibuk, setSibuk] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
@@ -30,18 +31,19 @@ export function TombolKeluar({ className = "" }: { className?: string }) {
   }
 
   return (
-    <span className="inline-flex flex-col gap-1">
+    <span className={`inline-flex flex-col gap-1 ${className}`}>
       <button
         type="button"
         onClick={keluar}
         disabled={sibuk}
         aria-busy={sibuk}
-        className={`min-h-11 rounded-xl border-[1.5px] border-garis bg-permukaan px-4 font-bold text-ink hover:border-ink disabled:opacity-60 ${className}`}
+        className={nav ? "nav-item w-full text-left" : "btn btn-44 w-full"}
       >
+        <Ikon nama="keluar" ukuran={16} />
         {sibuk ? "Keluar…" : "Keluar"}
       </button>
       {galat && (
-        <span role="alert" className="text-sm text-berat">
+        <span role="alert" className="text-xs text-berat">
           {galat}
         </span>
       )}

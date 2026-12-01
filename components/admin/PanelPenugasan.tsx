@@ -45,33 +45,33 @@ function DaftarUnit({
 }) {
   return (
     <fieldset className="flex flex-col gap-1.5">
-      <legend className="mb-1.5 text-xs font-extrabold tracking-[0.06em] text-redup">{judul}</legend>
-      {daftar.length === 0 && <p className="text-sm text-redup">Tidak ada unit tersedia.</p>}
+      <legend className="label mb-1.5">{judul}</legend>
+      {daftar.length === 0 && <p className="text-redup">Tidak ada unit tersedia.</p>}
       {[...daftar.map((u) => ({ id: u.unit_id as number | null, u })), { id: null, u: null }].map(({ id, u }) => {
         const dipilih = pilihan === id;
         return (
           <label key={id ?? "tidak"}>
             <input type="radio" name={nama} className="peer sr-only" checked={dipilih} onChange={() => onPilih(id)} />
             <span
-              className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded-[10px] border-[1.5px] px-3 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fokus ${
-                dipilih ? "border-ink bg-[#FFF4D1]" : "border-garis-lembut bg-permukaan hover:border-garis"
+              className={`flex min-h-12 cursor-pointer items-center gap-2.5 rounded border px-3 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-fokus ${
+                dipilih ? "border-ink bg-terpilih shadow-[inset_0_0_0_1px_var(--color-ink)]" : "border-garis bg-permukaan hover:bg-permukaan-2"
               }`}
             >
-              <span aria-hidden="true" className={`size-3 flex-none rounded-full ${u ? warna : "bg-[#E7E5DD]"}`} />
+              <span aria-hidden="true" className={`size-3 flex-none rounded-full ${u ? warna : "bg-permukaan-3"}`} />
               {u ? (
                 <>
                   <span className="flex flex-1 flex-col leading-tight">
-                    <strong className="font-mono text-sm">{u.kode_unit}</strong>
+                    <strong className="font-mono">{u.kode_unit}</strong>
                     <span className="text-xs text-redup">
-                      {u.instansi} · {umurLokasi(u.umur_lokasi_menit)}
+                      {u.instansi}, {umurLokasi(u.umur_lokasi_menit)}
                     </span>
-                    {u.petugas === 0 && <span className="text-xs font-bold text-berat">Tanpa petugas: tugas tidak akan diterima siapa pun</span>}
-                    {usang(u) && <span className="text-xs font-bold text-sedang">Lokasi usang, jarak belum tentu benar</span>}
+                    {u.petugas === 0 && <span className="text-xs font-semibold text-berat">Tanpa petugas: tugas tidak akan diterima siapa pun</span>}
+                    {usang(u) && <span className="text-xs font-semibold text-sedang">Lokasi usang, jarak belum tentu benar</span>}
                   </span>
-                  <strong className="text-sm">{u.jarak_km.toFixed(2)} km</strong>
+                  <strong className="tabular-nums">{u.jarak_km.toFixed(2)} km</strong>
                 </>
               ) : (
-                <span className="flex-1 text-sm text-redup">Tidak perlu unit ini</span>
+                <span className="flex-1 text-redup">Tidak perlu unit ini</span>
               )}
             </span>
           </label>
@@ -108,8 +108,8 @@ export function PanelPenugasan({ insidenId, versi, onDitugaskan, onTutup, penuga
     };
   }, [insidenId, versi]);
 
-  if (galatMuat) return <p role="alert" className="text-sm text-berat">{galatMuat}</p>;
-  if (!saran) return <p className="text-sm text-redup" role="status">Mencari unit terdekat…</p>;
+  if (galatMuat) return <p role="alert" className="text-xs text-berat">{galatMuat}</p>;
+  if (!saran) return <p className="text-redup" role="status">Mencari unit terdekat…</p>;
 
   const jumlah = (amb ? 1 : 0) + (pol ? 1 : 0);
 
@@ -151,30 +151,30 @@ export function PanelPenugasan({ insidenId, versi, onDitugaskan, onTutup, penuga
   return (
     <div className="flex flex-col gap-3.5">
       {saran.sudah_ditugaskan.length > 0 && (
-        <p className="rounded-xl bg-latar p-3 text-sm">
+        <p className="rounded-md bg-permukaan-2 px-3 py-2.5">
           Sudah ditugaskan:{" "}
           {saran.sudah_ditugaskan.map((u) => (
-            <span key={u.kode_unit} className="mr-2 inline-block font-mono font-bold">
+            <span key={u.kode_unit} className="mr-2 inline-block font-mono font-semibold">
               {u.kode_unit} <span className="font-sans font-normal text-redup">({u.status.replace("_", " ")})</span>
             </span>
           ))}
         </p>
       )}
 
-      <DaftarUnit judul="AMBULANS TERDEKAT · TERSEDIA" daftar={saran.ambulans} pilihan={amb} onPilih={setAmb} warna="bg-ambulans" nama={`amb-${insidenId}`} />
-      <DaftarUnit judul="POLISI TERDEKAT · TERSEDIA" daftar={saran.polisi} pilihan={pol} onPilih={setPol} warna="bg-polisi" nama={`pol-${insidenId}`} />
+      <DaftarUnit judul="Ambulans terdekat yang tersedia" daftar={saran.ambulans} pilihan={amb} onPilih={setAmb} warna="bg-ambulans" nama={`amb-${insidenId}`} />
+      <DaftarUnit judul="Polisi terdekat yang tersedia" daftar={saran.polisi} pilihan={pol} onPilih={setPol} warna="bg-polisi" nama={`pol-${insidenId}`} />
 
-      <label className="flex flex-col gap-1.5 text-sm font-bold">
+      <label className="label flex flex-col gap-1">
         Rumah sakit tujuan (ambulans)
         <select
           value={rs}
           disabled={!amb}
           onChange={(e) => setRs(e.target.value ? Number(e.target.value) : "")}
-          className="min-h-11 rounded-[10px] border-[1.5px] border-garis bg-permukaan px-3 text-[15px] font-normal disabled:opacity-60"
+          className="input input-44 font-normal"
         >
           {saran.rumah_sakit.map((r) => (
             <option key={r.rumah_sakit_id} value={r.rumah_sakit_id}>
-              {r.nama} · {r.jarak_km.toFixed(2)} km
+              {r.nama} ({r.jarak_km.toFixed(2)} km)
             </option>
           ))}
         </select>
@@ -183,7 +183,7 @@ export function PanelPenugasan({ insidenId, versi, onDitugaskan, onTutup, penuga
       <p className="text-xs text-redup">Jarak garis lurus dari fungsi cari_unit_terdekat(). Keputusan akhir tetap di operator.</p>
 
       {galat && (
-        <p role="alert" className="rounded-[10px] border-[1.5px] border-[#F4B4AE] bg-berat-latar px-3 py-2.5 text-sm text-[#7A271A]">
+        <p role="alert" className="pesan pesan-bahaya">
           {galat}
         </p>
       )}
@@ -192,7 +192,7 @@ export function PanelPenugasan({ insidenId, versi, onDitugaskan, onTutup, penuga
         type="button"
         onClick={tugaskan}
         disabled={sibuk || jumlah === 0}
-        className="min-h-[52px] rounded-xl bg-ink font-judul text-[17px] font-extrabold text-kuning uppercase [font-stretch:85%] hover:bg-[#2A303B] disabled:opacity-60"
+        className="btn btn-primer btn-lg btn-44 w-full"
       >
         {sibuk ? "Memproses…" : jumlah === 0 ? "Pilih unit" : `Tugaskan ${jumlah} unit`}
       </button>
@@ -202,7 +202,7 @@ export function PanelPenugasan({ insidenId, versi, onDitugaskan, onTutup, penuga
         onClick={tutupInsiden}
         disabled={sibuk || penugasanBerjalan > 0}
         title={penugasanBerjalan > 0 ? "Masih ada unit yang bertugas" : undefined}
-        className="min-h-11 rounded-xl border-[1.5px] border-garis bg-permukaan font-bold text-ink hover:border-ink disabled:cursor-not-allowed disabled:text-redup"
+        className="btn btn-44 w-full"
       >
         Tutup insiden{penugasanBerjalan > 0 ? ` (${penugasanBerjalan} unit masih bertugas)` : ""}
       </button>

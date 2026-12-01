@@ -139,9 +139,9 @@ export async function kirimPushPenugasan(penugasanIds: number[]): Promise<void> 
     );
     await Promise.all(
       tugas.map(async (t) => {
-        const jarak = t.jarak === null ? "" : ` · ${t.jarak.toFixed(1).replace(".", ",")} km dari ${t.kode_unit}`;
+        const jarak = t.jarak === null ? "" : `, ${t.jarak.toFixed(1).replace(".", ",")} km dari ${t.kode_unit}`;
         const hasil = await kirimPushKeUnit(t.unit_id, {
-          judul: `TUGAS DARURAT · ${t.keparahan} · ${t.kode_insiden}`,
+          judul: `Tugas darurat ${t.kode_insiden}, ${t.keparahan}`,
           isi: `${t.jenis}, ${t.korban} korban. ${t.tempat}${jarak}.`,
           tag: `tugas-${t.kode_insiden}`,
           url: "/petugas/tugas",

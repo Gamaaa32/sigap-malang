@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { kirimJson, umur } from "@/components/admin/kirim";
 import { CHIP_ROLE, Galat, kelasInputAdmin } from "@/components/admin/TabMaster";
+import { LABEL_ROLE } from "@/lib/peran";
 import type { Instansi, Unit } from "@/lib/queries/master";
 
 const STATUS = {
@@ -32,20 +33,20 @@ function BarisUnit({ unit, sekarang }: { unit: Unit; sekarang: number }) {
   }
 
   return (
-    <tr className="border-b border-garis-lembut align-top last:border-0">
-      <td className="py-2.5 pr-3 font-mono font-bold">{unit.kode_unit}</td>
-      <td className="py-2.5 pr-3">
-        <span className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase ${CHIP_ROLE[unit.jenis]}`}>{unit.jenis}</span>
+    <tr className="align-top">
+      <td className="font-mono font-semibold">{unit.kode_unit}</td>
+      <td>
+        <span className={`badge ${CHIP_ROLE[unit.jenis]}`}>{LABEL_ROLE[unit.jenis]}</span>
       </td>
-      <td className="py-2.5 pr-3">{unit.instansi}</td>
-      <td className="py-2.5 pr-3 font-mono text-[13px] whitespace-nowrap">{unit.plat_nomor}</td>
-      <td className="py-2.5 pr-3">
-        <span className={`inline-flex items-center gap-1.5 text-[13px] font-bold ${st.teks}`}>
+      <td>{unit.instansi}</td>
+      <td className="font-mono text-[13px] whitespace-nowrap">{unit.plat_nomor}</td>
+      <td>
+        <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${st.teks}`}>
           <span aria-hidden="true" className={`size-2.5 rounded-full ${st.titik}`} />
           {st.label}
         </span>
       </td>
-      <td className="py-2.5 pr-3 text-[13px] whitespace-nowrap">
+      <td className="text-[13px] whitespace-nowrap">
         {unit.lat !== null && unit.lng !== null ? (
           <>
             <span className="font-mono">
@@ -57,25 +58,23 @@ function BarisUnit({ unit, sekarang }: { unit: Unit; sekarang: number }) {
           <span className="text-redup">Belum pernah terkirim</span>
         )}
       </td>
-      <td className="py-2.5 pr-3">{unit.petugas ?? <span className="text-redup">Belum ada</span>}</td>
-      <td className="py-1 text-right">
+      <td>{unit.petugas ?? <span className="text-redup">Belum ada</span>}</td>
+      <td className="text-right">
         {unit.status === "bertugas" ? (
-          <span className="inline-flex min-h-11 items-center text-[13px] text-redup">Sedang bertugas</span>
+          <span className="inline-flex min-h-11 items-center text-xs text-redup">Sedang bertugas</span>
         ) : (
           <button
             type="button"
             onClick={ubah}
             disabled={sibuk}
             aria-label={`${unit.status === "nonaktif" ? "Aktifkan" : "Nonaktifkan"} unit ${unit.kode_unit}`}
-            className={`min-h-11 rounded-lg px-2.5 text-[13px] font-bold hover:underline disabled:opacity-60 ${
-              unit.status === "nonaktif" ? "text-tersedia" : "text-berat"
-            }`}
+            className={`btn btn-44 ${unit.status === "nonaktif" ? "btn-halus font-normal text-tersedia" : "btn-bahaya"}`}
           >
             {sibuk ? "Menyimpan…" : unit.status === "nonaktif" ? "Aktifkan" : "Nonaktifkan"}
           </button>
         )}
         {galat && (
-          <span role="alert" className="block text-[13px] text-berat">
+          <span role="alert" className="block text-xs text-berat">
             {galat}
           </span>
         )}
@@ -113,13 +112,13 @@ function FormUnit({ instansi, onSelesai }: { instansi: Instansi[]; onSelesai: (k
   }
 
   return (
-    <form onSubmit={simpan} noValidate className="flex flex-col gap-3 rounded-xl border-[1.5px] border-garis-lembut p-3.5">
+    <form onSubmit={simpan} noValidate className="flex flex-col gap-3 rounded-md border border-garis-lembut bg-permukaan-2 p-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="flex flex-col gap-1.5 text-sm font-bold">
+        <label className="label flex flex-col gap-1">
           Kode unit
           <input type="text" autoComplete="off" maxLength={20} placeholder="AMB-PSC-03" value={kode} onChange={(e) => setKode(e.target.value.toUpperCase())} className={kelasInputAdmin} />
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-bold">
+        <label className="label flex flex-col gap-1">
           Jenis
           <select
             value={jenis}
@@ -133,7 +132,7 @@ function FormUnit({ instansi, onSelesai }: { instansi: Instansi[]; onSelesai: (k
             <option value="polisi">Polisi</option>
           </select>
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-bold">
+        <label className="label flex flex-col gap-1">
           Instansi
           <select value={instansiId} onChange={(e) => setInstansiId(e.target.value ? Number(e.target.value) : "")} className={kelasInputAdmin}>
             <option value="">Pilih instansi</option>
@@ -144,20 +143,20 @@ function FormUnit({ instansi, onSelesai }: { instansi: Instansi[]; onSelesai: (k
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1.5 text-sm font-bold">
+        <label className="label flex flex-col gap-1">
           Plat nomor
           <input type="text" autoComplete="off" maxLength={12} placeholder="N 1234 AB" value={plat} onChange={(e) => setPlat(e.target.value.toUpperCase())} className={kelasInputAdmin} />
         </label>
       </div>
-      <p className="text-[13px] text-redup">
+      <p className="text-xs text-redup">
         Unit baru muncul di saran penugasan setelah punya petugas dan mengirim lokasi pertama dari halaman petugas.
       </p>
       <Galat pesan={galat} />
       <div className="flex gap-2">
-        <button type="submit" disabled={sibuk} className="min-h-11 rounded-[10px] bg-ink px-5 font-bold text-kuning disabled:opacity-60">
+        <button type="submit" disabled={sibuk} className="btn btn-primer btn-44">
           {sibuk ? "Menyimpan…" : "Simpan unit"}
         </button>
-        <button type="button" onClick={() => onSelesai(null)} className="min-h-11 rounded-[10px] border-[1.5px] border-garis px-5 font-bold">
+        <button type="button" onClick={() => onSelesai(null)} className="btn btn-44">
           Batal
         </button>
       </div>
@@ -171,9 +170,9 @@ export function KelolaUnit({ unit, instansi, waktuServer }: { unit: Unit[]; inst
   const [info, setInfo] = useState<string | null>(null);
 
   return (
-    <section aria-labelledby="daftar-unit" className="flex min-w-0 flex-col gap-3 rounded-[18px] bg-permukaan p-4">
+    <section aria-labelledby="daftar-unit" className="kartu flex min-w-0 flex-col gap-3 px-5 py-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="daftar-unit" className="font-judul text-xl font-extrabold uppercase [font-stretch:85%]">
+        <h2 id="daftar-unit" className="t-section">
           Unit
         </h2>
         {!buka && (
@@ -183,7 +182,7 @@ export function KelolaUnit({ unit, instansi, waktuServer }: { unit: Unit[]; inst
               setInfo(null);
               setBuka(true);
             }}
-            className="min-h-11 rounded-[10px] bg-ink px-4 font-bold text-kuning"
+            className="btn btn-primer btn-44"
           >
             Tambah unit
           </button>
@@ -202,20 +201,20 @@ export function KelolaUnit({ unit, instansi, waktuServer }: { unit: Unit[]; inst
         />
       )}
       {info && (
-        <p role="status" className="rounded-[10px] bg-tersedia-latar px-3 py-2.5 text-sm text-tersedia">
+        <p role="status" className="pesan pesan-sukses">
           {info}
         </p>
       )}
       <div className="relative max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Tabel unit, geser ke samping">
-        <table className="w-full min-w-[960px] border-collapse text-left text-sm">
+        <table className="tabel min-w-[960px]">
           <thead>
-            <tr className="border-b border-garis-lembut text-xs tracking-[0.06em] text-redup">
-              {["KODE", "JENIS", "INSTANSI", "PLAT", "STATUS", "LOKASI TERAKHIR", "PETUGAS"].map((k) => (
-                <th key={k} scope="col" className="py-2 pr-3 font-extrabold">
+            <tr>
+              {["Kode", "Jenis", "Instansi", "Plat", "Status", "Lokasi terakhir", "Petugas"].map((k) => (
+                <th key={k} scope="col">
                   {k}
                 </th>
               ))}
-              <th scope="col" className="py-2">
+              <th scope="col" >
                 <span className="sr-only">Aksi</span>
               </th>
             </tr>
@@ -227,7 +226,7 @@ export function KelolaUnit({ unit, instansi, waktuServer }: { unit: Unit[]; inst
           </tbody>
         </table>
       </div>
-      <p className="text-[13px] text-redup">
+      <p className="text-xs text-redup">
         Status bertugas dan tersedia diubah otomatis oleh trigger penugasan. Admin hanya mengubah unit menjadi nonaktif,
         misalnya saat servis.
       </p>

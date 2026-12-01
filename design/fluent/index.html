@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta titik rawan · SIGAP Malang</title>
+<meta name="description" content="SIGAP Malang — pelaporan dan koordinasi kecelakaan lalu lintas Kota Malang">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23f2b705'/%3E%3Cpath d='M3 12h4l2-5 4 10 2-5h6' fill='none' stroke='%23242424' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fluent.css">
+</head>
+<body class="">
+<header class="appbar">
+<a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>SIGAP <small>Kota Malang</small></a>
+<nav class="tabs" aria-label="Navigasi utama"><a class="tab" href="index.html" aria-current="page"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Peta titik rawan</a></nav>
+<div class="spacer"></div>
+<a class="btn subtle hide-sm" href="masuk.html">Masuk</a>
+<a class="btn primary" href="masuk.html"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Kirim laporan</a>
+</header>
+<main class="container">
+<div class="page-head">
+<div class="stack-sm">
+<h1 class="t-display">Titik rawan kecelakaan Kota Malang</h1>
+<p class="muted">Dihitung dari insiden terverifikasi yang sudah selesai ditangani. Data pelapor tidak ditampilkan.</p>
+</div>
+<div class="seg" role="group" aria-label="Periode"><button aria-pressed="false">30 hari</button><button aria-pressed="true">12 bulan</button></div>
+</div>
+<div class="stack">
+<div class="messagebar emergency"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg><span><strong>Ada korban dan butuh pertolongan sekarang?</strong> Telepon <a href="tel:112"><strong>112</strong></a>. Laporan SIGAP diverifikasi operator dan tidak menggantikan panggilan darurat.</span></div>
+<section class="card grid-4" style="gap:0" aria-label="Ringkasan">
+<div class="stat"><div class="k">Insiden selesai ditangani</div><div class="v">3</div></div>
+<div class="stat" style="border-left:1px solid var(--stroke)"><div class="k">Kelurahan paling rawan</div><div class="v">Dinoyo</div></div>
+<div class="stat" style="border-left:1px solid var(--stroke)"><div class="k">Jam paling rawan</div><div class="v">06.00–08.00</div></div>
+<div class="stat" style="border-left:1px solid var(--stroke)"><div class="k">Status data</div><div class="v" style="color:var(--warn)">Contoh</div></div>
+</section>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px" class="split">
+<section class="card" style="padding:4px">
+<div class="map" style="height:520px">
+<div class="zoom"><button aria-label="Perbesar">+</button><button aria-label="Perkecil">−</button></div>
+<span class="pin low sel" style="left:34%;top:38%">1</span>
+<span class="pin low" style="left:47%;top:62%">1</span>
+<span class="pin low" style="left:58%;top:47%">1</span>
+<div class="legend legend-float"><span><i class="dot" style="color:var(--danger)"></i>Tinggi (10+)</span><span><i class="dot" style="color:var(--warn)"></i>Sedang (5–9)</span><span><i class="dot" style="color:#616161"></i>Rendah (1–4)</span><span>Angka = jumlah insiden</span></div>
+<span class="attrib">Leaflet · © OpenStreetMap</span>
+</div>
+</section>
+<aside class="card" style="overflow:hidden">
+<div class="card-pad stack-sm">
+<span class="t-caption">Kelurahan dipilih</span>
+<div class="between"><h2 class="t-title">Dinoyo</h2><span class="badge">Rendah</span></div>
+<span class="muted">Kecamatan Lowokwaru</span>
+<dl style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 0">
+<div style="background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px"><dt class="small muted">Insiden</dt><dd class="t-subtitle num" style="margin:0">1</dd></div>
+<div style="background:var(--surface-2);border-radius:var(--r-md);padding:10px 12px"><dt class="small muted">Keparahan berat</dt><dd class="t-subtitle num" style="margin:0">1</dd></div>
+</dl>
+<p class="small" style="margin-top:4px"><span class="muted">Jenis terbanyak:</span> Tabrakan antarkendaraan</p>
+<p class="small"><span class="muted">Ruas sering muncul:</span> —</p>
+</div>
+<hr class="divider">
+<div class="card-head" style="border:0;padding-bottom:4px"><h2 class="t-section">Peringkat kelurahan</h2><a class="small" href="#">Lihat semua</a></div>
+<div class="list"><div class="row" style="background:var(--brand-bg)">
+<span class="num muted" style="width:16px">1</span>
+<div class="grow"><div class="t-body-strong">Dinoyo</div><div class="small muted">Kec. Lowokwaru</div></div>
+<div class="bar" style="width:80px"><i style="width:100%"></i></div>
+<span class="num t-body-strong" style="width:16px;text-align:right">1</span>
+</div><div class="row">
+<span class="num muted" style="width:16px">2</span>
+<div class="grow"><div class="t-body-strong">Kauman</div><div class="small muted">Kec. Klojen</div></div>
+<div class="bar" style="width:80px"><i style="width:100%"></i></div>
+<span class="num t-body-strong" style="width:16px;text-align:right">1</span>
+</div><div class="row">
+<span class="num muted" style="width:16px">3</span>
+<div class="grow"><div class="t-body-strong">Sukun</div><div class="small muted">Kec. Sukun</div></div>
+<div class="bar" style="width:80px"><i style="width:100%"></i></div>
+<span class="num t-body-strong" style="width:16px;text-align:right">1</span>
+</div></div>
+</aside>
+</div>
+<p class="small muted">Titik adalah perkiraan tengah lokasi insiden tiap kelurahan (dibulatkan sekitar 100 m), bukan batas wilayah.</p>
+<section class="stack-sm" style="margin-top:16px">
+<h2 class="t-subtitle">Cara melapor lewat SIGAP</h2>
+<ol class="card grid-4 steps" style="gap:0;list-style:none;padding:0;margin:0"><li style="display:grid;gap:4px;align-content:start;padding:16px 20px;">
+<span class="badge outline num" style="width:24px;justify-content:center">1</span>
+<span class="t-body-strong" style="margin-top:6px">Masuk sebagai warga</span>
+<span class="muted">Daftar dengan email pribadi. Laporan tercatat atas namamu.</span></li><li style="display:grid;gap:4px;align-content:start;padding:16px 20px;border-left:1px solid var(--stroke);">
+<span class="badge outline num" style="width:24px;justify-content:center">2</span>
+<span class="t-body-strong" style="margin-top:6px">Kirim lokasi dan kondisi</span>
+<span class="muted">Lokasi diambil dari perangkat setelah kamu mengizinkannya. Tambahkan perkiraan jumlah korban.</span></li><li style="display:grid;gap:4px;align-content:start;padding:16px 20px;border-left:1px solid var(--stroke);">
+<span class="badge outline num" style="width:24px;justify-content:center">3</span>
+<span class="t-body-strong" style="margin-top:6px">Operator memverifikasi</span>
+<span class="muted">Laporan yang sama digabung, laporan palsu ditolak, lalu unit terdekat ditugaskan.</span></li><li style="display:grid;gap:4px;align-content:start;padding:16px 20px;border-left:1px solid var(--stroke);">
+<span class="badge outline num" style="width:24px;justify-content:center">4</span>
+<span class="t-body-strong" style="margin-top:6px">Pantau statusnya</span>
+<span class="muted">Kamu bisa melihat kapan laporan diterima, diverifikasi, dan unit dikirim.</span></li></ol>
+</section>
+</div>
+</main>
+<footer class="footer"><div class="container">
+<span>SIGAP Malang · Proyek akhir mata kuliah Basis Data, Binus University Malang</span>
+<span>Data di halaman ini adalah data contoh, bukan statistik resmi.</span>
+</div></footer>
+<style>@media (max-width:900px){.split{grid-template-columns:1fr!important}}</style>
+</body>
+</html>

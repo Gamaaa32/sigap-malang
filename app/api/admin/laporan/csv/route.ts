@@ -17,7 +17,7 @@ const KOLOM = [
   "menit_total",
 ] as const;
 
-/** GET /api/admin/laporan/csv?periode=30h|3b|12b — unduh data waktu respons per penugasan. */
+/** GET /api/admin/laporan/csv?periode=30h|3b|12b: unduh data waktu respons per penugasan. */
 export const GET = aksiAdmin(async ({ request }) => {
   const periode = periodeLaporanDari(new URL(request.url).searchParams.get("periode"));
   return new Response(buatCsv(KOLOM, await ambilBarisCsv(periode)), {

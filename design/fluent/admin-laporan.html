@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan waktu respons · SIGAP Malang</title>
+<meta name="description" content="SIGAP Malang — pelaporan dan koordinasi kecelakaan lalu lintas Kota Malang">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23f2b705'/%3E%3Cpath d='M3 12h4l2-5 4 10 2-5h6' fill='none' stroke='%23242424' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fluent.css">
+</head>
+<body class="">
+<header class="appbar">
+<a class="logo" href="admin-dispatch.html"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>SIGAP <small>Admin</small></a>
+<div class="spacer"></div>
+<span class="muted small hide-sm num">Selasa, 1 Des 2026 · 16.39 WIB</span>
+<span class="avatar" title="Rina Admin">RA</span>
+</header>
+<div class="shell">
+<nav class="navpane" aria-label="Navigasi admin">
+<a class="nav-item" href="admin-dispatch.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>Dispatch</a><a class="nav-item" href="admin-petugas.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19c.9-3 3.3-4.6 6.5-4.6s5.6 1.6 6.5 4.6"/><path d="M15.5 5.2a3.4 3.4 0 0 1 0 6.6M18 14.6c1.8.6 3 2.1 3.5 4.4"/></svg>Unit dan petugas</a><a class="nav-item" href="admin-laporan.html" aria-current="page"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/></svg>Laporan</a>
+<div class="nav-sep"></div>
+<a class="nav-item" href="index.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Peta publik</a>
+<div class="me">
+<span class="avatar">RA</span>
+<div style="min-width:0"><div class="t-body-strong">Rina Admin</div><div class="small muted mono" style="overflow:hidden;text-overflow:ellipsis">rina@admin.sigap.id</div></div>
+</div>
+<a class="nav-item" href="#"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="3.5"/><path d="m10.5 12.5 8-8M16 7l2.5 2.5M14 9l2 2"/></svg>Ganti kata sandi</a>
+<a class="nav-item" href="masuk.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg>Keluar</a>
+</nav>
+<main class="main"><div class="page-head" style="padding-top:0">
+<div class="stack-sm"><h1 class="t-title">Laporan waktu respons</h1><p class="muted">1 Nov – 1 Des 2026 · dari view <span class="mono">v_waktu_respons</span> · data contoh</p></div>
+<div class="hstack"><select class="select" style="width:170px"><option>30 hari terakhir</option><option>12 bulan</option></select><button class="btn"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Unduh CSV</button></div>
+</div>
+<section class="card grid-4" style="gap:0;margin-bottom:16px">
+<div class="stat"><div class="k">Median laporan → unit tiba</div><div class="v">15,0 <small>mnt</small></div></div>
+<div class="stat" style="border-left:1px solid var(--stroke)"><div class="k">Median laporan → ditugaskan</div><div class="v">4,0 <small>mnt</small></div></div>
+<div class="stat" style="border-left:1px solid var(--stroke)"><div class="k">Median waktu tempuh unit</div><div class="v">11,0 <small>mnt</small></div></div>
+<div class="stat" style="border-left:1px solid var(--stroke)"><div class="k">Insiden terverifikasi</div><div class="v">4</div></div>
+</section>
+<div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start" class="split">
+<section class="card card-pad stack-sm">
+<div class="between"><h2 class="t-section">Kecamatan paling lambat dijangkau</h2><a class="small" href="#">Lihat sebagai tabel</a></div>
+<p class="small muted">Median menit dari laporan masuk sampai unit tiba. Garis putus-putus: acuan 15 menit.</p>
+<div class="legend" style="margin:4px 0 8px"><span><i class="dot" style="color:var(--teal)"></i>Ambulans</span><span><i class="dot" style="color:#0f548c"></i>Polisi</span></div>
+<div><div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--stroke)">
+<span class="t-body-strong">Klojen</span>
+<div style="position:relative;display:grid;gap:4px"><div class="hstack" style="gap:8px"><div style="height:14px;width:30.0%;background:var(--teal);border-radius:2px"></div><span class="small num">9,0 mnt</span></div><div class="small muted" style="height:14px;line-height:14px">belum ada data</div>
+<span style="position:absolute;left:50%;top:-8px;bottom:-8px;border-left:1px dashed var(--text-4)"></span></div></div><div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--stroke)">
+<span class="t-body-strong">Lowokwaru</span>
+<div style="position:relative;display:grid;gap:4px"><div class="hstack" style="gap:8px"><div style="height:14px;width:43.3%;background:var(--teal);border-radius:2px"></div><span class="small num">13,0 mnt</span></div><div class="hstack" style="gap:8px"><div style="height:14px;width:50.0%;background:#0f548c;border-radius:2px"></div><span class="small num">15,0 mnt</span></div>
+<span style="position:absolute;left:50%;top:-8px;bottom:-8px;border-left:1px dashed var(--text-4)"></span></div></div><div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--stroke)">
+<span class="t-body-strong">Blimbing</span>
+<div style="position:relative;display:grid;gap:4px"><div class="small muted" style="height:14px;line-height:14px">belum ada data</div><div class="small muted" style="height:14px;line-height:14px">belum ada data</div>
+<span style="position:absolute;left:50%;top:-8px;bottom:-8px;border-left:1px dashed var(--text-4)"></span></div></div><div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--stroke)">
+<span class="t-body-strong">Sukun</span>
+<div style="position:relative;display:grid;gap:4px"><div class="hstack" style="gap:8px"><div style="height:14px;width:53.3%;background:var(--teal);border-radius:2px"></div><span class="small num">16,0 mnt</span></div><div class="hstack" style="gap:8px"><div style="height:14px;width:63.3%;background:#0f548c;border-radius:2px"></div><span class="small num">19,0 mnt</span></div>
+<span style="position:absolute;left:50%;top:-8px;bottom:-8px;border-left:1px dashed var(--text-4)"></span></div></div><div style="display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--stroke)">
+<span class="t-body-strong">Kedungkandang</span>
+<div style="position:relative;display:grid;gap:4px"><div class="small muted" style="height:14px;line-height:14px">belum ada data</div><div class="small muted" style="height:14px;line-height:14px">belum ada data</div>
+<span style="position:absolute;left:50%;top:-8px;bottom:-8px;border-left:1px dashed var(--text-4)"></span></div></div></div>
+</section>
+<section class="card card-pad stack-sm">
+<h2 class="t-section">Insiden per minggu</h2>
+<p class="small muted">8 minggu terakhir · minggu ini 0 insiden</p>
+<div style="display:grid;grid-template-columns:repeat(8,1fr);border-bottom:1px solid var(--stroke);margin-top:8px"><div style="display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px;height:160px">
+<div style="align-self:end;display:grid;justify-items:center;gap:4px;width:100%"><span class="small num">0</span><div style="width:60%;height:2px;background:var(--stroke);border-radius:2px 2px 0 0"></div></div>
+<span class="small muted">12 Okt</span></div><div style="display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px;height:160px">
+<div style="align-self:end;display:grid;justify-items:center;gap:4px;width:100%"><span class="small num">0</span><div style="width:60%;height:2px;background:var(--stroke);border-radius:2px 2px 0 0"></div></div>
+<span class="small muted">19 Okt</span></div><div style="display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px;height:160px">
+<div style="align-self:end;display:grid;justify-items:center;gap:4px;width:100%"><span class="small num">0</span><div style="width:60%;height:2px;background:var(--stroke);border-radius:2px 2px 0 0"></div></div>
+<span class="small muted">26 Okt</span></div><div style="display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px;height:160px">
+<div style="align-self:end;display:grid;justify-items:center;gap:4px;width:100%"><span class="small num">2</span><div style="width:60%;height:100px;background:var(--accent);border-radius:2px 2px 0 0"></div></div>
+<span class="small muted">2 Nov</span></div><div style="display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px;height:160px">
+<div style="align-self:end;display:grid;justify-items:center;gap:4px;width:100%"><span class="small num">1</span><div style="width:60%;height:50px;background:var(--accent);border-radius:2px 2px 0 0"></div></div>
+<span class="small muted">9 Nov</span></div><div style="display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px;height:160px">
+<div style="align-self:end;display:grid;justify-items:center;gap:4px;width:100%"><span class="small num">0</span><div style="width:60%;height:2px;background:var(--stroke);border-radius:2px 2px 0 0"></div></div>
+<span class="small muted">16 Nov</span></div><div style="display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px;height:160px">
+<div style="align-self:end;display:grid;justify-items:center;gap:4px;width:100%"><span class="small num">1</span><div style="width:60%;height:50px;background:var(--accent);border-radius:2px 2px 0 0"></div></div>
+<span class="small muted">23 Nov</span></div><div style="display:grid;grid-template-rows:1fr auto;justify-items:center;gap:6px;height:160px">
+<div style="align-self:end;display:grid;justify-items:center;gap:4px;width:100%"><span class="small num">0</span><div style="width:60%;height:2px;background:var(--stroke);border-radius:2px 2px 0 0"></div></div>
+<span class="small muted">30 Nov</span></div></div>
+</section>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px;align-items:start" class="split">
+<section class="card" style="overflow:auto">
+<div class="card-head"><h2 class="t-section">Per instansi</h2></div>
+<table class="table"><thead><tr><th>Instansi</th><th>Penugasan</th><th>Median tiba</th><th>Terlama</th><th>Dibatalkan</th></tr></thead><tbody><tr><td class="t-body-strong">Polresta Malang Kota</td><td class="num">3</td><td class="num">17,0 mnt</td><td class="num">19,0 mnt</td><td class="num">0</td></tr><tr><td class="t-body-strong">PSC 119 Kota Malang</td><td class="num">2</td><td class="num">11,0 mnt</td><td class="num">13,0 mnt</td><td class="num">0</td></tr><tr><td class="t-body-strong">Ambulans Relawan A</td><td class="num">1</td><td class="num">16,0 mnt</td><td class="num">16,0 mnt</td><td class="num">0</td></tr><tr><td class="t-body-strong">Ambulans Relawan B</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">0</td></tr></tbody></table>
+</section>
+<section class="card">
+<div class="card-head"><h2 class="t-section">Titik rawan</h2><a class="small" href="index.html">Buka peta</a></div>
+<div class="list">
+<div class="row"><div class="grow"><span class="t-body-strong">Dinoyo</span> <span class="muted small">· Lowokwaru</span></div><span class="num">1</span></div>
+<div class="row"><div class="grow"><span class="t-body-strong">Kauman</span> <span class="muted small">· Klojen</span></div><span class="num">1</span></div>
+<div class="row"><div class="grow"><span class="t-body-strong">Sukun</span> <span class="muted small">· Sukun</span></div><span class="num">1</span></div>
+</div>
+</section>
+</div>
+<style>@media (max-width:1100px){.split{grid-template-columns:1fr!important}}</style></main>
+</div>
+</body>
+</html>

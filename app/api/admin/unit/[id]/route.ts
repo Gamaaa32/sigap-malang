@@ -5,7 +5,7 @@ import { query } from "@/lib/db";
 
 const skema = z.object({ aktif: z.boolean({ error: "Nilai aktif tidak valid." }) });
 
-/** PATCH /api/admin/unit/[id] — tersedia ↔ nonaktif. Status 'bertugas' hanya diatur trigger penugasan. */
+/** PATCH /api/admin/unit/[id]: tersedia ↔ nonaktif. Status 'bertugas' hanya diatur trigger penugasan. */
 export const PATCH = aksiAdmin(async ({ request, params }) => {
   const id = idDari(params);
   if (!id) return json({ pesan: "Unit tidak ditemukan." }, 404);

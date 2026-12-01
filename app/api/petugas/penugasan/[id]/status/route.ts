@@ -10,7 +10,7 @@ const skema = z.object({
 });
 
 /**
- * PATCH /api/petugas/penugasan/[id]/status — petugas memajukan status penugasan unitnya.
+ * PATCH /api/petugas/penugasan/[id]/status: petugas memajukan status penugasan unitnya.
  * Urutan status, pengisian waktu, riwayat, dan status unit dikerjakan trigger
  * (validasi_status_penugasan, setelah_status_penugasan). Aplikasi hanya UPDATE status.
  */

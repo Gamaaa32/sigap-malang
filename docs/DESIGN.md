@@ -1,71 +1,94 @@
-# Desain — SIGAP Malang
+# Desain SIGAP Malang
 
-Gaya: rambu lalu lintas. Hitam pekat dan kuning untuk identitas; merah, oranye, dan hijau khusus untuk status dan keparahan, selalu disertai label teks. Semua pasangan warna di bawah sudah dicek lolos kontras WCAG AA.
+Gaya: Microsoft Fluent 2 dengan permukaan kaca (acrylic). Abu netral, hitam arang untuk aksi utama, dan kuning SIGAP yang dipakai hemat: logo, garis penanda tab atau menu aktif, sorotan baris terpilih, grafik, dan peringatan darurat 112. Status selalu disertai label teks, tidak dibedakan dengan warna saja.
 
-Sumber visual: kanvas desain interaktif dan file `design/screens/*.dc.html`. File `.dc.html` memakai sintaks template kanvas (`{{...}}`, `<sc-for>`, `<sc-if>`), jadi bacalah sebagai referensi markup, ukuran, warna, dan copy, lalu bangun ulang dengan React + Tailwind.
+Sumber visual: mockup statis di `design/fluent/*.html` (buka `design/fluent/README.html`). Seluruh token dan kelas komponen ada di `design/fluent/assets/fluent.css` dan sudah diterjemahkan ke `app/globals.css`. Mockup lama di `design/screens/*.dc.html` tidak dipakai lagi untuk tampilan, hanya sebagai arsip copy.
 
-## Token warna
+## Token warna (`app/globals.css`, blok `@theme`)
 
 | Token | Hex | Pemakaian |
 | --- | --- | --- |
-| `ink` | `#14181F` | teks utama, header gelap, tombol utama |
-| `kuning` | `#FFC72C` | aksen merek, teks tombol utama di atas `ink`, banner 112 |
-| `latar` | `#F5F4EF` | latar halaman |
-| `permukaan` | `#FFFFFF` | kartu |
-| `redup` | `#5B6370` | teks sekunder (lolos di putih dan `latar`) |
-| `garis` | `#C9C6BC` / `#E2DFD6` | border input / pemisah |
-| `fokus` | `#1E4FD8` | link dan cincin fokus |
-| `ambulans` | `#0E7490` (latar chip `#CFFAFE`) | header dan chip ambulans |
-| `polisi` | `#1E40AF` (latar chip `#DBEAFE`) | header dan chip polisi |
-| `berat` | `#B42318` (latar `#FEE4E2`) | keparahan berat, error |
-| `sedang` | `#93370D` teks, `#B54708` titik (latar `#FEF0C7`) | keparahan sedang, status bertugas |
-| `ringan` | `#3F6212` (latar `#ECFCCB`) | keparahan ringan |
-| `tersedia` | `#067647` (latar `#DCFAE6`) | unit tersedia, sukses |
-| `bertugas-peta` | `#5B6370` | latar penanda unit bertugas di peta (teks putih 6.06:1) |
-| `nonaktif` | `#8E8A80` | hanya untuk titik/elemen tanpa teks (putih di atasnya hanya 3.44:1) |
+| `ink` | `#1F1F1F` | tombol utama, segmen terpilih |
+| `teks` / `teks-2` | `#242424` / `#424242` | teks utama / teks tab dan menu |
+| `redup` | `#616161` | teks sekunder, label statistik |
+| `latar` | `#F4F4F2` | latar halaman, ditambah gradasi kuning sangat halus |
+| `permukaan`, `permukaan-2`, `permukaan-3` | `#FFFFFF`, `#FAFAFA`, `#F0F0F0` | kartu, kotak angka, latar badge netral |
+| `garis` / `garis-lembut` | `#D1D1D1` / `#E0E0E0` | border input dan tombol / pemisah |
+| `kuning` | `#F2B705` | logo, indikator aktif, bar grafik |
+| `kuning-teks` | `#7A5300` | link, teks di atas kuning muda |
+| `terpilih` | `#FFF6D6` | baris atau pilihan yang sedang dipilih |
+| `ambulans` | `#00666D` (latar `#E6F5F6`) | badge dan penanda ambulans |
+| `polisi` | `#0F548C` (latar `#EBF3FC`) | badge dan penanda polisi |
+| `berat` | `#C50F1F` (latar `#FDF3F4`) | keparahan berat, error, label insiden |
+| `sedang` | `#BC4B09` (latar `#FFF9F5`) | keparahan sedang, status bertugas |
+| `ringan` / `tersedia` | `#107C10` (latar `#F1FAF1`) | keparahan ringan, unit tersedia, sukses |
+| `bertugas-peta` | `#616161` | penanda unit yang sedang bertugas |
 
-## Tipografi (Google Fonts)
+## Tipografi
 
-| Peran | Font | Aturan |
+Tanpa Google Fonts. Urutan font: Segoe UI Variable, Segoe UI, lalu Selawik (font cadangan resmi Microsoft, lisensi OFL, di `public/fonts`), lalu font sistem.
+
+| Kelas | Ukuran | Pemakaian |
 | --- | --- | --- |
-| Judul | Archivo, `font-stretch` 75–85%, berat 800–900, huruf kapital | H1 halaman 40–64 px, judul kartu 20–28 px |
-| Isi | Public Sans 400–800 | dasar 16 px (15 px di dashboard admin), tinggi baris 1.45–1.5 |
-| Kode dan waktu | JetBrains Mono 500/700 | kode insiden, plat, jam, email petugas |
+| `t-display` | 600, 32/40 px (26 px di HP) | judul halaman publik dan warga |
+| `t-title` | 600, 24/32 px | judul halaman admin dan petugas |
+| `t-subtitle` | 600, 20/28 px | judul bagian |
+| `t-section` | 600, 16/22 px | judul kartu |
+| dasar | 400, 14/20 px | isi |
+| `t-caption`, `hint` | 12/16 px | keterangan |
+| `font-mono` | Cascadia Mono, Consolas | kode insiden, kode unit, jam, email |
 
-## Komponen
+Judul memakai huruf kalimat (sentence case), bukan huruf kapital semua.
 
-- Tombol utama: latar `ink`, teks `kuning`, Archivo kapital, tinggi 50–60 px, radius 12–14 px.
-- Tombol sekunder: putih, border `garis` 1.5 px. Tombol bahaya: teks `berat` tanpa latar.
-- Chip status: pil, teks 12 px tebal, pasangan warna dari tabel token.
-- Kartu: radius 14–18 px, latar putih di atas `latar`, tanpa bayangan berat.
-- Stepper status penugasan: 4 segmen (`ditugaskan`, `berangkat`, `di lokasi`, `selesai`) dengan label dan jam.
-- Menu bawah HP: 3–4 item, ikon garis + label, tinggi 56 px.
-- Ikon: SVG garis (stroke 2). Tanpa emoji.
-- Fokus: outline 3 px `fokus`, offset 2 px. Hormati `prefers-reduced-motion`.
+## Komponen (`@layer components` di `app/globals.css`)
+
+- `appbar`: header kaca setinggi 48 px, menempel di atas.
+- `tab`: TabList dengan garis bawah kuning untuk halaman aktif (publik dan warga).
+- `nav-item`: NavPane admin dengan indikator kuning di kiri.
+- `m-tab`: tab bar bawah HP dengan indikator kuning di atas (warga dan petugas).
+- `btn`, `btn-primer`, `btn-halus`, `btn-bahaya`, `btn-lg`: radius 4 px. Tambahkan `btn-44` agar target sentuh minimal 44 px.
+- `input` (+ `input-44`), `label`, `wajib`, `hint`: input bergaris bawah gelap saat fokus.
+- `seg`: tombol segmen (periode, tab data master).
+- `chip`: pilihan jenis kejadian.
+- `kartu`, `kartu-kepala`: kartu kaca radius 8 px.
+- `pesan` + `pesan-darurat`, `pesan-info`, `pesan-bahaya`, `pesan-peringatan`, `pesan-sukses`: kotak pesan dengan ikon.
+- `badge` + `badge-kuning`, `badge-biru`, `badge-teal`, `badge-gelap`, `badge-ok`, `badge-peringatan`, `badge-bahaya`, `badge-garis`: badge kotak kecil radius 4 px, bukan pil.
+- `stat-k`, `stat-v`: statistik dalam satu panel dengan pemisah vertikal.
+- `tabel`, `bar`, `kaca`, `kaca-bening`, `logo-mark`.
+- Komponen React bersama di `components/ui.tsx`: `Ikon`, `LogoSigap`, `TandaSigap`, `PesanDarurat`, `Pesan`, `Footer`, `Avatar`.
+- Ikon: SVG garis, stroke 1.5. Tanpa emoji.
+- Fokus: outline 2 px warna teks, offset 1 px. Hormati `prefers-reduced-motion`.
 
 ## Layar dan route
 
-| File desain | Route | Role |
+| Mockup | Route | Role |
 | --- | --- | --- |
-| `Main.dc.html` | `/masuk`, `/daftar` | semua |
-| `Publik-Peta.dc.html` | `/` | publik |
-| `M-User-Lapor.dc.html` | `/lapor`, `/laporanku` | user |
-| `Admin-Dispatch.dc.html` | `/admin` | admin |
-| `Admin-Petugas.dc.html` | `/admin/petugas`, `/admin/unit` | admin |
-| `Admin-Laporan.dc.html` | `/admin/laporan` | admin |
-| `M-Ambulans-Beranda.dc.html`, `M-Polisi-Beranda.dc.html` | `/petugas`, `/petugas/riwayat`, `/petugas/akun` | ambulans, polisi |
-| `M-Ambulans.dc.html`, `M-Polisi.dc.html` | `/petugas/tugas` | ambulans, polisi |
-| `M-Ambulans-Notif.dc.html`, `M-Polisi-Notif.dc.html` | (notifikasi sistem, isi dari service worker) | ambulans, polisi |
+| `masuk.html`, `daftar.html` | `/masuk`, `/daftar` | semua |
+| `berhasil-masuk.html` | transisi setelah masuk | semua |
+| `index.html` | `/` | publik |
+| `warga-lapor.html`, `warga-laporanku.html`, `warga-akun.html` | `/lapor`, `/laporanku`, `/akun` | user |
+| `admin-dispatch.html` | `/admin` | admin |
+| `admin-petugas.html`, `admin-unit.html` | `/admin/petugas`, `/admin/unit` | admin |
+| `admin-laporan.html` | `/admin/laporan` | admin |
+| `petugas-beranda.html`, `petugas-tugas.html`, `petugas-riwayat.html` | `/petugas`, `/petugas/tugas`, `/petugas/riwayat`, `/petugas/akun` | ambulans, polisi |
 
-Layar polisi dan ambulans memakai komponen yang sama; yang berbeda hanya warna header (`polisi` / `ambulans`), label role, dan pemilihan rumah sakit (khusus ambulans).
+Layar polisi dan ambulans memakai komponen yang sama; yang berbeda hanya badge peran dan pemilihan rumah sakit (khusus ambulans).
+
+## Globe
+
+Halaman masuk dan daftar menampilkan globe titik berputar di belakang kartu kaca (`components/auth/Globe.tsx`, canvas 2D tanpa library, data daratan Natural Earth di `lib/globe-titik.ts`). Setelah berhasil masuk, globe berputar lalu zoom ke Kota Malang sebelum beranda sesuai peran terbuka. Globe berhenti saat tab tidak aktif dan diam bila `prefers-reduced-motion`.
 
 ## Peta
 
-`design/assets/peta-malang.svg` hanya ilustrasi. Implementasi memakai Leaflet + tile OpenStreetMap dengan atribusi "© OpenStreetMap contributors". Penanda: laporan baru = belah ketupat kuning bergaris hitam; insiden = label merah; ambulans = lingkaran `ambulans` berhuruf A; polisi = lingkaran `fokus` berhuruf P; unit bertugas = abu `bertugas-peta`; rumah sakit = kotak putih bergaris merah dengan tanda +.
+Leaflet + tile OpenStreetMap dengan atribusi "© OpenStreetMap contributors". Kontrol zoom dan legenda memakai gaya kaca. Penanda: laporan baru = belah ketupat kuning bergaris gelap; insiden = label merah berhuruf mono; ambulans = lingkaran teal berhuruf A; polisi = lingkaran biru berhuruf P; unit bertugas = abu; rumah sakit = kotak putih bergaris merah dengan tanda +; titik terpilih diberi cincin kuning.
 
 ## Copy penting
 
-- Banner warga: "Ada korban dan butuh pertolongan sekarang? Telepon 112."
+- Peringatan warga: "Ada korban dan butuh pertolongan sekarang? Telepon 112."
 - Daftar dengan domain petugas: "Domain ini khusus petugas. Akun petugas hanya dibuat oleh admin SIGAP, tidak bisa daftar sendiri."
-- Lokasi petugas: "Lokasi hanya terkirim selama halaman SIGAP terbuka."
+- Lokasi petugas: "Lokasi hanya terkirim selama SIGAP terbuka."
 - Saran unit: "Jarak garis lurus dari fungsi cari_unit_terdekat(). Keputusan akhir tetap di operator."
+
+## Gaya tulisan
+
+Hindari tanda pisah panjang (em dash) dan titik tengah sebagai pemisah di teks antarmuka. Pakai koma, titik dua, kurung, atau pisahkan menjadi elemen sendiri. Rentang ditulis dengan kata "sampai".

@@ -4,10 +4,10 @@ export const DAFTAR_ROLE = ["admin", "polisi", "ambulans", "user"] as const;
 export type Role = (typeof DAFTAR_ROLE)[number];
 
 export const LABEL_ROLE: Record<Role, string> = {
-  admin: "ADMIN",
-  polisi: "POLISI",
-  ambulans: "AMBULANS",
-  user: "WARGA",
+  admin: "Admin",
+  polisi: "Polisi",
+  ambulans: "Ambulans",
+  user: "Warga",
 };
 
 /** Halaman utama tiap role setelah masuk (docs/ARSITEKTUR.md). */

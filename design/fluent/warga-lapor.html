@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lapor · SIGAP Malang</title>
+<meta name="description" content="SIGAP Malang — pelaporan dan koordinasi kecelakaan lalu lintas Kota Malang">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23f2b705'/%3E%3Cpath d='M3 12h4l2-5 4 10 2-5h6' fill='none' stroke='%23242424' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fluent.css">
+</head>
+<body class="">
+<header class="appbar">
+<a class="logo" href="index.html"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>SIGAP <small>Kota Malang</small></a>
+<nav class="tabs" aria-label="Navigasi utama"><a class="tab" href="index.html"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>Peta titik rawan</a><a class="tab" href="warga-lapor.html" aria-current="page"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Lapor</a><a class="tab" href="warga-laporanku.html"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Laporanku</a></nav>
+<div class="spacer"></div>
+<a class="btn subtle hide-sm" href="tel:112"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg>Darurat 112</a>
+<a class="avatar" href="warga-akun.html" title="Akun Andi Wijaya">AW</a>
+</header>
+<main class="container" style="max-width:1080px">
+<div class="page-head"><div class="stack-sm"><h1 class="t-display">Laporkan kecelakaan</h1><p class="muted">Isi seperlunya. Operator akan menghubungimu bila butuh detail.</p></div></div>
+<div class="stack">
+<div class="messagebar emergency"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg><span><strong>Ada korban?</strong> Telepon <a href="tel:112"><strong>112</strong></a> dulu. Laporan ini membantu koordinasi unit.</span></div>
+<div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start" class="split">
+<section class="card card-pad stack">
+<div class="between"><h2 class="t-section">Lokasi kejadian</h2><button class="btn"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Ubah titik</button></div>
+<div class="map" style="height:340px">
+<div class="zoom"><button aria-label="Perbesar">+</button><button aria-label="Perkecil">−</button></div>
+<svg viewBox="0 0 24 24" style="position:absolute;left:50%;top:50%;width:36px;height:36px;transform:translate(-50%,-90%)" aria-label="Titik lokasi"><path d="M12 22s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12z" fill="#c50f1f" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
+<span class="attrib">Leaflet · © OpenStreetMap</span>
+</div>
+<div class="messagebar warn"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><span>Izin lokasi ditolak. Tekan <strong>Ubah titik</strong> lalu geser penanda ke lokasi kejadian, atau <a href="#">coba ambil lokasi lagi</a>.</span></div>
+</section>
+<section class="card card-pad">
+<form class="stack" onsubmit="return false">
+<fieldset class="field" style="border:0;padding:0;margin:0"><legend class="label" style="margin-bottom:8px">Apa yang terjadi?<span class="req">*</span></legend><div class="chips"><button class="chip" aria-pressed="true">Tabrakan antarkendaraan</button><button class="chip" aria-pressed="false">Menabrak pejalan kaki</button><button class="chip" aria-pressed="false">Tabrak lari</button><button class="chip" aria-pressed="false">Kecelakaan kendaraan tunggal</button><button class="chip" aria-pressed="false">Kecelakaan ringan tanpa korban luka</button><button class="chip" aria-pressed="false">Tidak yakin</button></div></fieldset>
+<div class="between" style="padding:12px 0;border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)">
+<div><div class="label">Perkiraan jumlah korban</div><div class="hint">Isi 0 jika tidak ada yang terluka</div></div>
+<div class="stepper"><button aria-label="Kurangi">−</button><output class="num">0</output><button aria-label="Tambah">+</button></div>
+</div>
+<div class="field"><label class="label" for="ket">Keterangan singkat</label><textarea class="textarea" id="ket" placeholder="Contoh: motor dan mobil bertabrakan di depan kampus, satu orang belum sadar."></textarea><div class="hint" style="text-align:right">0/500</div></div>
+<button class="btn primary lg block">Kirim laporan</button>
+<p class="hint">Dengan mengirim, kamu menyatakan laporan ini benar. Laporan palsu akan ditolak operator.</p>
+</form>
+</section>
+</div>
+</div>
+</main>
+<footer class="footer"><div class="container">
+<span>SIGAP Malang · Proyek akhir mata kuliah Basis Data, Binus University Malang</span>
+<span>Data di halaman ini adalah data contoh, bukan statistik resmi.</span>
+</div></footer>
+<style>@media (max-width:900px){.split{grid-template-columns:1fr!important}}</style>
+</body>
+</html>

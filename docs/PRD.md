@@ -1,6 +1,6 @@
-# PRD — SIGAP Malang
+# PRD SIGAP Malang
 
-Versi 1.0 · 22 November 2026
+Versi 1.0, 22 November 2026
 
 ## 1. Ringkasan
 
@@ -29,7 +29,7 @@ Angka pendukung pada usulan (433 kejadian kecelakaan di Kota Malang pada 2023, k
 
 | Aktor | Cara mendapat akun | Email | Halaman utama |
 | --- | --- | --- | --- |
-| Publik (tanpa login) | — | — | `/` peta titik rawan |
+| Publik (tanpa login) | tidak ada | tidak ada | `/` peta titik rawan |
 | Warga (`user`) | Daftar sendiri (email/password atau Google) | domain bebas, selain `*.sigap.id` | `/lapor` |
 | Admin | Dibuat lewat seeder / admin lain | `@admin.sigap.id` | `/admin` |
 | Polisi | Dibuat admin | `@polisi.sigap.id` | `/petugas` |
@@ -83,7 +83,7 @@ Satu halaman login untuk semua aktor. Setelah login, server membaca role dari ta
 ### F6. Notifikasi darurat (Web Push)
 - Petugas mengizinkan notifikasi; langganan disimpan di `langganan_notifikasi` per perangkat.
 - Saat penugasan dibuat, server mengirim Web Push ke semua perangkat aktif milik petugas unit tersebut.
-- Isi: judul "TUGAS DARURAT · <KEPARAHAN> · <kode insiden>", ringkasan, aksi "Buka tugas" dan "Lihat rute". Pakai `requireInteraction` agar notifikasi tidak hilang sendiri di perangkat yang mendukung.
+- Isi: judul "Tugas darurat <kode insiden>, <keparahan>", ringkasan, aksi "Buka tugas" dan "Lihat rute". Pakai `requireInteraction` agar notifikasi tidak hilang sendiri di perangkat yang mendukung.
 - Langganan yang gagal permanen (HTTP 404/410) ditandai `aktif = false`.
 
 ### F7. Data master (admin)

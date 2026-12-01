@@ -18,7 +18,7 @@ const skemaDaftar = z.object({
 const BATAS_AKUN_BARU_MS = 10 * 60 * 1000;
 
 /**
- * POST /api/daftar — pendaftaran warga. Akun Firebase dibuat di klien,
+ * POST /api/daftar: pendaftaran warga. Akun Firebase dibuat di klien,
  * server memverifikasi token lalu menambah baris users dengan role 'user' (selalu).
  */
 export const POST = aman(async (request: Request) => {

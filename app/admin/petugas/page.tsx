@@ -5,7 +5,7 @@ import { KepalaMaster } from "@/components/admin/TabMaster";
 import { requireRole } from "@/lib/auth";
 import { ambilAkun, ambilUnitMaster } from "@/lib/queries/master";
 
-export const metadata: Metadata = { title: "Akun petugas · SIGAP Malang" };
+export const metadata: Metadata = { title: "Akun petugas | SIGAP Malang" };
 
 async function Isi() {
   const admin = await requireRole("admin");
@@ -21,7 +21,7 @@ async function Isi() {
 
 export default function AkunPetugasAdminPage() {
   return (
-    <main className="flex min-w-0 flex-col gap-5 p-4 sm:p-6">
+    <main className="flex min-w-0 flex-col gap-4">
       <KepalaMaster aktif="akun" />
       <Suspense fallback={<p className="text-redup">Memuat akun…</p>}>
         <Isi />

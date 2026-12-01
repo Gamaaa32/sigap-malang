@@ -16,16 +16,16 @@ type Props = {
 };
 
 function ikon(t: TitikRawan, maks: number, dipilih: boolean) {
-  const d = Math.round(28 + (t.jumlah_insiden / Math.max(maks, 1)) * 28);
+  const d = Math.round(28 + (t.jumlah_insiden / Math.max(maks, 1)) * 16);
   const { warna } = tingkatRawan(t.jumlah_insiden);
   const bayangan = dipilih
-    ? "box-shadow:0 0 0 4px #14181F,0 6px 16px rgba(20,24,31,.35);"
-    : "box-shadow:0 2px 6px rgba(20,24,31,.25);";
+    ? "box-shadow:0 0 0 2px #fff,0 0 0 5px #F2B705,0 2px 4px rgba(0,0,0,.24);"
+    : "box-shadow:0 0 0 2px #fff,0 2px 4px rgba(0,0,0,.24);";
   return L.divIcon({
     className: "sigap-penanda",
     iconSize: [d, d],
     iconAnchor: [d / 2, d / 2],
-    html: `<span style="display:flex;align-items:center;justify-content:center;width:${d}px;height:${d}px;border-radius:50%;border:3px solid #fff;background:${warna};color:#fff;font:800 13px/1 'Public Sans',system-ui,sans-serif;${bayangan}">${t.jumlah_insiden}</span>`,
+    html: `<span style="display:flex;align-items:center;justify-content:center;width:${d}px;height:${d}px;border-radius:50%;background:${warna};color:#fff;font:600 12px/1 'Segoe UI',Selawik,system-ui,sans-serif;${bayangan}">${t.jumlah_insiden}</span>`,
   });
 }
 

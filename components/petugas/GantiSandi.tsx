@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FormGantiSandi } from "@/components/FormGantiSandi";
+import { Ikon } from "@/components/ui";
 
 /** Ganti kata sandi dari halaman Akun petugas (form yang sama dengan /ganti-sandi). */
 export function GantiSandi({ email }: { email: string }) {
@@ -12,7 +13,7 @@ export function GantiSandi({ email }: { email: string }) {
 
   if (buka) {
     return (
-      <div className="rounded-2xl border-[1.5px] border-garis-lembut p-3.5">
+      <div className="rounded-md border border-garis-lembut bg-permukaan-2 p-4">
         <FormGantiSandi
           email={email}
           onBatal={() => setBuka(false)}
@@ -31,7 +32,7 @@ export function GantiSandi({ email }: { email: string }) {
   return (
     <div className="flex flex-col gap-2">
       {berhasil && (
-        <p role="status" className="rounded-[10px] bg-tersedia-latar px-3.5 py-3 text-sm text-tersedia">
+        <p role="status" className="pesan pesan-sukses">
           Kata sandi berhasil diganti.
         </p>
       )}
@@ -41,8 +42,9 @@ export function GantiSandi({ email }: { email: string }) {
           setBerhasil(false);
           setBuka(true);
         }}
-        className="min-h-12 rounded-xl border-[1.5px] border-garis bg-permukaan font-bold text-ink hover:border-ink"
+        className="btn btn-44 w-full"
       >
+        <Ikon nama="kunci" ukuran={16} />
         Ganti kata sandi
       </button>
     </div>

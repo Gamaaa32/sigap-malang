@@ -1,4 +1,4 @@
-# Database — SIGAP Malang
+# Database SIGAP Malang
 
 PostgreSQL 14+ (diuji di PostgreSQL 16). Sumber kebenaran: `db/01_schema.sql` dan `db/02_logic.sql`. Hasil uji: `db/hasil_uji_postgres16.txt`.
 
@@ -77,9 +77,9 @@ erDiagram
 - `insiden_per_minggu(p_minggu)`: jumlah insiden per minggu (Senin-Minggu, WIB); minggu kosong muncul sebagai 0.
 
 **View**
-- `v_waktu_respons`: per penugasan — menit dispatch, tempuh, total.
-- `v_ringkasan_waktu_respons`: per kecamatan dan jenis unit — jumlah, rata-rata, median (`PERCENTILE_CONT`), terlama.
-- `v_titik_rawan`: per kelurahan — jumlah insiden, berat, korban, titik tengah. Tanpa data pelapor.
+- `v_waktu_respons`: per penugasan: menit dispatch, tempuh, total.
+- `v_ringkasan_waktu_respons`: per kecamatan dan jenis unit: jumlah, rata-rata, median (`PERCENTILE_CONT`), terlama.
+- `v_titik_rawan`: per kelurahan: jumlah insiden, berat, korban, titik tengah. Tanpa data pelapor.
 - `v_penugasan_aktif`: untuk dashboard admin dan petugas.
 
 ## Data contoh (`03_seed.sql`)
@@ -95,4 +95,4 @@ jenis_kejadian_id INT REFERENCES jenis_kejadian(id),   -- NULL = "Tidak yakin"
 perkiraan_korban  SMALLINT CHECK (perkiraan_korban >= 0)
 ```
 
-Uji tambahan ada di `db/04_uji.sql` bagian 12–20.
+Uji tambahan ada di `db/04_uji.sql` bagian 12 sampai 20.

@@ -21,7 +21,7 @@ const skema = z.object({
 });
 
 /**
- * POST /api/admin/penugasan — tugaskan satu atau beberapa unit ke insiden.
+ * POST /api/admin/penugasan: tugaskan satu atau beberapa unit ke insiden.
  * Satu transaksi: semua unit berhasil ditugaskan atau tidak sama sekali.
  * Validasi unit tersedia (dengan row lock), status unit, riwayat, dan status insiden
  * dikerjakan trigger validasi_penugasan_baru dan setelah_status_penugasan.

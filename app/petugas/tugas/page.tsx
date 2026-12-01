@@ -5,7 +5,7 @@ import { PanelTugas } from "@/components/petugas/PanelTugas";
 import { requireRole } from "@/lib/auth";
 import { ambilRsTerdekat, ambilTugasAktif, ambilTugasBaruSelesai, ambilUnit } from "@/lib/queries/petugas";
 
-export const metadata: Metadata = { title: "Tugas · SIGAP Malang" };
+export const metadata: Metadata = { title: "Tugas | SIGAP Malang" };
 
 async function Isi() {
   const petugas = await requireRole("polisi", "ambulans");
@@ -28,16 +28,17 @@ async function Isi() {
 
   const selesai = await ambilTugasBaruSelesai(unitId);
   return (
-    <main className="flex flex-col gap-3.5 px-4 py-4">
-      <div role="status" className="flex flex-col gap-1.5 rounded-2xl bg-tersedia-latar p-4 text-[#054F31]">
-        <strong className="font-judul text-[24px] leading-tight uppercase [font-stretch:80%]">Tidak ada tugas aktif</strong>
-        <span className="text-[15px]">
+    <main className="flex flex-col gap-3 p-4">
+      <h1 className="t-title mt-1">Tugas</h1>
+      <div role="status" className="pesan pesan-sukses">
+        <span>
+          <strong className="block">Tidak ada tugas aktif</strong>
           {selesai
             ? `${selesai.kode_insiden} selesai${selesai.rumah_sakit ? `. Pasien diserahkan ke ${selesai.rumah_sakit}` : " dan lokasi sudah aman"}. Unit kembali tersedia untuk ditugaskan.`
             : "Tugas baru akan muncul di sini setelah admin menugaskan unitmu."}
         </span>
       </div>
-      <Link href="/petugas/riwayat" className="flex min-h-12 items-center justify-center rounded-xl border-[1.5px] border-garis bg-permukaan font-bold text-ink no-underline">
+      <Link href="/petugas/riwayat" className="btn btn-44 w-full">
         Lihat riwayat tugas
       </Link>
     </main>
@@ -46,7 +47,7 @@ async function Isi() {
 
 export default function TugasPage() {
   return (
-    <Suspense fallback={<p className="px-4 py-5 text-redup">Memuat tugas…</p>}>
+    <Suspense fallback={<p className="p-4 text-redup">Memuat tugas…</p>}>
       <Isi />
     </Suspense>
   );

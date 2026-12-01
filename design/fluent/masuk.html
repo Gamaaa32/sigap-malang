@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk · SIGAP Malang</title>
+<meta name="description" content="SIGAP Malang — pelaporan dan koordinasi kecelakaan lalu lintas Kota Malang">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23f2b705'/%3E%3Cpath d='M3 12h4l2-5 4 10 2-5h6' fill='none' stroke='%23242424' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fluent.css">
+</head>
+<body class="">
+<div class="globe-bg" aria-hidden="true"><canvas id="globe"></canvas></div>
+<main class="auth-main" style="min-height:100dvh;display:grid;place-items:center;padding:32px 16px">
+<div style="width:100%;max-width:440px" class="stack">
+<section class="card auth-card" style="padding:36px 40px 32px">
+<a class="logo" href="index.html" style="margin-bottom:20px"><span class="logo-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>SIGAP <small>Kota Malang</small></a>
+<h1 class="t-title" style="margin-top:20px">Masuk</h1>
+<p class="muted" style="margin:4px 0 20px">Satu halaman masuk untuk warga, petugas, dan admin.</p>
+<form class="stack" onsubmit="location.href='berhasil-masuk.html';return false"><div class="field"><label class="label" for="e">Email</label><input class="input" id="e" type="email" placeholder="nama@contoh.com" autocomplete="email"></div>
+<div class="field"><div class="between"><label class="label" for="p">Kata sandi</label><a class="small" href="#">Lupa kata sandi?</a></div><input class="input" id="p" type="password" autocomplete="current-password"></div>
+<p class="hint">Peranmu (warga, polisi, ambulans, atau admin) dikenali otomatis dari akunmu.</p>
+<button class="btn primary lg block">Masuk</button>
+<div class="hstack" style="gap:12px"><hr class="divider" style="flex:1"><span class="small muted">atau, khusus warga</span><hr class="divider" style="flex:1"></div>
+<button class="btn lg block"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke:none"><path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 0 0 0 9.2z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3.1 7.4L6.4 10C7.2 7.7 9.4 6 12 6z"/></svg>Masuk dengan Google</button>
+<p class="hint">Akun polisi, ambulans, dan admin dibuat oleh admin SIGAP. Email petugas memakai domain <span class="mono">@polisi.sigap.id</span>, <span class="mono">@ambulans.sigap.id</span>, atau <span class="mono">@admin.sigap.id</span>.</p></form>
+</section>
+<p style="text-align:center">Belum punya akun? <a href="daftar.html">Buat akun warga</a></p>
+<div class="messagebar emergency"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></svg><span><strong>Ada korban?</strong> Telepon <a href="tel:112"><strong>112</strong></a> dulu. Laporan ini membantu koordinasi unit.</span></div>
+<p style="text-align:center"><a href="index.html"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg> Lihat peta titik rawan tanpa masuk</a></p>
+</div>
+</main>
+<style>.logo .ic{vertical-align:-3px} a .ic.sm{vertical-align:-3px}</style>
+<script src="assets/globe-dots.js"></script><script src="assets/globe.js"></script>
+<script>SigapGlobe(document.getElementById('globe'), { start: 70, tilt: -10 });</script>
+</body>
+</html>

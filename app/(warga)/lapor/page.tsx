@@ -4,7 +4,7 @@ import { FormLapor } from "@/components/warga/FormLapor";
 import { requireRole } from "@/lib/auth";
 import { daftarJenisKejadian } from "@/lib/queries/laporan";
 
-export const metadata: Metadata = { title: "Lapor · SIGAP Malang" };
+export const metadata: Metadata = { title: "Lapor | SIGAP Malang" };
 
 async function Isi() {
   await requireRole("user");

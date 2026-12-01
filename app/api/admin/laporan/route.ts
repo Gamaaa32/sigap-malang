@@ -13,7 +13,7 @@ const skemaHp = z.object({
     .optional(),
 });
 
-/** POST /api/admin/laporan — admin menginput laporan yang diterima dari panggilan 112. */
+/** POST /api/admin/laporan: admin menginput laporan yang diterima dari panggilan 112. */
 export const POST = aksiAdmin(async ({ request }) => {
   const body = await request.json().catch(() => null);
   const laporan = skemaLaporan.safeParse(body);

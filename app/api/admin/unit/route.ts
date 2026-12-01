@@ -22,7 +22,7 @@ const skema = z.object({
     .transform((p) => p.replace(/^([A-Z]+) ?([0-9]+) ?([A-Z]*)$/, "$1 $2 $3").trim()),
 });
 
-/** POST /api/admin/unit — tambah unit. Kecocokan jenis unit dan instansi dijaga trigger cek_unit_instansi. */
+/** POST /api/admin/unit: tambah unit. Kecocokan jenis unit dan instansi dijaga trigger cek_unit_instansi. */
 export const POST = aksiAdmin(async ({ request }) => {
   const body = await bacaBody(request, skema);
   if (body.galat) return body.galat;

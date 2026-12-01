@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { kirimJson } from "@/components/admin/kirim";
 import { CHIP_ROLE, Galat, kelasInputAdmin } from "@/components/admin/TabMaster";
+import { LABEL_ROLE } from "@/lib/peran";
 import type { Akun } from "@/lib/queries/master";
 
 type PilihanUnit = { id: number; kode_unit: string; jenis: "ambulans" | "polisi"; instansi: string };
@@ -13,7 +14,7 @@ type SandiBaru = { judul: string; email: string; sandi: string };
 function KotakSandi({ data, onTutup }: { data: SandiBaru; onTutup: () => void }) {
   const [tersalin, setTersalin] = useState(false);
   return (
-    <div role="status" className="flex flex-col gap-2 rounded-xl bg-tersedia-latar p-3.5 text-sm text-[#054F31]">
+    <div role="status" className="pesan pesan-sukses flex-col">
       <strong className="text-base">{data.judul}</strong>
       <span className="font-mono break-all">{data.email}</span>
       <span>
@@ -29,11 +30,11 @@ function KotakSandi({ data, onTutup }: { data: SandiBaru; onTutup: () => void })
               () => setTersalin(false),
             )
           }
-          className="min-h-11 rounded-[10px] bg-ink px-4 font-bold text-kuning"
+          className="btn btn-primer btn-44"
         >
           {tersalin ? "Tersalin" : "Salin kata sandi"}
         </button>
-        <button type="button" onClick={onTutup} className="min-h-11 rounded-[10px] border-[1.5px] border-garis bg-permukaan px-4 font-bold text-ink">
+        <button type="button" onClick={onTutup} className="btn btn-44">
           Sudah dicatat
         </button>
       </div>
@@ -68,22 +69,22 @@ function BarisAkun({ akun, idSendiri, onSandi }: { akun: Akun; idSendiri: number
   }
 
   return (
-    <tr className="border-b border-garis-lembut align-top last:border-0">
-      <td className="py-2.5 pr-2 font-bold">{akun.nama}</td>
-      <td className="py-2.5 pr-2 font-mono text-[13px]">{akun.email}</td>
-      <td className="py-2.5 pr-2">
-        <span className={`rounded-full px-2.5 py-0.5 text-xs font-extrabold uppercase ${CHIP_ROLE[akun.role]}`}>{akun.role}</span>
+    <tr className="align-top">
+      <td className="font-semibold">{akun.nama}</td>
+      <td className="font-mono text-[13px]">{akun.email}</td>
+      <td>
+        <span className={`badge ${CHIP_ROLE[akun.role]}`}>{LABEL_ROLE[akun.role]}</span>
       </td>
-      <td className="py-2.5 pr-2 font-mono text-[13px]">{akun.kode_unit ?? "—"}</td>
-      <td className="py-2.5 pr-2">
-        <span className="inline-flex items-center gap-1.5 text-[13px] font-bold">
+      <td className="font-mono text-[13px]">{akun.kode_unit ?? "Tidak ada"}</td>
+      <td>
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
           <span aria-hidden="true" className={`size-2.5 rounded-full ${akun.aktif ? "bg-tersedia" : "bg-nonaktif"}`} />
           {akun.aktif ? "Aktif" : "Nonaktif"}
         </span>
       </td>
-      <td className="py-1 text-right">
+      <td className="text-right">
         {sendiri ? (
-          <span className="inline-flex min-h-11 items-center text-[13px] text-redup">Akunmu</span>
+          <span className="inline-flex min-h-11 items-center text-xs text-redup">Akunmu</span>
         ) : konfirmasi ? (
           <span className="flex flex-col items-end gap-1.5">
             <span className="text-[13px]">
@@ -98,13 +99,13 @@ function BarisAkun({ akun, idSendiri, onSandi }: { akun: Akun; idSendiri: number
                 type="button"
                 disabled={sibuk}
                 onClick={jalankan}
-                className={`min-h-11 rounded-lg px-3 text-[13px] font-bold disabled:opacity-60 ${
-                  konfirmasi === "status" && akun.aktif ? "bg-berat text-permukaan" : "bg-ink text-kuning"
+                className={`btn btn-44 ${
+                  konfirmasi === "status" && akun.aktif ? "border-transparent bg-berat text-white hover:bg-[#a50d1a] hover:text-white" : "btn-primer"
                 }`}
               >
                 {sibuk ? "Memproses…" : "Ya"}
               </button>
-              <button type="button" onClick={() => setKonfirmasi(null)} className="min-h-11 rounded-lg border border-garis px-3 text-[13px] font-bold">
+              <button type="button" onClick={() => setKonfirmasi(null)} className="btn btn-44">
                 Batal
               </button>
             </span>
@@ -116,7 +117,7 @@ function BarisAkun({ akun, idSendiri, onSandi }: { akun: Akun; idSendiri: number
                 type="button"
                 onClick={() => setKonfirmasi("sandi")}
                 aria-label={`Reset kata sandi ${akun.nama}`}
-                className="min-h-11 rounded-lg px-1.5 text-[13px] font-bold text-fokus hover:underline"
+                className="btn btn-halus btn-44 font-normal"
               >
                 Reset sandi
               </button>
@@ -125,14 +126,14 @@ function BarisAkun({ akun, idSendiri, onSandi }: { akun: Akun; idSendiri: number
               type="button"
               onClick={() => setKonfirmasi("status")}
               aria-label={`${akun.aktif ? "Nonaktifkan" : "Aktifkan"} akun ${akun.nama}`}
-              className={`min-h-11 rounded-lg px-1.5 text-[13px] font-bold hover:underline ${akun.aktif ? "text-berat" : "text-tersedia"}`}
+              className={`btn btn-44 ${akun.aktif ? "btn-bahaya" : "btn-halus font-normal text-tersedia"}`}
             >
               {akun.aktif ? "Nonaktifkan" : "Aktifkan"}
             </button>
           </span>
         )}
         {galat && (
-          <span role="alert" className="block text-[13px] text-berat">
+          <span role="alert" className="block text-xs text-berat">
             {galat}
           </span>
         )}
@@ -184,20 +185,20 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
 
   return (
     <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-      <section aria-labelledby="daftar-akun" className="flex min-w-0 flex-col gap-3 rounded-[18px] bg-permukaan p-4">
-        <h2 id="daftar-akun" className="font-judul text-xl font-extrabold uppercase [font-stretch:85%]">
+      <section aria-labelledby="daftar-akun" className="kartu flex min-w-0 flex-col gap-3 px-5 py-4">
+        <h2 id="daftar-akun" className="t-section">
           Akun petugas
         </h2>
         <div className="relative max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Tabel akun petugas, geser ke samping">
-          <table className="w-full min-w-[780px] border-collapse text-left text-sm">
+          <table className="tabel min-w-[780px]">
             <thead>
-              <tr className="border-b border-garis-lembut text-xs tracking-[0.06em] text-redup">
-                {["NAMA", "EMAIL", "ROLE", "UNIT", "STATUS"].map((k) => (
-                  <th key={k} scope="col" className="py-2 pr-2 font-extrabold">
+              <tr>
+                {["Nama", "Email", "Peran", "Unit", "Status"].map((k) => (
+                  <th key={k} scope="col">
                     {k}
                   </th>
                 ))}
-                <th scope="col" className="py-2">
+                <th scope="col" >
                   <span className="sr-only">Aksi</span>
                 </th>
               </tr>
@@ -209,24 +210,24 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
             </tbody>
           </table>
         </div>
-        <p className="text-[13px] text-redup">
+        <p className="text-xs text-redup">
           Akun tidak dihapus. Menonaktifkan akun mengisi users.aktif = false dan menonaktifkan login di Firebase, sedangkan
           riwayat penugasannya tetap tersimpan.
         </p>
       </section>
 
-      <section aria-labelledby="buat-akun" className="flex flex-col gap-3.5 rounded-[18px] bg-permukaan p-4">
-        <h2 id="buat-akun" className="font-judul text-xl font-extrabold uppercase [font-stretch:85%]">
+      <section aria-labelledby="buat-akun" className="kartu flex flex-col gap-3.5 px-5 py-4">
+        <h2 id="buat-akun" className="t-section">
           Buat akun petugas
         </h2>
         {sandi && <KotakSandi key={sandi.sandi} data={sandi} onTutup={() => setSandi(null)} />}
         <form onSubmit={buat} noValidate className="flex flex-col gap-3.5">
-          <label className="flex flex-col gap-1.5 text-sm font-bold">
+          <label className="label flex flex-col gap-1">
             Nama lengkap
             <input type="text" autoComplete="off" maxLength={100} value={nama} onChange={(e) => setNama(e.target.value)} className={kelasInputAdmin} />
           </label>
           <fieldset>
-            <legend className="mb-1.5 text-sm font-bold">Role</legend>
+            <legend className="label mb-1.5">Role</legend>
             <div className="grid grid-cols-3 gap-2">
               {ROLE.map(([nilai, label]) => (
                 <label key={nilai}>
@@ -241,8 +242,8 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
                     }}
                   />
                   <span
-                    className={`flex min-h-11 cursor-pointer items-center justify-center rounded-[10px] text-sm font-bold peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-fokus ${
-                      role === nilai ? `border-2 border-ink ${CHIP_ROLE[nilai]}` : "border-[1.5px] border-garis bg-permukaan text-[#3A404A]"
+                    className={`flex min-h-11 cursor-pointer items-center justify-center rounded peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-fokus ${
+                      role === nilai ? "border border-ink bg-terpilih font-semibold shadow-[inset_0_0_0_1px_var(--color-ink)]" : "border border-garis bg-permukaan"
                     }`}
                   >
                     {label}
@@ -252,10 +253,10 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
             </div>
           </fieldset>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="email-lokal" className="text-sm font-bold">
+            <label htmlFor="email-lokal" className="label">
               Email
             </label>
-            <div className="flex min-h-11 items-stretch overflow-hidden rounded-[10px] border-[1.5px] border-garis focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-fokus">
+            <div className="flex min-h-11 items-stretch overflow-hidden rounded border border-garis border-b-redup focus-within:border-b-2 focus-within:border-b-ink">
               <input
                 id="email-lokal"
                 type="text"
@@ -266,35 +267,35 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
                 value={lokal}
                 onChange={(e) => setLokal(e.target.value.toLowerCase())}
                 aria-describedby="catatan-email"
-                className="min-h-11 min-w-0 flex-1 bg-permukaan px-3 text-[15px] outline-none"
+                className="min-h-11 min-w-0 flex-1 bg-permukaan px-2.5 font-normal outline-none"
               />
-              <span className="flex items-center bg-[#E7E5DD] px-2.5 font-mono text-xs">@{role}.sigap.id</span>
+              <span className="flex items-center border-l border-garis bg-permukaan-3 px-2.5 font-mono text-xs text-redup">@{role}.sigap.id</span>
             </div>
             <span id="catatan-email" className="text-xs text-redup">
               Domain dikunci sesuai role (CHECK role_sesuai_email).
             </span>
           </div>
           {role !== "admin" && (
-            <label className="flex flex-col gap-1.5 text-sm font-bold">
+            <label className="label flex flex-col gap-1">
               Unit
               <select value={unitId} onChange={(e) => setUnitId(e.target.value ? Number(e.target.value) : "")} className={kelasInputAdmin}>
                 <option value="">Pilih unit {role}</option>
                 {pilihanUnit.map((u) => (
                   <option key={u.id} value={u.id}>
-                    {u.kode_unit} · {u.instansi}
+                    {u.kode_unit}, {u.instansi}
                   </option>
                 ))}
               </select>
             </label>
           )}
-          <p className="rounded-xl bg-latar p-3 text-[13px] text-redup">
+          <p className="rounded-md bg-permukaan-2 px-3 py-2.5 text-xs text-redup">
             Kata sandi sementara dibuat otomatis dan ditampilkan sekali. Petugas wajib menggantinya saat login pertama.
           </p>
           <Galat pesan={galat} />
           <button
             type="submit"
             disabled={sibuk || nama.trim().length < 3 || lokal.length === 0}
-            className="min-h-[52px] rounded-xl bg-ink font-judul text-[17px] font-extrabold text-kuning uppercase [font-stretch:85%] hover:bg-[#2A303B] disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn btn-primer btn-lg btn-44 w-full"
           >
             {sibuk ? "Membuat…" : "Buat akun"}
           </button>
