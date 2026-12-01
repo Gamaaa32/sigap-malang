@@ -4,9 +4,9 @@ Sistem dispatch ambulans dan polisi untuk kecelakaan lalu lintas di Kota Malang,
 
 Laporan masuk → diverifikasi admin → sistem menyarankan ambulans dan polisi terdekat yang tersedia → status dipantau sampai selesai → data insiden membentuk peta titik rawan.
 
-SIGAP **tidak menggantikan telepon 112**. SIGAP adalah alat bantu koordinasi.
+SIGAP **tidak menggantikan telepon 112**. SIGAP adalah alat bantu koordinasi antara pengguna, polisi, ambulan.
 
-Proyek akhir mata kuliah basis data (PostgreSQL).
+Proyek akhir mata kuliah Database Lab, Binus @Malang (PostgreSQL).
 
 ## Dokumen
 
