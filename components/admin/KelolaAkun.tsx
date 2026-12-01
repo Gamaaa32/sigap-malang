@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { kirimJson } from "@/components/admin/kirim";
 import { CHIP_ROLE, Galat, kelasInputAdmin } from "@/components/admin/TabMaster";
 import { LABEL_ROLE } from "@/lib/peran";
+import { Ikon } from "@/components/ui";
 import type { Akun } from "@/lib/queries/master";
 
 type PilihanUnit = { id: number; kode_unit: string; jenis: "ambulans" | "polisi"; instansi: string };
@@ -69,20 +70,20 @@ function BarisAkun({ akun, idSendiri, onSandi }: { akun: Akun; idSendiri: number
   }
 
   return (
-    <tr className="align-top">
-      <td className="font-semibold">{akun.nama}</td>
-      <td className="font-mono text-[13px]">{akun.email}</td>
+    <tr>
+      <td className="pl-5! font-semibold whitespace-nowrap">{akun.nama}</td>
+      <td className="font-mono text-[13px] whitespace-nowrap">{akun.email}</td>
       <td>
         <span className={`badge ${CHIP_ROLE[akun.role]}`}>{LABEL_ROLE[akun.role]}</span>
       </td>
-      <td className="font-mono text-[13px]">{akun.kode_unit ?? "Tidak ada"}</td>
+      <td className={`font-mono text-[13px] whitespace-nowrap ${akun.kode_unit ? "" : "text-redup"}`}>{akun.kode_unit ?? "Tidak ada"}</td>
       <td>
-        <span className="inline-flex items-center gap-1.5 text-xs font-semibold">
-          <span aria-hidden="true" className={`size-2.5 rounded-full ${akun.aktif ? "bg-tersedia" : "bg-nonaktif"}`} />
+        <span className={`inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap ${akun.aktif ? "text-tersedia" : "text-redup"}`}>
+          <span aria-hidden="true" className={`size-2 rounded-full ${akun.aktif ? "bg-tersedia" : "bg-nonaktif"}`} />
           {akun.aktif ? "Aktif" : "Nonaktif"}
         </span>
       </td>
-      <td className="text-right">
+      <td className="pr-3! text-right">
         {sendiri ? (
           <span className="inline-flex min-h-11 items-center text-xs text-redup">Akunmu</span>
         ) : konfirmasi ? (
@@ -117,7 +118,7 @@ function BarisAkun({ akun, idSendiri, onSandi }: { akun: Akun; idSendiri: number
                 type="button"
                 onClick={() => setKonfirmasi("sandi")}
                 aria-label={`Reset kata sandi ${akun.nama}`}
-                className="btn btn-halus btn-44 font-normal"
+                className="btn btn-halus btn-44 px-2 font-normal"
               >
                 Reset sandi
               </button>
@@ -126,7 +127,7 @@ function BarisAkun({ akun, idSendiri, onSandi }: { akun: Akun; idSendiri: number
               type="button"
               onClick={() => setKonfirmasi("status")}
               aria-label={`${akun.aktif ? "Nonaktifkan" : "Aktifkan"} akun ${akun.nama}`}
-              className={`btn btn-44 ${akun.aktif ? "btn-bahaya" : "btn-halus font-normal text-tersedia"}`}
+              className={`btn btn-44 px-2 ${akun.aktif ? "btn-bahaya" : "btn-halus font-normal text-tersedia"}`}
             >
               {akun.aktif ? "Nonaktifkan" : "Aktifkan"}
             </button>
@@ -184,17 +185,20 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
   }
 
   return (
-    <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
-      <section aria-labelledby="daftar-akun" className="kartu flex min-w-0 flex-col gap-3 px-5 py-4">
-        <h2 id="daftar-akun" className="t-section">
-          Akun petugas
-        </h2>
+    <div className="grid grid-cols-1 items-start gap-4 min-[1360px]:grid-cols-[minmax(0,1fr)_320px]">
+      <section aria-labelledby="daftar-akun" className="kartu flex min-w-0 flex-col">
+        <div className="kartu-kepala">
+          <h2 id="daftar-akun" className="t-section">
+            Akun petugas
+          </h2>
+          <span className="badge tabular-nums">{akun.length}</span>
+        </div>
         <div className="relative max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Tabel akun petugas, geser ke samping">
-          <table className="tabel min-w-[780px]">
+          <table className="tabel min-w-[720px]">
             <thead>
               <tr>
-                {["Nama", "Email", "Peran", "Unit", "Status"].map((k) => (
-                  <th key={k} scope="col">
+                {["Nama", "Email", "Peran", "Unit", "Status"].map((k, i) => (
+                  <th key={k} scope="col" className={i === 0 ? "pl-5!" : ""}>
                     {k}
                   </th>
                 ))}
@@ -210,27 +214,34 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
             </tbody>
           </table>
         </div>
-        <p className="text-xs text-redup">
+        <p className="border-t border-garis-lembut px-5 py-3 text-xs text-redup">
           Akun tidak dihapus. Menonaktifkan akun mengisi users.aktif = false dan menonaktifkan login di Firebase, sedangkan
           riwayat penugasannya tetap tersimpan.
         </p>
       </section>
 
-      <section aria-labelledby="buat-akun" className="kartu flex flex-col gap-3.5 px-5 py-4">
-        <h2 id="buat-akun" className="t-section">
-          Buat akun petugas
-        </h2>
+      <section aria-labelledby="buat-akun" className="kartu flex flex-col">
+        <div className="kartu-kepala">
+          <h2 id="buat-akun" className="t-section">
+            Buat akun petugas
+          </h2>
+        </div>
+        <div className="flex flex-col gap-3.5 px-5 py-4">
         {sandi && <KotakSandi key={sandi.sandi} data={sandi} onTutup={() => setSandi(null)} />}
         <form onSubmit={buat} noValidate className="flex flex-col gap-3.5">
           <label className="label flex flex-col gap-1">
-            Nama lengkap
+            <span>
+              Nama lengkap<span className="wajib">*</span>
+            </span>
             <input type="text" autoComplete="off" maxLength={100} value={nama} onChange={(e) => setNama(e.target.value)} className={kelasInputAdmin} />
           </label>
           <fieldset>
-            <legend className="label mb-1.5">Role</legend>
-            <div className="grid grid-cols-3 gap-2">
+            <legend className="label mb-1.5">
+              Peran<span className="wajib">*</span>
+            </legend>
+            <div className="grid grid-cols-3 overflow-hidden rounded border border-garis">
               {ROLE.map(([nilai, label]) => (
-                <label key={nilai}>
+                <label key={nilai} className="border-garis not-first:border-l">
                   <input
                     type="radio"
                     name="role"
@@ -242,8 +253,8 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
                     }}
                   />
                   <span
-                    className={`flex min-h-11 cursor-pointer items-center justify-center rounded peer-focus-visible:outline-2 peer-focus-visible:outline-offset-1 peer-focus-visible:outline-fokus ${
-                      role === nilai ? "border border-ink bg-terpilih font-semibold shadow-[inset_0_0_0_1px_var(--color-ink)]" : "border border-garis bg-permukaan"
+                    className={`flex min-h-11 cursor-pointer items-center justify-center peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-kuning ${
+                      role === nilai ? "bg-ink font-semibold text-white" : "bg-white/70 text-teks-2 hover:bg-permukaan-2"
                     }`}
                   >
                     {label}
@@ -254,7 +265,7 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
           </fieldset>
           <div className="flex flex-col gap-1.5">
             <label htmlFor="email-lokal" className="label">
-              Email
+              Email<span className="wajib">*</span>
             </label>
             <div className="flex min-h-11 items-stretch overflow-hidden rounded border border-garis border-b-redup focus-within:border-b-2 focus-within:border-b-ink">
               <input
@@ -272,7 +283,7 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
               <span className="flex items-center border-l border-garis bg-permukaan-3 px-2.5 font-mono text-xs text-redup">@{role}.sigap.id</span>
             </div>
             <span id="catatan-email" className="text-xs text-redup">
-              Domain dikunci sesuai role (CHECK role_sesuai_email).
+              Domain mengikuti peran (dijaga CHECK role_sesuai_email).
             </span>
           </div>
           {role !== "admin" && (
@@ -288,9 +299,10 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
               </select>
             </label>
           )}
-          <p className="rounded-md bg-permukaan-2 px-3 py-2.5 text-xs text-redup">
-            Kata sandi sementara dibuat otomatis dan ditampilkan sekali. Petugas wajib menggantinya saat login pertama.
-          </p>
+          <div className="pesan pesan-info text-xs">
+            <Ikon nama="info" />
+            <span>Kata sandi sementara dibuat otomatis dan ditampilkan sekali. Petugas wajib menggantinya saat login pertama.</span>
+          </div>
           <Galat pesan={galat} />
           <button
             type="submit"
@@ -300,6 +312,7 @@ export function KelolaAkun({ akun, unit, idSendiri }: { akun: Akun[]; unit: Pili
             {sibuk ? "Membuat…" : "Buat akun"}
           </button>
         </form>
+        </div>
       </section>
     </div>
   );

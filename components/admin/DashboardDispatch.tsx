@@ -308,7 +308,7 @@ export function DashboardDispatch({ data }: { data: DataDispatch }) {
           </section>
         </div>
 
-        <section aria-label="Peta operasi" className="kartu p-1">
+        <section aria-label="Peta operasi" className="kartu p-1 xl:sticky xl:top-16">
           <div className="relative h-[420px] overflow-hidden rounded-lg bg-[#eef0ec] xl:h-[560px]">
             <PetaOperasi
               laporan={data.antrean}
@@ -319,7 +319,7 @@ export function DashboardDispatch({ data }: { data: DataDispatch }) {
               onPilihLaporan={(id) => setPilihan({ jenis: "laporan", id })}
               onPilihInsiden={(id) => setPilihan({ jenis: "insiden", id })}
             />
-            <div className="kaca-bening pointer-events-none absolute bottom-3 left-3 z-[500] flex max-w-[calc(100%-24px)] flex-wrap gap-x-4 gap-y-1 rounded-2xl px-3 py-1.5 text-xs text-teks-2">
+            <div className="kaca-bening pointer-events-none absolute bottom-7 left-3 z-[500] flex max-w-[calc(100%-24px)] sm:bottom-3 sm:max-w-[calc(100%-200px)] flex-wrap gap-x-4 gap-y-1 rounded-2xl px-3 py-1.5 text-xs text-teks-2">
               {LEGENDA.map(([kelas, teks]) => (
                 <span key={teks} className="inline-flex items-center gap-1.5">
                   <span aria-hidden="true" className={`inline-block size-2 ${kelas}`} />

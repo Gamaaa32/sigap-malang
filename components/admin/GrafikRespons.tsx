@@ -123,7 +123,7 @@ export function GrafikMingguan({ data }: { data: Mingguan[] }) {
             <span aria-hidden="true" className="flex h-[140px] w-full flex-col items-center justify-end gap-1 border-b border-garis">
               <span className="text-xs font-semibold">{d.jumlah}</span>
               <span
-                className={`w-full max-w-6 rounded-t-[4px] ${terakhir ? "bg-ink" : "bg-nonaktif"}`}
+                className={`w-full max-w-6 rounded-t-[3px] ${terakhir ? "bg-kuning" : "bg-kuning/40"}`}
                 style={{ height: `${(d.jumlah / maks) * 78}%` }}
               />
             </span>

@@ -97,7 +97,7 @@ async function Isi({ searchParams }: { searchParams: Cari }) {
             Per instansi
           </h2>
           <div className="relative max-w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Tabel per instansi, geser ke samping">
-            <table className="tabel min-w-[560px]">
+            <table className="tabel min-w-[600px]">
               <thead>
                 <tr>
                   {["Instansi", "Penugasan", "Median tiba", "Terlama", "Dibatalkan"].map((k) => (
@@ -110,11 +110,11 @@ async function Isi({ searchParams }: { searchParams: Cari }) {
               <tbody>
                 {instansi.map((i) => (
                   <tr key={i.instansi}>
-                    <th scope="row" className="text-sm! font-semibold! text-teks!">{i.instansi}</th>
-                    <td>{i.jumlah}</td>
-                    <td>{menit(i.median)}</td>
-                    <td>{menit(i.terlama)}</td>
-                    <td>{i.dibatalkan}</td>
+                    <th scope="row" className="text-sm! font-semibold! text-teks! whitespace-normal!">{i.instansi}</th>
+                    <td className="tabular-nums">{i.jumlah}</td>
+                    <td className="whitespace-nowrap tabular-nums">{menit(i.median)}</td>
+                    <td className="whitespace-nowrap tabular-nums">{menit(i.terlama)}</td>
+                    <td className="tabular-nums">{i.dibatalkan}</td>
                   </tr>
                 ))}
               </tbody>

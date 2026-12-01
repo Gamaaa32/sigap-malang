@@ -140,7 +140,7 @@ export function PanelTugas({ tugas, jenis, posisiUnit, pilihanRs }: Props) {
                   {LABEL_STATUS_TUGAS[l]}
                   <span className="sr-only">{sudah ? ", sudah" : sekarang ? ", status sekarang" : ", belum"}</span>
                 </span>
-                <span className="font-mono text-redup">{i <= indeks && waktu[i] ? jam(waktu[i]) : "belum"}</span>
+                <span className={`text-redup ${i <= indeks && waktu[i] ? "font-mono" : ""}`}>{i <= indeks && waktu[i] ? jam(waktu[i]) : "belum"}</span>
               </li>
             );
           })}

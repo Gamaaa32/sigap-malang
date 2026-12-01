@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { kirimJson, umur } from "@/components/admin/kirim";
 import { CHIP_ROLE, Galat, kelasInputAdmin } from "@/components/admin/TabMaster";
 import { LABEL_ROLE } from "@/lib/peran";
+import { Ikon } from "@/components/ui";
 import type { Instansi, Unit } from "@/lib/queries/master";
 
 const STATUS = {
@@ -33,16 +34,16 @@ function BarisUnit({ unit, sekarang }: { unit: Unit; sekarang: number }) {
   }
 
   return (
-    <tr className="align-top">
-      <td className="font-mono font-semibold">{unit.kode_unit}</td>
+    <tr>
+      <td className="pl-5! font-mono font-semibold whitespace-nowrap">{unit.kode_unit}</td>
       <td>
         <span className={`badge ${CHIP_ROLE[unit.jenis]}`}>{LABEL_ROLE[unit.jenis]}</span>
       </td>
       <td>{unit.instansi}</td>
       <td className="font-mono text-[13px] whitespace-nowrap">{unit.plat_nomor}</td>
       <td>
-        <span className={`inline-flex items-center gap-1.5 text-xs font-semibold ${st.teks}`}>
-          <span aria-hidden="true" className={`size-2.5 rounded-full ${st.titik}`} />
+        <span className={`inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap ${st.teks}`}>
+          <span aria-hidden="true" className={`size-2 rounded-full ${st.titik}`} />
           {st.label}
         </span>
       </td>
@@ -59,7 +60,7 @@ function BarisUnit({ unit, sekarang }: { unit: Unit; sekarang: number }) {
         )}
       </td>
       <td>{unit.petugas ?? <span className="text-redup">Belum ada</span>}</td>
-      <td className="text-right">
+      <td className="pr-3! text-right whitespace-nowrap">
         {unit.status === "bertugas" ? (
           <span className="inline-flex min-h-11 items-center text-xs text-redup">Sedang bertugas</span>
         ) : (
@@ -68,7 +69,7 @@ function BarisUnit({ unit, sekarang }: { unit: Unit; sekarang: number }) {
             onClick={ubah}
             disabled={sibuk}
             aria-label={`${unit.status === "nonaktif" ? "Aktifkan" : "Nonaktifkan"} unit ${unit.kode_unit}`}
-            className={`btn btn-44 ${unit.status === "nonaktif" ? "btn-halus font-normal text-tersedia" : "btn-bahaya"}`}
+            className={`btn btn-44 px-2 ${unit.status === "nonaktif" ? "btn-halus font-normal text-tersedia" : "btn-bahaya"}`}
           >
             {sibuk ? "Menyimpan…" : unit.status === "nonaktif" ? "Aktifkan" : "Nonaktifkan"}
           </button>
@@ -170,10 +171,10 @@ export function KelolaUnit({ unit, instansi, waktuServer }: { unit: Unit[]; inst
   const [info, setInfo] = useState<string | null>(null);
 
   return (
-    <section aria-labelledby="daftar-unit" className="kartu flex min-w-0 flex-col gap-3 px-5 py-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <section aria-labelledby="daftar-unit" className="kartu flex min-w-0 flex-col">
+      <div className="kartu-kepala flex-wrap">
         <h2 id="daftar-unit" className="t-section">
-          Unit
+          Unit <span className="badge ml-1 tabular-nums">{unit.length}</span>
         </h2>
         {!buka && (
           <button
@@ -184,11 +185,13 @@ export function KelolaUnit({ unit, instansi, waktuServer }: { unit: Unit[]; inst
             }}
             className="btn btn-primer btn-44"
           >
+            <Ikon nama="tambah" ukuran={16} />
             Tambah unit
           </button>
         )}
       </div>
       {buka && (
+        <div className="px-5 pt-4">
         <FormUnit
           instansi={instansi}
           onSelesai={(kode) => {
@@ -199,9 +202,10 @@ export function KelolaUnit({ unit, instansi, waktuServer }: { unit: Unit[]; inst
             }
           }}
         />
+        </div>
       )}
       {info && (
-        <p role="status" className="pesan pesan-sukses">
+        <p role="status" className="pesan pesan-sukses mx-5 mt-4">
           {info}
         </p>
       )}
@@ -209,8 +213,8 @@ export function KelolaUnit({ unit, instansi, waktuServer }: { unit: Unit[]; inst
         <table className="tabel min-w-[960px]">
           <thead>
             <tr>
-              {["Kode", "Jenis", "Instansi", "Plat", "Status", "Lokasi terakhir", "Petugas"].map((k) => (
-                <th key={k} scope="col">
+              {["Kode", "Jenis", "Instansi", "Plat", "Status", "Lokasi terakhir", "Petugas"].map((k, i) => (
+                <th key={k} scope="col" className={i === 0 ? "pl-5!" : ""}>
                   {k}
                 </th>
               ))}
@@ -226,7 +230,7 @@ export function KelolaUnit({ unit, instansi, waktuServer }: { unit: Unit[]; inst
           </tbody>
         </table>
       </div>
-      <p className="text-xs text-redup">
+      <p className="border-t border-garis-lembut px-5 py-3 text-xs text-redup">
         Status bertugas dan tersedia diubah otomatis oleh trigger penugasan. Admin hanya mengubah unit menjadi nonaktif,
         misalnya saat servis.
       </p>

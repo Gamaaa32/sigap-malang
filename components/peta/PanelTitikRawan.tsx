@@ -27,7 +27,7 @@ export function PanelTitikRawan({ titik }: { titik: TitikRawan[] }) {
         <section aria-label="Peta" className="kartu p-1">
           <div className="relative h-[420px] overflow-hidden rounded-lg bg-[#eef0ec] sm:h-[520px]">
             <PetaLeaflet titik={titik} terpilih={pilihan?.wilayah_id ?? null} onPilih={setTerpilih} />
-            <div className="kaca-bening pointer-events-none absolute bottom-3 left-3 z-[500] flex max-w-[calc(100%-24px)] flex-wrap gap-x-4 gap-y-1 rounded-2xl px-3 py-1.5 text-xs text-teks-2">
+            <div className="kaca-bening pointer-events-none absolute bottom-7 left-3 z-[500] flex max-w-[calc(100%-24px)] sm:bottom-3 sm:max-w-[calc(100%-200px)] flex-wrap gap-x-4 gap-y-1 rounded-2xl px-3 py-1.5 text-xs text-teks-2">
               {LEGENDA.map((l) => (
                 <span key={l.label} className="inline-flex items-center gap-1.5">
                   <span aria-hidden="true" className="size-2 rounded-full" style={{ background: l.warna }} />
