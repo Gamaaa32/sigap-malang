@@ -49,7 +49,3 @@ npm run vapid:buat      # sekali saja: kunci Web Push ke .env.local
 npm run firebase:seed   # akun contoh di Firebase, hanya untuk database lokal
 npm run dev
 ```
-
-## Desain
-
-Kanvas desain interaktif: [TEMPEL LINK KANVAS DESAIN]
