@@ -3,7 +3,8 @@
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import { MapContainer, Marker, TileLayer } from "react-leaflet";
-import type { InsidenBerjalan, LaporanAntre, RumahSakit, UnitPeta } from "@/lib/queries/dispatch";
+import { LapisanCctv } from "@/components/cctv/LapisanCctv";
+import type { Cctv, InsidenBerjalan, LaporanAntre, RumahSakit, UnitPeta } from "@/lib/queries/dispatch";
 import { PUSAT_MALANG } from "@/lib/validasi-laporan";
 import { PetaAktif } from "@/components/peta/PetaAktif";
 
@@ -12,6 +13,8 @@ type Props = {
   insiden: InsidenBerjalan[];
   unit: UnitPeta[];
   rumahSakit: RumahSakit[];
+  cctv: Cctv[];
+  tampilCctv: boolean;
   terpilih: { jenis: "laporan" | "insiden"; id: number } | null;
   onPilihLaporan: (id: number) => void;
   onPilihInsiden: (id: number) => void;
@@ -53,7 +56,7 @@ const ikonRs = ikonDiv(
   22,
 );
 
-export default function PetaOperasi({ laporan, insiden, unit, rumahSakit, terpilih, onPilihLaporan, onPilihInsiden }: Props) {
+export default function PetaOperasi({ laporan, insiden, unit, rumahSakit, cctv, tampilCctv, terpilih, onPilihLaporan, onPilihInsiden }: Props) {
   return (
     <PetaAktif>
       <MapContainer center={PUSAT_MALANG} zoom={13} scrollWheelZoom={false} className="h-full w-full" aria-label="Peta operasi">
@@ -65,6 +68,7 @@ export default function PetaOperasi({ laporan, insiden, unit, rumahSakit, terpil
         {rumahSakit.map((r) => (
           <Marker key={`rs-${r.id}`} position={[r.lat, r.lng]} icon={ikonRs} title={`Rumah sakit: ${r.nama}`} alt={r.nama} keyboard={false} />
         ))}
+        {tampilCctv && <LapisanCctv titik={cctv} />}
         {unit.map((u) => (
           <Marker
             key={`u-${u.id}`}

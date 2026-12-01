@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CHIP_KEPARAHAN, CHIP_STATUS_TUGAS, LABEL_KEPARAHAN, LABEL_STATUS_TUGAS, TEMA, jam } from "@/components/petugas/tema";
 import type { PilihanRs, TugasAktif } from "@/lib/queries/petugas";
+import type { CctvDekat } from "@/lib/queries/cctv";
+import { DaftarCctvDekat } from "@/components/cctv/DaftarCctvDekat";
 
 const PetaTugas = dynamic(() => import("@/components/petugas/PetaTugas"), {
   ssr: false,
@@ -16,6 +18,7 @@ type Props = {
   jenis: "ambulans" | "polisi";
   posisiUnit: [number, number] | null;
   pilihanRs: PilihanRs[];
+  cctv: CctvDekat[];
 };
 
 const LANGKAH = ["ditugaskan", "berangkat", "di_lokasi", "selesai"] as const;
@@ -26,7 +29,7 @@ const AKSI = {
   di_lokasi: { ke: "selesai", label: "", catatan: "Unit otomatis kembali tersedia setelah selesai." },
 } as const;
 
-export function PanelTugas({ tugas, jenis, posisiUnit, pilihanRs }: Props) {
+export function PanelTugas({ tugas, jenis, posisiUnit, pilihanRs, cctv }: Props) {
   const router = useRouter();
   // RS pilihan admin ikut ditampilkan meski tidak termasuk tiga terdekat.
   const daftarRs =
@@ -71,7 +74,7 @@ export function PanelTugas({ tugas, jenis, posisiUnit, pilihanRs }: Props) {
     <main className="flex flex-col gap-3 p-4">
       <article className="kartu overflow-hidden">
         <div className="relative h-[220px] bg-[#eef0ec]">
-          <PetaTugas insiden={[tugas.lat, tugas.lng]} unit={posisiUnit} jenis={jenis} kodeInsiden={tugas.kode_insiden} />
+          <PetaTugas insiden={[tugas.lat, tugas.lng]} unit={posisiUnit} jenis={jenis} kodeInsiden={tugas.kode_insiden} cctv={cctv} />
           <span className="kaca-bening pointer-events-none absolute top-3 right-3 z-[500] inline-flex h-7 items-center rounded-full px-3 font-mono text-xs font-semibold">
             {tugas.jarak_km === null ? "Lokasi unit belum terkirim" : `${tugas.jarak_km.toFixed(1).replace(".", ",")} km, garis lurus`}
           </span>
@@ -99,6 +102,8 @@ export function PanelTugas({ tugas, jenis, posisiUnit, pilihanRs }: Props) {
           </a>
         </div>
       </article>
+
+      <DaftarCctvDekat daftar={cctv} id="cctv-tugas" kartu />
 
       {tugas.pasangan.length > 0 && (
         <section aria-label="Unit lain di insiden ini" className="kartu divide-y divide-garis-lembut">

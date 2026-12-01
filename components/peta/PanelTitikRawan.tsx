@@ -4,6 +4,8 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import { LEGENDA, tingkatRawan } from "@/components/peta/tingkat";
 import type { TitikRawan } from "@/lib/queries/titik-rawan";
+import type { Cctv } from "@/lib/queries/cctv";
+import { TombolCctv } from "@/components/cctv/TombolCctv";
 
 // Leaflet butuh window, jadi peta hanya dirender di browser.
 const PetaLeaflet = dynamic(() => import("@/components/peta/PetaLeaflet"), {
@@ -15,8 +17,9 @@ const PetaLeaflet = dynamic(() => import("@/components/peta/PetaLeaflet"), {
   ),
 });
 
-export function PanelTitikRawan({ titik }: { titik: TitikRawan[] }) {
+export function PanelTitikRawan({ titik, cctv }: { titik: TitikRawan[]; cctv: Cctv[] }) {
   const [terpilih, setTerpilih] = useState<number | null>(titik[0]?.wilayah_id ?? null);
+  const [tampilCctv, setTampilCctv] = useState(false);
   const pilihan = titik.find((t) => t.wilayah_id === terpilih) ?? titik[0];
   const maks = Math.max(1, ...titik.map((t) => t.jumlah_insiden));
   const tkPilihan = pilihan ? tingkatRawan(pilihan.jumlah_insiden) : null;
@@ -26,7 +29,8 @@ export function PanelTitikRawan({ titik }: { titik: TitikRawan[] }) {
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section aria-label="Peta" className="kartu p-1">
           <div className="relative h-[420px] overflow-hidden rounded-lg bg-[#eef0ec] sm:h-[520px]">
-            <PetaLeaflet titik={titik} terpilih={pilihan?.wilayah_id ?? null} onPilih={setTerpilih} />
+            <PetaLeaflet titik={titik} terpilih={pilihan?.wilayah_id ?? null} onPilih={setTerpilih} cctv={tampilCctv ? cctv : []} />
+            <TombolCctv jumlah={cctv.length} aktif={tampilCctv} onUbah={setTampilCctv} />
             <div className="kaca-bening pointer-events-none absolute bottom-7 left-3 z-[500] flex max-w-[calc(100%-24px)] sm:bottom-3 sm:max-w-[calc(100%-200px)] flex-wrap gap-x-4 gap-y-1 rounded-2xl px-3 py-1.5 text-xs text-teks-2">
               {LEGENDA.map((l) => (
                 <span key={l.label} className="inline-flex items-center gap-1.5">
@@ -34,6 +38,12 @@ export function PanelTitikRawan({ titik }: { titik: TitikRawan[] }) {
                   {l.label}
                 </span>
               ))}
+              {tampilCctv && (
+                <span className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" className="size-2 rounded-[2px] bg-ink" />
+                  CCTV
+                </span>
+              )}
               <span>Angka = jumlah insiden</span>
             </div>
           </div>

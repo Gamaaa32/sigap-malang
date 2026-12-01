@@ -11,7 +11,10 @@
     "firebase:seed": "node --env-file-if-exists=.env.local scripts/firebase-seed.mjs",
     "vapid:buat": "node --env-file-if-exists=.env.local scripts/buat-vapid.mjs",
     "admin:buat": "node --env-file-if-exists=.env.local scripts/buat-admin.mjs",
-    "db:pasang": "node --env-file-if-exists=.env.neon scripts/db-pasang.mjs"
+    "db:pasang": "node --env-file-if-exists=.env.neon scripts/db-pasang.mjs",
+    "db:uji:bersih": "node --env-file-if-exists=.env.local scripts/db-uji-bersih.mjs",
+    "db:migrasi": "node --env-file-if-exists=.env.local scripts/db-migrasi.mjs",
+    "db:migrasi:neon": "node --env-file-if-exists=.env.neon scripts/db-migrasi.mjs"
   },
   "dependencies": {
     "firebase": "^13.4.0",

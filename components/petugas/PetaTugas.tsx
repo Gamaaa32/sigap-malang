@@ -5,12 +5,15 @@ import L from "leaflet";
 import { useEffect } from "react";
 import { MapContainer, Marker, Polyline, TileLayer, useMap } from "react-leaflet";
 import { PetaAktif } from "@/components/peta/PetaAktif";
+import { LapisanCctv } from "@/components/cctv/LapisanCctv";
+import type { CctvDekat } from "@/lib/queries/cctv";
 
 type Props = {
   insiden: [number, number];
   unit: [number, number] | null;
   jenis: "ambulans" | "polisi";
   kodeInsiden: string;
+  cctv: CctvDekat[];
 };
 
 const WARNA = { ambulans: "#00666D", polisi: "#0F548C" } as const;
@@ -26,7 +29,7 @@ function Bingkai({ titik }: { titik: [number, number][] }) {
   return null;
 }
 
-export default function PetaTugas({ insiden, unit, jenis, kodeInsiden }: Props) {
+export default function PetaTugas({ insiden, unit, jenis, kodeInsiden, cctv }: Props) {
   const ikonInsiden = L.divIcon({
     className: "sigap-penanda",
     iconSize: [82, 24],
@@ -52,6 +55,7 @@ export default function PetaTugas({ insiden, unit, jenis, kodeInsiden }: Props) 
         {unit && <Polyline positions={[unit, insiden]} pathOptions={{ color: "#1F1F1F", weight: 2.5, dashArray: "6 5" }} />}
         {unit && <Marker position={unit} icon={ikonUnit} title="Posisi terakhir unit" alt="Posisi unit" keyboard={false} />}
         <Marker position={insiden} icon={ikonInsiden} title={`Lokasi ${kodeInsiden}`} alt={kodeInsiden} keyboard={false} />
+        <LapisanCctv titik={cctv.map((c) => ({ id: c.cctv_id, nama: c.nama, lat: c.lat, lng: c.lng }))} />
         <Bingkai titik={titik} />
       </MapContainer>
     </PetaAktif>

@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { PanelTitikRawan } from "@/components/peta/PanelTitikRawan";
 import { HeaderPublik } from "@/components/publik/HeaderPublik";
 import { Footer, PesanDarurat } from "@/components/ui";
+import { ambilCctv, type Cctv } from "@/lib/queries/cctv";
 import { ambilTitikRawan, periodeDari, type Periode, type RingkasanTitikRawan } from "@/lib/queries/titik-rawan";
 
 // Peta titik rawan publik. Tanpa login, tanpa data pelapor.
@@ -72,8 +73,16 @@ function Ringkasan({ data }: { data: RingkasanTitikRawan }) {
 async function DataPeta({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const periode = periodeDari((await searchParams).periode);
   let data: RingkasanTitikRawan | null = null;
+  let cctv: Cctv[] = [];
   try {
-    data = await ambilTitikRawan(periode);
+    [data, cctv] = await Promise.all([
+      ambilTitikRawan(periode),
+      // Lokasi CCTV hanya pelengkap; peta tetap tampil walau gagal dimuat.
+      ambilCctv().catch((err) => {
+        console.error("[peta] Gagal memuat CCTV:", err);
+        return [];
+      }),
+    ]);
   } catch (err) {
     console.error("[peta] Gagal memuat titik rawan:", err);
   }
@@ -100,7 +109,7 @@ async function DataPeta({ searchParams }: { searchParams: Promise<Record<string,
             {data.titik.length === 0 ? (
               <p className="kartu px-5 py-6 text-redup">Belum ada insiden yang selesai ditangani pada periode ini.</p>
             ) : (
-              <PanelTitikRawan key={data.periode} titik={data.titik} />
+              <PanelTitikRawan key={data.periode} titik={data.titik} cctv={cctv} />
             )}
           </>
         ) : (

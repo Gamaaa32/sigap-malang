@@ -4,6 +4,7 @@ import { DashboardDispatch } from "@/components/admin/DashboardDispatch";
 import { requireRole } from "@/lib/auth";
 import {
   ambilAntrean,
+  ambilCctv,
   ambilInsidenBerjalan,
   ambilPenugasanAktif,
   ambilRingkasan,
@@ -17,19 +18,20 @@ export const metadata: Metadata = { title: "Dispatch | SIGAP Malang" };
 
 async function Isi() {
   await requireRole("admin");
-  const [ringkasan, antrean, insiden, unit, rumahSakit, penugasan, wilayah, jenis] = await Promise.all([
+  const [ringkasan, antrean, insiden, unit, rumahSakit, cctv, penugasan, wilayah, jenis] = await Promise.all([
     ambilRingkasan(),
     ambilAntrean(),
     ambilInsidenBerjalan(),
     ambilUnitPeta(),
     ambilRumahSakit(),
+    ambilCctv(),
     ambilPenugasanAktif(),
     ambilWilayah(),
     daftarJenisKejadian(),
   ]);
   return (
     <DashboardDispatch
-      data={{ ringkasan, antrean, insiden, unit, rumahSakit, penugasan, wilayah, jenis, waktuServer: ringkasan.waktu_server }}
+      data={{ ringkasan, antrean, insiden, unit, rumahSakit, cctv, penugasan, wilayah, jenis, waktuServer: ringkasan.waktu_server }}
     />
   );
 }

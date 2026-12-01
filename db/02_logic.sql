@@ -55,6 +55,23 @@ LANGUAGE sql STABLE AS $$
 $$;
 
 -- ---------------------------------------------------------------------
+-- CCTV aktif terdekat dari lokasi insiden, dalam radius tertentu (km)
+-- Contoh: SELECT * FROM cari_cctv_terdekat(-7.957000, 112.638500, 1, 5);
+-- ---------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION cari_cctv_terdekat(
+    p_lat NUMERIC, p_lng NUMERIC, p_radius_km NUMERIC DEFAULT 1, p_limit INT DEFAULT 5
+)
+RETURNS TABLE (cctv_id INT, nama VARCHAR, kecamatan VARCHAR, lat NUMERIC, lng NUMERIC, jarak_km NUMERIC)
+LANGUAGE sql STABLE AS $$
+    SELECT c.id, c.nama, c.kecamatan, c.lat, c.lng, jarak_km(p_lat, p_lng, c.lat, c.lng) AS jarak
+    FROM cctv c
+    WHERE c.aktif
+      AND jarak_km(p_lat, p_lng, c.lat, c.lng) <= p_radius_km
+    ORDER BY jarak, c.id
+    LIMIT p_limit;
+$$;
+
+-- ---------------------------------------------------------------------
 -- Rumah sakit ber-IGD terdekat dari lokasi insiden
 -- ---------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION cari_rs_terdekat(p_lat NUMERIC, p_lng NUMERIC, p_limit INT DEFAULT 3)

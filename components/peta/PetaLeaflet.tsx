@@ -8,11 +8,14 @@ import { tingkatRawan } from "@/components/peta/tingkat";
 import { PUSAT_MALANG } from "@/lib/validasi-laporan";
 import type { TitikRawan } from "@/lib/queries/titik-rawan";
 import { PetaAktif } from "@/components/peta/PetaAktif";
+import { LapisanCctv } from "@/components/cctv/LapisanCctv";
+import type { Cctv } from "@/lib/queries/cctv";
 
 type Props = {
   titik: TitikRawan[];
   terpilih: number | null;
   onPilih: (wilayahId: number) => void;
+  cctv?: Cctv[];
 };
 
 function ikon(t: TitikRawan, maks: number, dipilih: boolean) {
@@ -41,7 +44,7 @@ function IkutiPilihan({ titik, terpilih }: { titik: TitikRawan[]; terpilih: numb
   return null;
 }
 
-export default function PetaLeaflet({ titik, terpilih, onPilih }: Props) {
+export default function PetaLeaflet({ titik, terpilih, onPilih, cctv = [] }: Props) {
   const maks = useMemo(() => Math.max(1, ...titik.map((t) => t.jumlah_insiden)), [titik]);
 
   return (
@@ -74,6 +77,7 @@ export default function PetaLeaflet({ titik, terpilih, onPilih }: Props) {
             />
           );
         })}
+        <LapisanCctv titik={cctv} />
         <IkutiPilihan titik={titik} terpilih={terpilih} />
       </MapContainer>
     </PetaAktif>

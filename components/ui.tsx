@@ -78,6 +78,12 @@ const IKON = {
   ),
   panah: <path d="M5 12h14M13 6l6 6-6 6" />,
   silang: <path d="M6 6l12 12M18 6 6 18" />,
+  kamera: (
+    <>
+      <path d="M3 7h12v10H3z" />
+      <path d="m15 10 6-3v10l-6-3" />
+    </>
+  ),
   unduh: <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />,
   ambulans: (
     <>

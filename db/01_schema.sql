@@ -6,7 +6,7 @@
 -- Urutan : 01_schema.sql -> 02_logic.sql -> 03_seed.sql
 -- =====================================================================
 
-DROP TABLE IF EXISTS langganan_notifikasi, riwayat_status_penugasan, penugasan, laporan_masuk, insiden,
+DROP TABLE IF EXISTS cctv, langganan_notifikasi, riwayat_status_penugasan, penugasan, laporan_masuk, insiden,
                      rumah_sakit, jenis_kejadian, wilayah, users, unit, instansi CASCADE;
 
 -- ---------------------------------------------------------------------
@@ -212,6 +212,23 @@ CREATE TABLE langganan_notifikasi (
 );
 
 -- ---------------------------------------------------------------------
+-- 12. cctv: kamera lalu lintas Pemerintah Kota Malang
+--     Sumber lokasi: portal resmi https://cctv.malangkota.go.id/sebaran-cctv
+--     Hanya lokasi yang disimpan; video ditonton di portal resmi.
+-- ---------------------------------------------------------------------
+CREATE TABLE cctv (
+    id         SERIAL PRIMARY KEY,
+    nama       VARCHAR(120) NOT NULL,
+    kecamatan  VARCHAR(20)  NOT NULL
+               CHECK (kecamatan IN ('Blimbing', 'Kedungkandang', 'Klojen', 'Lowokwaru', 'Sukun')),
+    lat        NUMERIC(9,6) NOT NULL CHECK (lat BETWEEN -90 AND 90),
+    lng        NUMERIC(9,6) NOT NULL CHECK (lng BETWEEN -180 AND 180),
+    aktif      BOOLEAN      NOT NULL DEFAULT true,
+    -- satu titik satu kamera; data diimpor ulang tanpa menggandakan baris
+    UNIQUE (lat, lng)
+);
+
+-- ---------------------------------------------------------------------
 -- Index pendukung query yang sering dipakai
 -- ---------------------------------------------------------------------
 CREATE INDEX idx_unit_tersedia        ON unit (jenis) WHERE status = 'tersedia';
@@ -222,3 +239,4 @@ CREATE INDEX idx_insiden_waktu        ON insiden (waktu_kejadian);
 CREATE INDEX idx_penugasan_insiden    ON penugasan (insiden_id);
 CREATE INDEX idx_riwayat_penugasan    ON riwayat_status_penugasan (penugasan_id);
 CREATE INDEX idx_langganan_user      ON langganan_notifikasi (user_id) WHERE aktif;
+CREATE INDEX idx_cctv_aktif          ON cctv (kecamatan) WHERE aktif;

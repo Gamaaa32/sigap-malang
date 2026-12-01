@@ -8,9 +8,11 @@ import { FormLaporan112 } from "@/components/admin/FormLaporan112";
 import { PanelPenugasan } from "@/components/admin/PanelPenugasan";
 import { PanelVerifikasi } from "@/components/admin/PanelVerifikasi";
 import { TabelPenugasan } from "@/components/admin/TabelPenugasan";
+import { TombolCctv } from "@/components/cctv/TombolCctv";
 import { CHIP_KEPARAHAN, LABEL_KEPARAHAN } from "@/components/petugas/tema";
 import { Ikon } from "@/components/ui";
 import type {
+  Cctv,
   InsidenBerjalan,
   LaporanAntre,
   PenugasanAktif,
@@ -31,6 +33,7 @@ export type DataDispatch = {
   insiden: InsidenBerjalan[];
   unit: UnitPeta[];
   rumahSakit: RumahSakit[];
+  cctv: Cctv[];
   penugasan: PenugasanAktif[];
   wilayah: Wilayah[];
   jenis: { id: number; nama: string }[];
@@ -61,6 +64,7 @@ export function DashboardDispatch({ data }: { data: DataDispatch }) {
   const [pilihan, setPilihan] = useState<Pilihan>(null);
   const [sekarang, setSekarang] = useState(data.waktuServer);
   const [pengumuman, setPengumuman] = useState("");
+  const [tampilCctv, setTampilCctv] = useState(false);
 
   // Data dashboard disegarkan berkala (laporan warga baru muncul tanpa muat ulang).
   useEffect(() => {
@@ -315,6 +319,8 @@ export function DashboardDispatch({ data }: { data: DataDispatch }) {
               insiden={data.insiden}
               unit={data.unit}
               rumahSakit={data.rumahSakit}
+              cctv={data.cctv}
+              tampilCctv={tampilCctv}
               terpilih={pilihan?.jenis === "laporan" || pilihan?.jenis === "insiden" ? pilihan : null}
               onPilihLaporan={(id) => setPilihan({ jenis: "laporan", id })}
               onPilihInsiden={(id) => setPilihan({ jenis: "insiden", id })}
@@ -326,7 +332,14 @@ export function DashboardDispatch({ data }: { data: DataDispatch }) {
                   {teks}
                 </span>
               ))}
+              {tampilCctv && (
+                <span className="inline-flex items-center gap-1.5">
+                  <span aria-hidden="true" className="inline-block size-2 rounded-[2px] bg-ink" />
+                  CCTV
+                </span>
+              )}
             </div>
+            <TombolCctv jumlah={data.cctv.length} aktif={tampilCctv} onUbah={setTampilCctv} />
           </div>
         </section>
       </div>

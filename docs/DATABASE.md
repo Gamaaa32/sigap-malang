@@ -4,7 +4,7 @@ PostgreSQL 14+ (diuji di PostgreSQL 16). Sumber kebenaran: `db/01_schema.sql` da
 
 Urutan menjalankan: `01_schema.sql` → `02_logic.sql` → `03_seed.sql` → `04_uji.sql` (opsional).
 
-## Tabel (11)
+## Tabel (12)
 
 | No | Tabel | Fungsi |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ Urutan menjalankan: `01_schema.sql` → `02_logic.sql` → `03_seed.sql` → `04
 | 9 | `penugasan` | Unit yang dikirim ke insiden, waktu tiap status |
 | 10 | `riwayat_status_penugasan` | Jejak audit, diisi trigger |
 | 11 | `langganan_notifikasi` | Alamat Web Push per perangkat petugas |
+| 12 | `cctv` | Lokasi CCTV lalu lintas Pemkot Malang (nama ruas, kecamatan, koordinat, aktif) |
 
 ## ERD
 
@@ -69,6 +70,7 @@ erDiagram
 - `jarak_km(lat1, lng1, lat2, lng2)`: haversine, jarak garis lurus.
 - `cari_unit_terdekat(lat, lng, jenis, limit)`: unit `tersedia` terdekat.
 - `cari_rs_terdekat(lat, lng, limit)`: rumah sakit ber-IGD terdekat.
+- `cari_cctv_terdekat(lat, lng, radius_km, limit)`: CCTV aktif terdekat dalam radius (1 km), dipakai panel penugasan admin dan halaman tugas petugas.
 - `cari_insiden_dekat(lat, lng, radius_km)`: insiden `aktif`/`ditangani` dalam radius (petunjuk duplikat di antrean admin, radius 0,5 km).
 - `titik_rawan(p_sejak)`: data peta publik (filter 30 hari / 12 bulan). Hanya insiden `selesai`, koordinat dibulatkan 3 desimal, jenis tersering (`MODE() WITHIN GROUP`), dan ruas hanya jika muncul pada minimal dua insiden.
 - `jam_rawan(p_sejak)`: rentang 2 jam (WIB) dengan insiden `selesai` terbanyak sejak `p_sejak`.
@@ -96,3 +98,14 @@ perkiraan_korban  SMALLINT CHECK (perkiraan_korban >= 0)
 ```
 
 Uji tambahan ada di `db/04_uji.sql` bagian 12 sampai 20.
+
+Tabel `cctv` (1 Desember 2026): lokasi 251 kamera dari portal resmi https://cctv.malangkota.go.id/sebaran-cctv, diisi oleh `db/05_data_cctv.sql`. Constraint: kecamatan hanya lima kecamatan Kota Malang, koordinat dalam rentang, satu titik satu kamera (`UNIQUE (lat, lng)`). SIGAP hanya menyimpan lokasi; video tetap ditonton di portal resmi karena server Pemkot menolak stream diputar dari situs lain. Lokasi CCTV terbuka untuk semua peran: peta publik (pengunjung dan warga), Dispatch (admin), dan halaman tugas (polisi, ambulans). Uji ada di `db/04_uji.sql` bagian 21 dan 22.
+
+Database yang sudah berisi data dipasangi lewat migrasi yang aman diulang:
+
+```bash
+npm run db:migrasi -- db/migrasi/2026-12-01_cctv.sql        # .env.local
+npm run db:migrasi:neon -- db/migrasi/2026-12-01_cctv.sql   # .env.neon (produksi)
+```
+
+Untuk menguji skema dari nol tanpa menyentuh data yang dipakai, `npm run db:uji:bersih` membuat database sementara di PostgreSQL lokal, memasang 01, 02, 03, 05, menjalankan 04_uji.sql, lalu menghapusnya.

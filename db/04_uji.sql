@@ -122,7 +122,8 @@ SELECT 'laporan_masuk', COUNT(*) FROM laporan_masuk UNION ALL
 SELECT 'insiden', COUNT(*) FROM insiden UNION ALL
 SELECT 'penugasan', COUNT(*) FROM penugasan UNION ALL
 SELECT 'riwayat_status_penugasan', COUNT(*) FROM riwayat_status_penugasan UNION ALL
-SELECT 'langganan_notifikasi', COUNT(*) FROM langganan_notifikasi;
+SELECT 'langganan_notifikasi', COUNT(*) FROM langganan_notifikasi UNION ALL
+SELECT 'cctv', COUNT(*) FROM cctv;
 
 \echo '--- 11. Perangkat yang dikirimi notifikasi saat AMB-PSC-02 ditugaskan ---'
 SELECT u.nama, l.perangkat, l.endpoint
@@ -203,4 +204,43 @@ BEGIN
 EXCEPTION WHEN raise_exception THEN
     IF SQLERRM LIKE 'GAGAL%' THEN RAISE; END IF;
     RAISE NOTICE 'OK, ditolak: %', SQLERRM;
+END $$;
+
+\echo '--- 21. CCTV terdekat dari insiden 4 dalam radius 1 km (fungsi cari_cctv_terdekat) ---'
+SELECT * FROM cari_cctv_terdekat(-7.957000, 112.638500, 1, 5);
+-- Hasil harus urut dari yang terdekat dan tidak ada yang melewati radius.
+SELECT bool_and(jarak_km <= 1) AS semua_dalam_radius,
+       COUNT(*) = 5 AS lima_kamera
+FROM cari_cctv_terdekat(-7.957000, 112.638500, 1, 5);
+-- Kamera nonaktif tidak disarankan.
+BEGIN;
+UPDATE cctv SET aktif = false
+WHERE id = (SELECT cctv_id FROM cari_cctv_terdekat(-7.957000, 112.638500, 1, 1));
+SELECT COUNT(*) AS nonaktif_ikut_muncul
+FROM cari_cctv_terdekat(-7.957000, 112.638500, 1, 5) t
+JOIN cctv c ON c.id = t.cctv_id WHERE NOT c.aktif;
+ROLLBACK;
+
+\echo '--- 22. Constraint cctv (semua harus DITOLAK) ---'
+DO $$
+BEGIN
+    -- 22a. Kecamatan di luar Kota Malang
+    BEGIN
+        INSERT INTO cctv (nama, kecamatan, lat, lng) VALUES ('Uji', 'Batu', -7.870000, 112.520000);
+        RAISE NOTICE 'GAGAL: kecamatan luar kota lolos';
+    EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'OK, ditolak (22a): %', SQLERRM;
+    END;
+    -- 22b. Dua kamera di titik yang sama
+    BEGIN
+        INSERT INTO cctv (nama, kecamatan, lat, lng)
+        SELECT 'Uji ganda', kecamatan, lat, lng FROM cctv LIMIT 1;
+        RAISE NOTICE 'GAGAL: titik ganda lolos';
+    EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'OK, ditolak (22b): %', SQLERRM;
+    END;
+    -- 22c. Lintang di luar rentang
+    BEGIN
+        INSERT INTO cctv (nama, kecamatan, lat, lng) VALUES ('Uji', 'Klojen', -95, 112.630000);
+        RAISE NOTICE 'GAGAL: lintang tidak valid lolos';
+    EXCEPTION WHEN OTHERS THEN RAISE NOTICE 'OK, ditolak (22c): %', SQLERRM;
+    END;
 END $$;

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PanelTugas } from "@/components/petugas/PanelTugas";
 import { requireRole } from "@/lib/auth";
+import { cctvTerdekat } from "@/lib/queries/cctv";
 import { ambilRsTerdekat, ambilTugasAktif, ambilTugasBaruSelesai, ambilUnit } from "@/lib/queries/petugas";
 
 export const metadata: Metadata = { title: "Tugas | SIGAP Malang" };
@@ -14,7 +15,10 @@ async function Isi() {
   if (!unit) return null;
 
   if (tugas) {
-    const rs = unit.jenis === "ambulans" ? await ambilRsTerdekat(tugas.lat, tugas.lng) : [];
+    const [rs, cctv] = await Promise.all([
+      unit.jenis === "ambulans" ? ambilRsTerdekat(tugas.lat, tugas.lng) : [],
+      cctvTerdekat(tugas.lat, tugas.lng).catch(() => []),
+    ]);
     return (
       <PanelTugas
         key={`${tugas.penugasan_id}-${tugas.status}`}
@@ -22,6 +26,7 @@ async function Isi() {
         jenis={unit.jenis}
         posisiUnit={unit.lat !== null && unit.lng !== null ? [unit.lat, unit.lng] : null}
         pilihanRs={rs}
+        cctv={cctv}
       />
     );
   }

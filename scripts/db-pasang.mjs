@@ -1,4 +1,4 @@
-// Memasang db/01..03 ke database produksi yang MASIH KOSONG (misalnya Neon).
+// Memasang db/01..03 dan 05_data_cctv ke database produksi yang MASIH KOSONG (misalnya Neon).
 // Jalankan: npm run db:pasang   (membaca DATABASE_URL dari .env.neon, bukan .env.local)
 // 01_schema.sql diawali DROP TABLE, jadi skrip ini menolak database yang sudah berisi tabel.
 import { spawnSync } from "node:child_process";
@@ -69,7 +69,7 @@ const env = {
   PGSSLMODE: "require",
   PGCLIENTENCODING: "UTF8",
 };
-for (const f of ["01_schema.sql", "02_logic.sql", "03_seed.sql"]) {
+for (const f of ["01_schema.sql", "02_logic.sql", "03_seed.sql", "05_data_cctv.sql"]) {
   const r = spawnSync(psql, ["-X", "-q", "-v", "ON_ERROR_STOP=1", "-v", "VERBOSITY=terse", "-f", path.join("db", f)], {
     env: { ...env, PGOPTIONS: "" },
     encoding: "utf8",

@@ -1,6 +1,9 @@
 import "server-only";
 import type { PoolClient } from "pg";
 import { query } from "@/lib/db";
+import { cctvTerdekat, type CctvDekat } from "@/lib/queries/cctv";
+
+export { ambilCctv, type Cctv } from "@/lib/queries/cctv";
 
 /** Radius petunjuk duplikat (km), dipakai fungsi cari_insiden_dekat(). */
 export const RADIUS_DUPLIKAT_KM = 0.5;
@@ -54,6 +57,7 @@ export type UnitPeta = {
 };
 
 export type RumahSakit = { id: number; nama: string; lat: number; lng: number };
+
 
 export type PenugasanAktif = {
   penugasan_id: number;
@@ -175,11 +179,13 @@ const SQL_SARAN = `SELECT c.unit_id, c.kode_unit, c.instansi, c.jarak_km::float8
          FROM cari_unit_terdekat($1, $2, $3, $4) c
         ORDER BY c.jarak_km`;
 export type SaranRs = { rumah_sakit_id: number; nama: string; jarak_km: number };
+
 export type Saran = {
   insiden: { id: number; kode: string; status: string; lat: number; lng: number };
   ambulans: SaranUnit[];
   polisi: SaranUnit[];
   rumah_sakit: SaranRs[];
+  cctv: CctvDekat[];
   sudah_ditugaskan: { kode_unit: string; jenis: string; status: string }[];
 };
 
@@ -190,13 +196,14 @@ export async function ambilSaran(insidenId: number): Promise<Saran | null> {
     [insidenId],
   );
   if (!ins) return null;
-  const [ambulans, polisi, rumah_sakit, sudah_ditugaskan] = await Promise.all([
+  const [ambulans, polisi, rumah_sakit, cctv, sudah_ditugaskan] = await Promise.all([
     query<SaranUnit>(SQL_SARAN, [ins.lat, ins.lng, "ambulans", JUMLAH_SARAN]),
     query<SaranUnit>(SQL_SARAN, [ins.lat, ins.lng, "polisi", JUMLAH_SARAN]),
     query<SaranRs>(
       "SELECT rumah_sakit_id, nama, jarak_km::float8 AS jarak_km FROM cari_rs_terdekat($1, $2, 3)",
       [ins.lat, ins.lng],
     ),
+    cctvTerdekat(ins.lat, ins.lng),
     query<Saran["sudah_ditugaskan"][number]>(
       `SELECT u.kode_unit, u.jenis, p.status
          FROM penugasan p JOIN unit u ON u.id = p.unit_id
@@ -205,7 +212,7 @@ export async function ambilSaran(insidenId: number): Promise<Saran | null> {
       [insidenId],
     ),
   ]);
-  return { insiden: ins, ambulans, polisi, rumah_sakit, sudah_ditugaskan };
+  return { insiden: ins, ambulans, polisi, rumah_sakit, cctv, sudah_ditugaskan };
 }
 
 // ---------------------------------------------------------------------------

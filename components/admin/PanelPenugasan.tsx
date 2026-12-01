@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { kirimJson } from "@/components/admin/kirim";
 import type { Saran, SaranUnit } from "@/lib/queries/dispatch";
+import { DaftarCctvDekat } from "@/components/cctv/DaftarCctvDekat";
 
 type Props = {
   insidenId: number;
@@ -160,6 +161,8 @@ export function PanelPenugasan({ insidenId, versi, onDitugaskan, onTutup, penuga
           ))}
         </p>
       )}
+
+      <DaftarCctvDekat daftar={saran.cctv} id={`cctv-${insidenId}`} />
 
       <DaftarUnit judul="Ambulans terdekat yang tersedia" daftar={saran.ambulans} pilihan={amb} onPilih={setAmb} warna="bg-ambulans" nama={`amb-${insidenId}`} />
       <DaftarUnit judul="Polisi terdekat yang tersedia" daftar={saran.polisi} pilihan={pol} onPilih={setPol} warna="bg-polisi" nama={`pol-${insidenId}`} />
