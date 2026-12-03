@@ -5,12 +5,22 @@ import { useState } from "react";
 import { useLokasiUnit } from "@/components/petugas/LokasiUnit";
 import { jam } from "@/components/petugas/tema";
 import { Ikon } from "@/components/ui";
+import { acakKalimat, UcapanIstirahat } from "@/components/UcapanIstirahat";
 
 /** Sakelar "Siap menerima tugas": tersedia ↔ nonaktif, terkunci selama ada tugas aktif. */
-export function SakelarSiap({ status, adaTugas }: { status: "tersedia" | "bertugas" | "nonaktif"; adaTugas: boolean }) {
+export function SakelarSiap({
+  nama,
+  status,
+  adaTugas,
+}: {
+  nama: string;
+  status: "tersedia" | "bertugas" | "nonaktif";
+  adaTugas: boolean;
+}) {
   const router = useRouter();
   const [sibuk, setSibuk] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
+  const [ucapan, setUcapan] = useState<string | null>(null);
   const siap = status !== "nonaktif";
   const terkunci = adaTugas || status === "bertugas";
 
@@ -24,6 +34,7 @@ export function SakelarSiap({ status, adaTugas }: { status: "tersedia" | "bertug
         body: JSON.stringify({ siap: !siap }),
       });
       if (!res.ok) throw new Error(((await res.json().catch(() => ({}))) as { pesan?: string }).pesan ?? "Gagal mengubah.");
+      if (siap) setUcapan(acakKalimat());
       router.refresh();
     } catch (err) {
       setGalat(err instanceof Error ? err.message : "Gagal mengubah.");
@@ -69,6 +80,7 @@ export function SakelarSiap({ status, adaTugas }: { status: "tersedia" | "bertug
           {galat}
         </p>
       )}
+      {ucapan && <UcapanIstirahat untuk={nama} kalimat={ucapan} onTutup={() => setUcapan(null)} />}
     </section>
   );
 }

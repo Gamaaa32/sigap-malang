@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useTransisiMasuk } from "@/components/auth/TransisiMasuk";
-import { useId, useState, type FormEvent } from "react";
+import { useEffect, useId, useState, type FormEvent } from "react";
 import {
   createUserWithEmailAndPassword,
   GoogleAuthProvider,
@@ -104,6 +104,15 @@ export function FormAuth({ mode }: { mode: Mode }) {
   const [galat, setGalat] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const siap = firebaseSiap();
+
+  // Halaman disimpan tersembunyi setelah pindah: buka lagi kunci form dan jangan simpan kata sandi.
+  useEffect(
+    () => () => {
+      setSibuk(false);
+      setSandi("");
+    },
+    [],
+  );
 
   const perkiraan = perkiraanRoleDariEmail(email);
   const staf = perkiraan !== null && perkiraan !== "user";

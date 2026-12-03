@@ -1,14 +1,31 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { matikanLangganan } from "@/lib/push-klien";
+import { acakKalimat, UcapanIstirahat } from "@/components/UcapanIstirahat";
 import { Ikon } from "@/components/ui";
 
-export function TombolKeluar({ className = "", nav = false }: { className?: string; nav?: boolean }) {
+/** Tombol keluar. Jika `ucapanUntuk` diisi, ucapan terima kasih tampil setelah sesi berakhir, sebelum ke halaman masuk. */
+export function TombolKeluar({ className = "", nav = false, ucapanUntuk }: { className?: string; nav?: boolean; ucapanUntuk?: string }) {
   const router = useRouter();
   const [sibuk, setSibuk] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
+  const [ucapan, setUcapan] = useState<string | null>(null);
+
+  // Next menyimpan halaman lama beserta state-nya; tanpa ini tombol tetap "Keluar…" dan ucapan muncul lagi saat login ulang.
+  useEffect(
+    () => () => {
+      setSibuk(false);
+      setUcapan(null);
+    },
+    [],
+  );
+
+  function keHalamanMasuk() {
+    router.replace("/masuk");
+    router.refresh();
+  }
 
   async function keluar() {
     setSibuk(true);
@@ -22,8 +39,8 @@ export function TombolKeluar({ className = "", nav = false }: { className?: stri
       ]);
       const res = await fetch("/api/session", { method: "DELETE" });
       if (!res.ok) throw new Error();
-      router.replace("/masuk");
-      router.refresh();
+      if (ucapanUntuk) setUcapan(acakKalimat());
+      else keHalamanMasuk();
     } catch {
       setGalat("Gagal keluar. Coba lagi.");
       setSibuk(false);
@@ -47,6 +64,7 @@ export function TombolKeluar({ className = "", nav = false }: { className?: stri
           {galat}
         </span>
       )}
+      {ucapanUntuk && ucapan && <UcapanIstirahat untuk={ucapanUntuk} kalimat={ucapan} onTutup={keHalamanMasuk} />}
     </span>
   );
 }

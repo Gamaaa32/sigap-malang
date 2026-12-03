@@ -51,7 +51,7 @@ async function Isi() {
         </section>
       )}
 
-      <SakelarSiap status={unit.status} adaTugas={tugas !== null} />
+      <SakelarSiap nama={petugas.nama} status={unit.status} adaTugas={tugas !== null} />
       <div className="kartu muncul-gulir divide-y divide-garis-lembut">
         <KartuNotifikasi />
         <KartuLokasi terakhirDiServer={unit.lokasi_diperbarui_at ? unit.lokasi_diperbarui_at.toISOString() : null} />

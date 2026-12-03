@@ -29,7 +29,7 @@ async function DataAdmin() {
         <Ikon nama="kunci" />
         Ganti kata sandi
       </Link>
-      <TombolKeluar nav />
+      <TombolKeluar nav ucapanUntuk={admin.nama} />
     </div>
   );
 }
