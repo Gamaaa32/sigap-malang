@@ -14,11 +14,11 @@ Proyek akhir mata kuliah Database Lab, Binus @Malang (PostgreSQL).
 | --- | --- |
 | `docs/PRD.md` | Kebutuhan produk: masalah, aktor, fitur, kriteria penerimaan, batasan |
 | `docs/ARSITEKTUR.md` | Stack, struktur folder, alur login, daftar route dan API, Web Push |
-| `docs/DATABASE.md` | 11 tabel, relasi (ERD), constraint, trigger, view, fungsi |
+| `docs/DATABASE.md` | 12 tabel, relasi (ERD), constraint, trigger, view, fungsi |
 | `docs/DESIGN.md` | Design token, komponen, daftar layar dan route-nya |
 | `docs/ROADMAP.md` | Tahapan pengerjaan dan pembagian tugas tim |
 | `db/` | Skrip SQL yang sudah diuji di PostgreSQL 16 |
-| `design/screens/` | Sumber desain tiap layar (referensi markup dan gaya) |
+| `design/fluent/` | Sumber desain tiap layar (referensi markup dan gaya) |
 
 ## Stack
 
