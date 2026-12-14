@@ -49,3 +49,13 @@ npm run vapid:buat      # sekali saja: kunci Web Push ke .env.local
 npm run firebase:seed   # akun contoh di Firebase, hanya untuk database lokal
 npm run dev
 ```
+
+## Tim
+
+| NIM | Anggota | Kontribusi |
+| --- | --- | --- |
+| 2902566856 | Bunyanuddin Nu'man | Ide dan diskusi rancangan sistem |
+| 2902625921 | Efraim Marvel Oentoro | Ide dan diskusi rancangan sistem |
+| 2902648553 | Nyoman Duta Gama Trinugraha Giri | Ide, diskusi rancangan, dan implementasi aplikasi serta database |
+
+Ide dan keputusan rancangan dibahas bersama. Implementasi kode tercatat di riwayat commit.
